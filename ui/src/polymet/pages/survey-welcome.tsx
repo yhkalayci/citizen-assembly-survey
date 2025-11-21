@@ -1,0 +1,120 @@
+import { Button } from "@/components/ui/button";
+import { SurveyCard } from "@/polymet/components/survey-card";
+import { ClockIcon, FileTextIcon, UsersIcon } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { useSurvey } from "@/context/survey-context";
+
+export function SurveyWelcome() {
+  const { startSurvey, isLoading, error } = useSurvey();
+  const navigate = useNavigate();
+
+  // Static metadata for welcome page (could also be fetched if needed)
+  const title = "Citizen Assembly Representation Survey";
+  const estimatedTime = "30 minutes";
+  const totalQuestions = "Variable"; // or fetch count
+  const description = "This survey examines how citizens prefer to be represented in citizen assembly panels based on demographic characteristics.";
+
+  const handleStartSurvey = async () => {
+    await startSurvey();
+    navigate("/background/1");
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center p-6">
+      <div className="w-full max-w-3xl space-y-6">
+        <div className="text-center space-y-3">
+          <h1 className="text-4xl font-bold tracking-tight">{title}</h1>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            {description}
+          </p>
+        </div>
+
+        <SurveyCard className="p-8">
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="flex items-start gap-3">
+                <div className="p-2 bg-primary/10 rounded-lg">
+                  <ClockIcon className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <div className="font-semibold">Estimated Time</div>
+                  <div className="text-sm text-muted-foreground">
+                    {estimatedTime}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <div className="p-2 bg-primary/10 rounded-lg">
+                  <FileTextIcon className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <div className="font-semibold">Total Questions</div>
+                  <div className="text-sm text-muted-foreground">
+                    {totalQuestions} questions
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <div className="p-2 bg-primary/10 rounded-lg">
+                  <UsersIcon className="w-5 h-5 text-primary" />
+                </div>
+                <div>
+                  <div className="font-semibold">Purpose</div>
+                  <div className="text-sm text-muted-foreground">
+                    Academic Research
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="border-t border-border pt-6">
+              <h3 className="font-semibold mb-3">What to Expect</h3>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li className="flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  <span>
+                    Answer background questions about your demographics
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  <span>
+                    Rank potential representatives for two different citizen
+                    assembly scenarios
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  <span>
+                    Your responses will be saved automatically as you progress
+                  </span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-primary mt-1">•</span>
+                  <span>
+                    All data is stored locally and used only for research
+                    purposes
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="flex justify-center pt-4">
+              <Button size="lg" className="px-8" onClick={handleStartSurvey} disabled={isLoading}>
+                {isLoading ? "Starting..." : "Start Survey"}
+              </Button>
+            </div>
+            {error && <p className="text-red-500 text-center mt-2">{error}</p>}
+          </div>
+        </SurveyCard>
+
+        <p className="text-center text-sm text-muted-foreground">
+          This survey is part of academic research on citizen assembly
+          representation
+        </p>
+      </div>
+    </div>
+  );
+}

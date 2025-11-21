@@ -1,0 +1,42 @@
+from rest_framework import serializers
+from .models import Surveyer, Topic, Attributes, DemographicInfo, PairwiseComparison, CandidateRating, CandidateRanking, Questions
+
+class SurveyerSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Surveyer
+        fields = '__all__'
+
+class TopicSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Topic
+        fields = '__all__'
+
+class AttributesSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Attributes
+        fields = '__all__'
+
+class DemographicInfoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = DemographicInfo
+        fields = '__all__'
+
+class PairwiseComparisonSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = PairwiseComparison
+        fields = '__all__'
+
+class CandidateRatingSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CandidateRating
+        fields = '__all__'
+
+class CandidateRankingSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CandidateRanking
+        fields = '__all__'
+
+class QuestionsSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Questions
+        fields = '__all__'
