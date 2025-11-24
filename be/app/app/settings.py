@@ -47,10 +47,6 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     
-    # --- CRITICAL FIX 3: Add WhiteNoise for static file serving ---
-    # Should be placed right after SecurityMiddleware
-    'whitenoise.middleware.WhiteNoiseMiddleware', 
-    
     'django.contrib.sessions.middleware.SessionMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -61,9 +57,8 @@ MIDDLEWARE = [
 ]
 
 # --- CRITICAL FIX 4: Correct ROOT_URLCONF and WSGI Path ---
-# Must reflect the nested 'app.app' structure
-ROOT_URLCONF = 'app.app.urls' 
-WSGI_APPLICATION = 'app.app.wsgi.application'
+ROOT_URLCONF = 'app.urls' 
+WSGI_APPLICATION = 'app.wsgi.application'
 
 
 TEMPLATES = [
@@ -126,8 +121,8 @@ USE_TZ = True
 STATIC_URL = '/static/'
 
 # 1. The location where Django's 'collectstatic' command will dump ALL static files.
-# This folder will be served by WhiteNoise/Gunicorn in production.
-STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles_root')
+# This folder will be served by Nginx in production.
+STATIC_ROOT = '/app/static'
 
 # 2. ADDITIONAL directories where Django looks for static files *before* collecting them.
 # This points to the static files inside the React build output.
@@ -136,7 +131,29 @@ STATICFILES_DIRS = [
 ]
 
 # 3. Use WhiteNoise's storage backend for compression and caching
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+# STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Logging Configuration
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+        },
+    },
+    'root': {
+        'handlers': ['console'],
+        'level': 'INFO',
+    },
+    'loggers': {
+        'django': {
+            'handlers': ['console'],
+            'level': 'INFO',
+            'propagate': True,
+        },
+    },
+}

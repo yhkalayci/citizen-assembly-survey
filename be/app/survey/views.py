@@ -4,6 +4,8 @@ from rest_framework.response import Response
 from rest_framework import status
 from django.shortcuts import get_object_or_404
 from .models import Surveyer, Topic, Attributes, Questions, DemographicInfo, PairwiseComparison, CandidateRating, CandidateRanking, AttributeSelections
+from django.views.decorators.csrf import csrf_exempt
+from django.utils.decorators import method_decorator
 import random
 import uuid
 
@@ -72,7 +74,11 @@ def create_survey(surveyer):
                         selected_attributes=None
                     )
 
+@method_decorator(csrf_exempt, name='dispatch')
 class StartSurveyView(APIView):
+    authentication_classes = []
+    permission_classes = []
+    
     def post(self, request):
         browser_id = request.data.get('browser_id')
         if not browser_id:
@@ -161,7 +167,11 @@ class StartSurveyView(APIView):
             
         return Response(response_data)
 
+@method_decorator(csrf_exempt, name='dispatch')
 class SubmitSurveyView(APIView):
+    authentication_classes = []
+    permission_classes = []
+
     def post(self, request):
         data = request.data
         browser_id = data.get('browser_id')

@@ -1,0 +1,36 @@
+services:
+  backend:
+    build: ./be
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./be/app/db.sqlite3:/app/db.sqlite3
+      - sock_vol:/sock
+      - static_vol:/app/static
+    restart: always
+
+  frontend:
+    build: ./ui
+    volumes:
+      - frontend_build:/app/dist
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf
+      - frontend_build:/usr/share/nginx/html
+      # Bind the runtime config file to overwrite the default one
+      - ./runtime_config.js:/usr/share/nginx/html/config.js
+      - sock_vol:/sock
+      - static_vol:/app/static
+    depends_on:
+      - frontend
+      - backend
+    restart: always
+
+volumes:
+  frontend_build:
+  sock_vol:
+  static_vol:
