@@ -1,0 +1,41 @@
+declare global {
+  interface Window {
+    APP_CONFIG: {
+      API_BASE_URL: string;
+    };
+  }
+}
+
+const API_BASE_URL = window.APP_CONFIG?.API_BASE_URL || "http://127.0.0.1:8000/survey";
+
+export async function startSurvey(browserId: string) {
+  const response = await fetch(`${API_BASE_URL}/start/`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ browser_id: browserId }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to start survey: ${response.statusText}`);
+  }
+
+  return response.json();
+}
+
+export async function submitSurvey(data: any) {
+  const response = await fetch(`${API_BASE_URL}/submit/`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to submit survey: ${response.statusText}`);
+  }
+
+  return response.json();
+}
