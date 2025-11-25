@@ -14,8 +14,9 @@ FROM alpine:latest
 
 WORKDIR /app
 
-# Copy built assets from build stage
-COPY --from=build /app/dist /app/dist
+# Ensure mount point exists and copy built assets to a staging location
+RUN mkdir -p /app/dist
+COPY --from=build /app/dist /frontend-dist
 
-# Keep the container running so the volume remains available (if needed by some setups, though named volumes persist)
-CMD ["tail", "-f", "/dev/null"]
+# On start, refresh the mounted dist volume with latest build output
+CMD ["sh", "-c", "rm -rf /app/dist/* && cp -R /frontend-dist/. /app/dist/ && tail -f /dev/null"]

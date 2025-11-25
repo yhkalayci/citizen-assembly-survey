@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { RankingCandidateCard } from "@/polymet/components/ranking-candidate-card";
 import { Candidate } from "@/polymet/data/types";
-import { Button } from "@/components/ui/button";
+import { Button, type ButtonProps } from "@/components/ui/button";
 
 interface RankingGridProps {
   candidates: Candidate[];
@@ -13,6 +13,10 @@ interface RankingGridProps {
   onNext?: () => void;
   showHeader?: boolean;
 }
+
+type DragEventLike = {
+  preventDefault: () => void;
+};
 
 export function RankingGrid({
   candidates,
@@ -37,15 +41,34 @@ export function RankingGrid({
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
 
   useEffect(() => {
-    onRankingChange(rankedCandidates.map((c) => c.id));
+    const nextRanking: Candidate[] =
+      initialRanking && initialRanking.length > 0
+        ? initialRanking
+            .map((id) => candidates.find((candidate) => candidate.id === id))
+            .filter((candidate): candidate is Candidate => candidate !== undefined)
+        : [...candidates];
+
+    setRankedCandidates((previous: Candidate[]) => {
+      const previousIds = previous.map((candidate: Candidate) => candidate.id);
+      const nextIds = nextRanking.map((candidate: Candidate) => candidate.id);
+      const isSameOrder =
+        previousIds.length === nextIds.length &&
+        previousIds.every((id: string, index: number) => id === nextIds[index]);
+
+      return isSameOrder ? previous : nextRanking;
+    });
+  }, [candidates, initialRanking]);
+
+  useEffect(() => {
+    onRankingChange(rankedCandidates.map((candidate: Candidate) => candidate.id));
   }, [rankedCandidates]);
 
   const handleDragStart = (index: number) => {
     setDraggedIndex(index);
   };
 
-  const handleDragOver = (e: React.DragEvent, index: number) => {
-    e.preventDefault();
+  const handleDragOver = (event: DragEventLike, index: number) => {
+    event.preventDefault();
     setDragOverIndex(index);
   };
 
@@ -146,7 +169,7 @@ export function RankingGrid({
           representative
         </p>
         {onNext && (
-          <Button onClick={onNext} size="lg">
+          <Button onClick={onNext} size={"lg" as ButtonProps["size"]}>
             Next
           </Button>
         )}

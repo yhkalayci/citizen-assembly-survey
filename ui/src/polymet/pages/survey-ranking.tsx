@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { SurveyCard } from "@/polymet/components/survey-card";
 import { SurveyProgress } from "@/polymet/components/survey-progress";
@@ -32,12 +32,16 @@ export function SurveyRanking() {
     };
   });
 
-  const [hasInteracted, setHasInteracted] = useState<boolean>(false);
-
-  // Reset hasInteracted when question changes
-  useEffect(() => {
-    setHasInteracted(false);
-  }, [currentSessionId, currentQuestionIndex]);
+  const updateResponses = useCallback(
+    (updater: (previous: any) => any) => {
+      setResponses((previous: any) => {
+        const next = updater(previous);
+        localStorage.setItem(ANSWERS_KEY, JSON.stringify(next));
+        return next;
+      });
+    },
+    []
+  );
 
   if (isLoading || !surveyData || !surveyData.topics) {
       return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
@@ -45,29 +49,48 @@ export function SurveyRanking() {
 
   const topic = surveyData.topics[sessionIndex];
   const currentQuestion = topic?.ranking_questions ? topic.ranking_questions[currentQuestionIndex] : undefined;
+  const currentRanking = currentQuestion
+    ? responses.rankings?.[currentQuestion.id]
+    : undefined;
+  const hasRanking = Array.isArray(currentRanking) && currentRanking.length > 0;
+
+  useEffect(() => {
+    if (!currentQuestion) return;
+
+    const defaultRanking = (currentQuestion.candidates || [])
+      .map((candidate) => candidate.id)
+      .filter((id): id is string => Boolean(id));
+
+    if (defaultRanking.length === 0) return;
+
+    const existingRanking = responses.rankings?.[currentQuestion.id];
+    if (Array.isArray(existingRanking) && existingRanking.length > 0) {
+      return;
+    }
+
+    updateResponses((previous: any) => ({
+      ...previous,
+      rankings: {
+        ...previous.rankings,
+        [currentQuestion.id]: defaultRanking,
+      },
+    }));
+  }, [currentQuestion, responses.rankings, updateResponses]);
 
   const handleRankingChange = (ranking: string[]) => {
     if (!currentQuestion) return;
 
-    setHasInteracted(true);
-    const updatedResponses = {
-      ...responses,
+    updateResponses((previous: any) => ({
+      ...previous,
       rankings: {
-        ...responses.rankings,
+        ...previous.rankings,
         [currentQuestion.id]: ranking,
       },
-    };
-    setResponses(updatedResponses);
-    localStorage.setItem(ANSWERS_KEY, JSON.stringify(updatedResponses));
+    }));
   };
 
   const handleNext = () => {
-    if (
-      !hasInteracted ||
-      !responses.rankings[currentQuestion?.id || ""] ||
-      responses.rankings[currentQuestion?.id || ""].length === 0
-    )
-      return;
+    if (!hasRanking) return;
     navigate(getNextRoute());
   };
 
@@ -169,21 +192,17 @@ export function SurveyRanking() {
             />
 
             <div className="space-y-3 pt-4 border-t border-border">
-              {!hasInteracted && (
+              {!hasRanking && (
                 <p className="text-sm text-muted-foreground text-center">
                   Please drag and drop to rank the candidates before continuing
                 </p>
               )}
               <div className="flex justify-between">
                 <Button variant="outline" size="lg" onClick={handleBack}>
-                  Back
+                  Back 
                 </Button>
                 <Button
-                  disabled={
-                    !hasInteracted ||
-                    !responses.rankings?.[currentQuestion.id] ||
-                    responses.rankings?.[currentQuestion.id].length === 0
-                  }
+                  disabled={!hasRanking}
                   size="lg"
                   onClick={handleNext}
                 >
