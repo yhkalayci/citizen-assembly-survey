@@ -21,3 +21,11 @@ urlpatterns = [
     path('api/admin/', admin.site.urls),
     path('api/survey/', include('survey.urls')),
 ]
+
+# include statics as well
+from django.conf import settings
+from django.conf.urls.static import static
+
+if settings.DEBUG:
+    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+print("URL Configuration loaded: ", urlpatterns)

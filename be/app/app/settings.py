@@ -22,7 +22,7 @@ SECRET_KEY = 'django-insecure-kga_6nq%^l1h13&eu13)jg!1*1lxn3=8gbkgc%)tgd!!27s!!5
 
 # --- CRITICAL FIX 2: Production Settings ---
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False # Must be False for production!
+DEBUG = True # Must be False for production!
 
 # REQUIRED for App Runner and Docker deployments
 ALLOWED_HOSTS = ['*'] # Allows all hosts (necessary in dynamic container environments)
@@ -118,11 +118,11 @@ USE_TZ = True
 # --- CRITICAL FIX 6: STATIC FILES CONFIGURATION (For React) ---
 
 # The URL prefix for static files.
-STATIC_URL = '/static/'
+STATIC_URL = 'static/'
 
 # 1. The location where Django's 'collectstatic' command will dump ALL static files.
 # This folder will be served by Nginx in production.
-STATIC_ROOT = '/app/static'
+STATIC_ROOT = "./static"
 
 # 2. ADDITIONAL directories where Django looks for static files *before* collecting them.
 # This points to the static files inside the React build output.
