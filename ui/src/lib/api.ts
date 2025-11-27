@@ -6,7 +6,7 @@ declare global {
   }
 }
 
-const API_BASE_URL = window.APP_CONFIG?.API_BASE_URL || "http://127.0.0.1:8000/survey";
+const API_BASE_URL = window.APP_CONFIG?.API_BASE_URL || "http://127.0.0.1:8000/api/survey";
 
 export async function startSurvey(browserId: string) {
   const response = await fetch(`${API_BASE_URL}/start/`, {

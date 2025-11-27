@@ -8,6 +8,31 @@ import { Button } from "@/components/ui/button";
 import { useSurvey } from "@/context/survey-context";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
+// Define the types
+type ScaleKey = '1' | '2' | '3' | '4' | '5';
+type DescriptiveMap = Record<ScaleKey, string>;
+type InputScaleValue = string|number;
+
+
+const DESCRIPTIVE_MAP: DescriptiveMap = {
+  '1': "Not at all",
+  '2': "Weakly",
+  '3': "Somehow",
+  '4': "Mostly",
+  '5': "Strongly"
+};
+
+function getScaleDescription(scaleValue: InputScaleValue): string {
+  const description = DESCRIPTIVE_MAP[scaleValue as ScaleKey];
+  
+  if (description) {
+    return description;
+  } else {
+    return "Invalid scale value";
+  }
+}
+
+
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 
 export function SurveyRating() {
@@ -139,7 +164,7 @@ export function SurveyRating() {
           <RatingScale
             candidate={currentQuestion.candidate}
             attributes={attributes}
-            scale={currentQuestion.options.map(String)} // Converting to string just in case
+            scale={currentQuestion.options.map(getScaleDescription)} // Converting to string just in case
             selectedRating={selectedRating}
             onRatingChange={handleRatingChange}
           />
