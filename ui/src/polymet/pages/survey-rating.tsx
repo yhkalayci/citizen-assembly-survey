@@ -40,21 +40,43 @@ export function SurveyRating() {
   const navigate = useNavigate();
   const { surveyData, isLoading } = useSurvey();
   const [selectedRating, setSelectedRating] = useState<number | null>(null);
+  const currentSessionId = Number(sessionId) || 1;
+  const sessionIndex = currentSessionId - 1;
+  const topic = surveyData?.topics?.[sessionIndex];
+  const currentQuestionIndex = Number(questionIndex) || 0;
+  const currentQuestion = topic?.rating_questions[currentQuestionIndex];
+  
+  useEffect(() => {
+    if (!currentQuestion) {
+    setSelectedRating(null);
+    return;
+    }
+    const saved = localStorage.getItem(ANSWERS_KEY);
+    if (saved && currentQuestion) {
+      const data = JSON.parse(saved);
+      const ratings = data.ratings || {};
+      const rating = ratings[currentQuestion.id];
+      setSelectedRating(rating || null);
+    } else {
+      setSelectedRating(null);
+      }
+  }, [sessionId, questionIndex, currentQuestion]);
 
   if (isLoading || !surveyData) {
       return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
 
-  const currentSessionId = Number(sessionId) || 1;
-  const sessionIndex = currentSessionId - 1;
-  const topic = surveyData.topics[sessionIndex];
+
 
   if (!topic) {
     return <div>Session not found</div>;
   }
 
-  const currentQuestionIndex = Number(questionIndex) || 0;
-  const currentQuestion = topic.rating_questions[currentQuestionIndex];
+    
+  if (!currentQuestion) {
+    return <div>Question not found</div>;
+  }
+
   const totalQuestions = topic.rating_questions.length;
 
   // Calculate progress
@@ -71,17 +93,7 @@ export function SurveyRating() {
     1;
 
   // Load saved answer
-  useEffect(() => {
-    const saved = localStorage.getItem(ANSWERS_KEY);
-    if (saved && currentQuestion) {
-      const data = JSON.parse(saved);
-      const ratings = data.ratings || {};
-      const rating = ratings[currentQuestion.id];
-      setSelectedRating(rating || null);
-    } else {
-      setSelectedRating(null);
-    }
-  }, [sessionId, questionIndex, currentQuestion]);
+
 
   // Save answer
   const handleRatingChange = (rating: number) => {
@@ -128,9 +140,7 @@ export function SurveyRating() {
     }
   };
 
-  if (!currentQuestion) {
-    return <div>Question not found</div>;
-  }
+
 
   const attributes = Object.keys(currentQuestion.candidate).filter(k => k !== 'id');
   // The backend returns `options` for rating scale, often [1, 2, 3, 4, 5].

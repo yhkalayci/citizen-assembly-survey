@@ -42,19 +42,16 @@ export function SurveyRanking() {
     },
     []
   );
-
-  if (isLoading || !surveyData || !surveyData.topics) {
-      return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
-  }
-
-  const topic = surveyData.topics[sessionIndex];
-  const currentQuestion = topic?.ranking_questions ? topic.ranking_questions[currentQuestionIndex] : undefined;
+    
+  const topic = surveyData?.topics?.[sessionIndex];
+  const currentQuestion = topic?.ranking_questions?.[currentQuestionIndex];
+  
   const currentRanking = currentQuestion
     ? responses.rankings?.[currentQuestion.id]
     : undefined;
   const hasRanking = Array.isArray(currentRanking) && currentRanking.length > 0;
-
-  useEffect(() => {
+  
+    useEffect(() => {
     if (!currentQuestion) return;
 
     const defaultRanking = (currentQuestion.candidates || [])
@@ -76,6 +73,12 @@ export function SurveyRanking() {
       },
     }));
   }, [currentQuestion, responses.rankings, updateResponses]);
+  if (isLoading || !surveyData || !surveyData.topics) {
+      return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+  }
+
+
+
 
   const handleRankingChange = (ranking: string[]) => {
     if (!currentQuestion) return;
@@ -118,7 +121,7 @@ export function SurveyRanking() {
       return `/ranking/${currentSessionId}/${currentQuestionIndex - 1}`;
     } else {
       // Go back to last rating question
-      const ratingLastIndex = topic.rating_questions?.length
+      const ratingLastIndex = topic?.rating_questions?.length
         ? topic.rating_questions.length - 1
         : 0;
       return `/rating/${currentSessionId}/${ratingLastIndex}`;
