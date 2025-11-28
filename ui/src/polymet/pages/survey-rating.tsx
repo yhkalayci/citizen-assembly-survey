@@ -108,13 +108,15 @@ export function SurveyRating() {
   }
 
   const attributes = Object.keys(currentQuestion.candidate).filter(k => k !== 'id');
-  // The backend returns `options` for rating scale, often [1, 2, 3, 4, 5].
-  // The component expects strings? Let's check RatingScale usage.
-  // The original code had `scale: ["Not at all", ...]`
-  // The backend returns `options: [1, 2, 3, 4, 5]`.
-  // I might need to map these numbers to labels or update RatingScale to handle numbers or strings.
-  // For now, let's pass what backend gives, but as string if needed.
-  // Actually, let's assume 1-5 maps to standard labels or we just show numbers.
+  
+  // Map 1-5 scale to descriptive labels
+  const ratingLabels = [
+    "Not at all",
+    "Slightly",
+    "Moderately",
+    "Mostly",
+    "Strongly"
+  ];
   
   const totalSteps = backgroundQuestionsCount + (surveyData.topics.length * 10);
 
@@ -139,7 +141,7 @@ export function SurveyRating() {
           <RatingScale
             candidate={currentQuestion.candidate}
             attributes={attributes}
-            scale={currentQuestion.options.map(String)} // Converting to string just in case
+            scale={ratingLabels}
             selectedRating={selectedRating}
             onRatingChange={handleRatingChange}
           />
