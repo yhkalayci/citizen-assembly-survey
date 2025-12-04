@@ -8,6 +8,31 @@ import { Button } from "@/components/ui/button";
 import { useSurvey } from "@/context/survey-context";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
+// Define the types
+type ScaleKey = '1' | '2' | '3' | '4' | '5';
+type DescriptiveMap = Record<ScaleKey, string>;
+type InputScaleValue = string|number;
+
+
+const DESCRIPTIVE_MAP: DescriptiveMap = {
+  '1': "Not at all",
+  '2': "Weakly",
+  '3': "Somehow",
+  '4': "Mostly",
+  '5': "Strongly"
+};
+
+function getScaleDescription(scaleValue: InputScaleValue): string {
+  const description = DESCRIPTIVE_MAP[scaleValue as ScaleKey];
+  
+  if (description) {
+    return description;
+  } else {
+    return "Invalid scale value";
+  }
+}
+
+
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 
 export function SurveyRating() {
@@ -15,21 +40,43 @@ export function SurveyRating() {
   const navigate = useNavigate();
   const { surveyData, isLoading } = useSurvey();
   const [selectedRating, setSelectedRating] = useState<number | null>(null);
+  const currentSessionId = Number(sessionId) || 1;
+  const sessionIndex = currentSessionId - 1;
+  const topic = surveyData?.topics?.[sessionIndex];
+  const currentQuestionIndex = Number(questionIndex) || 0;
+  const currentQuestion = topic?.rating_questions[currentQuestionIndex];
+  
+  useEffect(() => {
+    if (!currentQuestion) {
+    setSelectedRating(null);
+    return;
+    }
+    const saved = localStorage.getItem(ANSWERS_KEY);
+    if (saved && currentQuestion) {
+      const data = JSON.parse(saved);
+      const ratings = data.ratings || {};
+      const rating = ratings[currentQuestion.id];
+      setSelectedRating(rating || null);
+    } else {
+      setSelectedRating(null);
+      }
+  }, [sessionId, questionIndex, currentQuestion]);
 
   if (isLoading || !surveyData) {
       return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
 
-  const currentSessionId = Number(sessionId) || 1;
-  const sessionIndex = currentSessionId - 1;
-  const topic = surveyData.topics[sessionIndex];
+
 
   if (!topic) {
     return <div>Session not found</div>;
   }
 
-  const currentQuestionIndex = Number(questionIndex) || 0;
-  const currentQuestion = topic.rating_questions[currentQuestionIndex];
+    
+  if (!currentQuestion) {
+    return <div>Question not found</div>;
+  }
+
   const totalQuestions = topic.rating_questions.length;
 
   // Calculate progress
@@ -46,17 +93,7 @@ export function SurveyRating() {
     1;
 
   // Load saved answer
-  useEffect(() => {
-    const saved = localStorage.getItem(ANSWERS_KEY);
-    if (saved && currentQuestion) {
-      const data = JSON.parse(saved);
-      const ratings = data.ratings || {};
-      const rating = ratings[currentQuestion.id];
-      setSelectedRating(rating || null);
-    } else {
-      setSelectedRating(null);
-    }
-  }, [sessionId, questionIndex, currentQuestion]);
+
 
   // Save answer
   const handleRatingChange = (rating: number) => {
@@ -103,9 +140,7 @@ export function SurveyRating() {
     }
   };
 
-  if (!currentQuestion) {
-    return <div>Question not found</div>;
-  }
+
 
   const attributes = Object.keys(currentQuestion.candidate).filter(k => k !== 'id');
   // The backend returns `options` for rating scale, often [1, 2, 3, 4, 5].
@@ -139,7 +174,7 @@ export function SurveyRating() {
           <RatingScale
             candidate={currentQuestion.candidate}
             attributes={attributes}
-            scale={currentQuestion.options.map(String)} // Converting to string just in case
+            scale={currentQuestion.options.map(getScaleDescription)} // Converting to string just in case
             selectedRating={selectedRating}
             onRatingChange={handleRatingChange}
           />

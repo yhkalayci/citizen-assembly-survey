@@ -25,12 +25,16 @@ export function SurveyBackground() {
   // The backend ID is what we need for submission.
   
   const { surveyData, isLoading } = useSurvey();
+  const navigate = useNavigate();
   
   // If using index in URL:
   const currentIndex = parseInt(questionId || "1") - 1;
 
   const [responses, setResponses] = useState<any>(() => {
-    const saved = localStorage.getItem(ANSWERS_KEY);
+    let saved = null;
+    if (typeof window !== 'undefined') {
+        saved = localStorage.getItem(ANSWERS_KEY);
+    }
     const parsed = saved ? JSON.parse(saved) : {};
     return {
       demographic_info: parsed.demographic_info || {},
@@ -49,7 +53,7 @@ export function SurveyBackground() {
   const currentQuestion = backgroundQuestions[currentIndex];
   const currentQuestionId = currentQuestion?.id;
 
-  const navigate = useNavigate();
+  
 
   const handleAnswer = (answer: string) => {
     if (!currentQuestionId) return;
