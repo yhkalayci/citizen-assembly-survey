@@ -15,20 +15,42 @@ export function SurveyAttributeSelection() {
   const navigate = useNavigate();
   const { surveyData, isLoading } = useSurvey();
   const [selectedAttributes, setSelectedAttributes] = useState<string[]>([]);
+  const currentSessionId = Number(sessionId) || 1;
+  const sessionIndex = currentSessionId - 1;
+  const topic = surveyData?.topics?.[sessionIndex];
+  const attributeQuestion = topic?.attribute_selection_questions?.[0];
+
+
+
+
+
+    useEffect(() => {
+    if (!attributeQuestion) {
+      setSelectedAttributes([]);
+    return;
+    }
+    const saved = localStorage.getItem(ANSWERS_KEY);
+    if (saved) {
+      const data = JSON.parse(saved);
+      const attributeSelection = data.attributeSelection || {};
+      const attributes = attributeSelection[attributeQuestion.id];
+      setSelectedAttributes(attributes || []);
+    } else {
+      setSelectedAttributes([]);
+    }
+  }, [sessionId, attributeQuestion]);
 
   if (isLoading || !surveyData) {
       return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
 
-  const currentSessionId = Number(sessionId) || 1;
-  const sessionIndex = currentSessionId - 1;
-  const topic = surveyData.topics[sessionIndex];
+
 
   if (!topic) {
     return <div>Session not found</div>;
   }
 
-  const attributeQuestion = topic.attribute_selection_questions[0];
+
 
   if (!attributeQuestion) {
     return <div>Question not found</div>;
@@ -52,17 +74,7 @@ export function SurveyAttributeSelection() {
   const totalSteps = backgroundQuestionsCount + (surveyData.topics.length * 10);
 
   // Load saved answer
-  useEffect(() => {
-    const saved = localStorage.getItem(ANSWERS_KEY);
-    if (saved && attributeQuestion) {
-      const data = JSON.parse(saved);
-      const attributeSelection = data.attributeSelection || {};
-      const attributes = attributeSelection[attributeQuestion.id];
-      setSelectedAttributes(attributes || []);
-    } else {
-      setSelectedAttributes([]);
-    }
-  }, [sessionId, attributeQuestion]);
+
 
   // Save answer
   const handleSelectionChange = (attributes: string[]) => {

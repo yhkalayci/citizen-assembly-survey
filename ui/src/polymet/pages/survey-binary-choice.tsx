@@ -16,21 +16,46 @@ export function SurveyBinaryChoice() {
   const { surveyData, isLoading } = useSurvey();
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
 
-  if (isLoading || !surveyData) {
-      return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
-  }
+
 
   const currentSessionId = Number(sessionId) || 1;
   const sessionIndex = currentSessionId - 1;
-  const topic = surveyData.topics[sessionIndex];
+  const topic = surveyData?.topics?.[sessionIndex];
+  const currentQuestionIndex = Number(questionIndex) || 0;
+  const currentQuestion = topic?.pairwise_questions?.[currentQuestionIndex]; 
+  
+
+  useEffect(() => {
+      if (!currentQuestion) {
+        setSelectedChoice(null);
+        return;
+    }
+  const saved = localStorage.getItem(ANSWERS_KEY);
+  if (saved) {
+    const data = JSON.parse(saved);
+    const binaryChoice = data.binaryChoice || {};
+    const answer = binaryChoice[currentQuestion.id];
+    setSelectedChoice(answer || null);
+  } else {
+    setSelectedChoice(null);
+  }
+  }, [sessionId, questionIndex, currentQuestion]);
 
   if (!topic) {
     return <div>Session not found</div>;
   }
+  if (isLoading || !surveyData) {
+    return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+  }
+  if (!currentQuestion) {
+  return <div>Question not found</div>;
+  }
 
-  const currentQuestionIndex = Number(questionIndex) || 0;
-  const currentQuestion = topic.pairwise_questions[currentQuestionIndex];
   const totalQuestions = topic.pairwise_questions.length;
+
+  
+
+
 
   // Calculate progress
   const backgroundQuestionsCount = surveyData["demographic info"].length;
@@ -44,17 +69,7 @@ export function SurveyBinaryChoice() {
     1;
 
   // Load saved answer
-  useEffect(() => {
-    const saved = localStorage.getItem(ANSWERS_KEY);
-    if (saved && currentQuestion) {
-      const data = JSON.parse(saved);
-      const binaryChoice = data.binaryChoice || {};
-      const answer = binaryChoice[currentQuestion.id];
-      setSelectedChoice(answer || null);
-    } else {
-      setSelectedChoice(null);
-    }
-  }, [sessionId, questionIndex, currentQuestion]);
+
 
   // Save answer
   const handleSelection = (candidateId: string) => {
