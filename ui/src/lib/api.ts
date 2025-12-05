@@ -39,3 +39,20 @@ export async function submitSurvey(data: any) {
 
   return response.json();
 }
+
+export async function getStats() {
+  // Use /api/stats/ endpoint
+  const baseUrl = API_BASE_URL.replace(/\/survey\/?$/, "");
+  const response = await fetch(`${baseUrl}/stats/`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch statistics: ${response.statusText}`);
+  }
+
+  return response.json();
+}

@@ -2,3 +2,7 @@ django
 djangorestframework
 django-cors-headers
 gunicorn
+celery
+redis
+django-celery-results
+pandas

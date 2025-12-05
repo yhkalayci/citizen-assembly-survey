@@ -12,6 +12,7 @@ class Surveyer(models.Model):
         return f"Surveyer {self.browser_id}"
 
 class Topic(models.Model):
+    tab_name = models.CharField(max_length=255)
     short_name = models.CharField(max_length=255)
     description = models.TextField()
 
