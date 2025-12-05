@@ -5,3 +5,4 @@ gunicorn
 celery
 redis
 django-celery-results
+pandas

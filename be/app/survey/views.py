@@ -1,3 +1,4 @@
+from django.utils import timezone
 from django.shortcuts import render
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -84,7 +85,7 @@ class StartSurveyView(APIView):
         if not browser_id:
             return Response({"error": "browser_id is required"}, status=status.HTTP_400_BAD_REQUEST)
         
-        surveyer = Surveyer.objects.create(browser_id=browser_id)
+        surveyer = Surveyer.objects.create(browser_id=browser_id, started_at=timezone.now())
         
         # Create survey structure (questions/candidates) for this surveyer
         create_survey(surveyer)
@@ -184,6 +185,8 @@ class SubmitSurveyView(APIView):
         # Let's assume browser_id identifies the surveyer.
         
         surveyer = get_object_or_404(Surveyer, browser_id=browser_id) # Get the surveyer instance
+        surveyer.completed_at = timezone.now()
+        surveyer.save()
         
         # Save Demographic Info
         demographic_info = data.get('demographic_info', {})

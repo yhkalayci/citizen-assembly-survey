@@ -117,3 +117,26 @@ The application will typically run at `http://localhost:5173` (check the termina
 1.  Start the **Backend** server in one terminal.
 2.  Start the **Frontend** server in another terminal.
 3.  Open the frontend URL in your browser to access the application.
+
+
+
+## Setup
+
+```bash
+cd /be/app
+python manage.py migrate
+python manage.py shell
+> from populate_questions import populate
+> populate()
+
+python manage.py createsuperuser
+    > admin
+    > admin
+python manage.py runserver -> it will start serving at :8000
+
+cd /ui
+npm install
+modify /ui/public/config.js to point to local backend:
+    API_BASE_URL: "http://127.0.0.1:8000/api/survey"
+npm run dev 
+```
