@@ -7,6 +7,10 @@ import { ScenarioSummary } from "@/polymet/components/scenario-summary";
 import { Button } from "@/components/ui/button";
 import { useSurvey } from "@/context/survey-context";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { 
+  shuffleArray, // Although you might not need this here, it's available
+  usePermutedAttributes 
+} from "@/hooks/usePermutation";
 
 // Define the types
 type ScaleKey = '1' | '2' | '3' | '4' | '5';
@@ -45,6 +49,12 @@ export function SurveyRating() {
   const topic = surveyData?.topics?.[sessionIndex];
   const currentQuestionIndex = Number(questionIndex) || 0;
   const currentQuestion = topic?.rating_questions[currentQuestionIndex];
+  const attributes = currentQuestion 
+      ? Object.keys(currentQuestion?.candidate).filter(k => k !== 'id')
+      : []; 
+  
+  // C. This hook MUST be called UNCONDITIONALLY here.
+  const permutedAttributes = usePermutedAttributes(attributes, topic?.short_name || 'default');
   
   useEffect(() => {
     if (!currentQuestion) {
@@ -142,7 +152,7 @@ export function SurveyRating() {
 
 
 
-  const attributes = Object.keys(currentQuestion.candidate).filter(k => k !== 'id');
+
   // The backend returns `options` for rating scale, often [1, 2, 3, 4, 5].
   // The component expects strings? Let's check RatingScale usage.
   // The original code had `scale: ["Not at all", ...]`
@@ -173,7 +183,7 @@ export function SurveyRating() {
 
           <RatingScale
             candidate={currentQuestion.candidate}
-            attributes={attributes}
+            attributes={permutedAttributes}
             scale={currentQuestion.options.map(getScaleDescription)} // Converting to string just in case
             selectedRating={selectedRating}
             onRatingChange={handleRatingChange}

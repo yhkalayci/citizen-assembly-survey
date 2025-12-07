@@ -6,6 +6,10 @@ import { RankingGrid } from "@/polymet/components/ranking-grid";
 import { ScenarioSummary } from "@/polymet/components/scenario-summary";
 import { Button } from "@/components/ui/button";
 import { useSurvey } from "@/context/survey-context";
+import { 
+  shuffleArray, // Although you might not need this here, it's available
+  usePermutedAttributes 
+} from "@/hooks/usePermutation";
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 
@@ -45,6 +49,9 @@ export function SurveyRanking() {
     
   const topic = surveyData?.topics?.[sessionIndex];
   const currentQuestion = topic?.ranking_questions?.[currentQuestionIndex];
+  const candidates = currentQuestion?.candidates || [];
+  const attributes = candidates.length > 0 && candidates[0] ? Object.keys(candidates[0]).filter(k => k !== 'id') : [];
+  const permutedAttributes = usePermutedAttributes(attributes, topic?.short_name || 'default');
   
   const currentRanking = currentQuestion
     ? responses.rankings?.[currentQuestion.id]
@@ -158,9 +165,6 @@ export function SurveyRanking() {
     currentQuestionIndex + 1;
 
   const totalSteps = backgroundQuestionsCount + (surveyData.topics.length * 10);
-  
-  const candidates = currentQuestion.candidates || [];
-  const attributes = candidates.length > 0 && candidates[0] ? Object.keys(candidates[0]).filter(k => k !== 'id') : [];
 
   return (
     <div className="min-h-screen p-6">
@@ -186,7 +190,7 @@ export function SurveyRanking() {
             </div>
             <RankingGrid
               candidates={candidates}
-              attributes={attributes}
+              attributes={permutedAttributes}
               question="Rank the candidates"
               instructions="Drag and drop candidates to rank them."
               initialRanking={responses.rankings?.[currentQuestion.id]}
