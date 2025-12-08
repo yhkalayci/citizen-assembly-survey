@@ -22,10 +22,10 @@ export function RatingScale({
       <Card className="p-6 border-2 border-border">
         <div className="space-y-4">
           <h3 className="text-lg font-semibold">{candidate.name || `Candidate ${candidate.id.substring(0, 4)}`}</h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="space-y-3">
             {attributes.map((attr) => (
-              <div key={attr} className="space-y-1">
-                <span className="text-xs text-muted-foreground">{attr}</span>
+              <div key={attr} className="flex justify-between items-center py-2 border-b border-border/50 last:border-0">
+                <span className="text-sm text-muted-foreground">{attr}:</span>
                 <p className="text-sm font-medium">
                   {candidate[attr]}
                 </p>
