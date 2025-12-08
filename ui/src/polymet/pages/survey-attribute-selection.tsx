@@ -7,6 +7,10 @@ import { ScenarioSummary } from "@/polymet/components/scenario-summary";
 import { Button } from "@/components/ui/button";
 import { useSurvey } from "@/context/survey-context";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { 
+  shuffleArray, // Although you might not need this here, it's available
+  usePermutedAttributes 
+} from "@/hooks/usePermutation";
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 
@@ -19,6 +23,7 @@ export function SurveyAttributeSelection() {
   const sessionIndex = currentSessionId - 1;
   const topic = surveyData?.topics?.[sessionIndex];
   const attributeQuestion = topic?.attribute_selection_questions?.[0];
+  const permutedAttributes = usePermutedAttributes(attributeQuestion?.options || [], topic?.short_name || 'default');
 
 
 
@@ -140,7 +145,7 @@ export function SurveyAttributeSelection() {
           </div>
 
           <AttributeSelector
-            attributes={attributeQuestion.options}
+            attributes={permutedAttributes}
             selectedAttributes={selectedAttributes}
             maxSelection={maxSelection}
             onSelectionChange={handleSelectionChange}
