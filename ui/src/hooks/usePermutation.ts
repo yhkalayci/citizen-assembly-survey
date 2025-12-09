@@ -1,5 +1,6 @@
 import {useMemo} from 'react';
 
+
   /**
  * Fisher-Yates (Knuth) Shuffle algorithm.
  * @param array - The array to shuffle.
@@ -31,12 +32,43 @@ import {useMemo} from 'react';
    * * @param initialAttributes The original, ordered array of attributes.
    * @returns The array of attributes in a fixed random order.
    */
-  export function usePermutedAttributes<T>(initialAttributes: T[], fixedKey: string | number): T[] {
-    // 1. Use useMemo to ensure the shuffle only happens once per component lifetime.
-    // The empty dependency array [] makes it run only on the initial render.
-    const permutedOrder = useMemo(() => {
-      return shuffleArray(initialAttributes);
-    }, [fixedKey]); // Dependency is included if the initial list *could* change
+const STORAGE_PREFIX = 'surveyShuffle_';
 
-    return permutedOrder;
-    };
+export function usePermutedAttributes<T>(initialArray: T[], browserId: string): T[] {
+  
+  const uniqueStorageKey = `${STORAGE_PREFIX}attributeOrder_${browserId}`; 
+
+  const permutedOrder = useMemo(() => {
+    
+    // 🛑 CRITICAL CHECK: If the initial array is empty, we must return empty
+    // and skip the storage/shuffle logic, otherwise we cache an empty list forever.
+    if (!initialArray || initialArray.length === 0) {
+      return [];
+    }
+
+    // --- 1. CHECK LOCAL STORAGE ---
+    const savedOrder = localStorage.getItem(uniqueStorageKey);
+    if (savedOrder) {
+      try {
+        // Return the saved order if found
+        return JSON.parse(savedOrder) as T[]; 
+      } catch (e) {
+        // ... (error handling) ...
+      }
+    }
+    
+    // --- 2. SHUFFLE & SAVE (Only runs if Local Storage load fails AND initialArray is NOT empty) ---
+    const shuffled = shuffleArray(initialArray);
+    
+    try {
+        localStorage.setItem(uniqueStorageKey, JSON.stringify(shuffled));
+    } catch (e) {
+        console.warn("Local storage save failed:", e);
+    }
+    
+    return shuffled;
+    
+  }, [browserId, initialArray, uniqueStorageKey]); 
+
+  return permutedOrder;
+};

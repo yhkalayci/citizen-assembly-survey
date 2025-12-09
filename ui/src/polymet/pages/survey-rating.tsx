@@ -42,19 +42,13 @@ const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 export function SurveyRating() {
   const { sessionId, questionIndex } = useParams();
   const navigate = useNavigate();
-  const { surveyData, isLoading } = useSurvey();
+  const { surveyData, isLoading, fixedPermutedAttributes } = useSurvey();
   const [selectedRating, setSelectedRating] = useState<number | null>(null);
   const currentSessionId = Number(sessionId) || 1;
   const sessionIndex = currentSessionId - 1;
   const topic = surveyData?.topics?.[sessionIndex];
   const currentQuestionIndex = Number(questionIndex) || 0;
   const currentQuestion = topic?.rating_questions[currentQuestionIndex];
-  const attributes = currentQuestion 
-      ? Object.keys(currentQuestion?.candidate).filter(k => k !== 'id')
-      : []; 
-  
-  // C. This hook MUST be called UNCONDITIONALLY here.
-  const permutedAttributes = usePermutedAttributes(attributes, topic?.short_name || 'default');
   
   useEffect(() => {
     if (!currentQuestion) {
@@ -183,7 +177,7 @@ export function SurveyRating() {
 
           <RatingScale
             candidate={currentQuestion.candidate}
-            attributes={permutedAttributes}
+            attributes={fixedPermutedAttributes}
             scale={currentQuestion.options.map(getScaleDescription)} // Converting to string just in case
             selectedRating={selectedRating}
             onRatingChange={handleRatingChange}

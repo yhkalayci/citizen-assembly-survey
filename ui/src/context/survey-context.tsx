@@ -1,11 +1,16 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import React, { createContext, useContext, useState, useEffect, useMemo, ReactNode } from "react";
 import { startSurvey as fetchSurvey } from "@/lib/api";
 import { SurveyData } from "@/polymet/data/types";
 import { COMPLETION_KEY } from "@/polymet/data/submission-utils";
+import { 
+  shuffleArray, // Although you might not need this here, it's available
+  usePermutedAttributes 
+} from "@/hooks/usePermutation";
 
 interface SurveyContextType {
   surveyData: SurveyData | null;
   browserId: string | null;
+  fixedPermutedAttributes: string[];
   isLoading: boolean;
   error: string | null;
   isCompleted: boolean;
@@ -20,6 +25,25 @@ export function SurveyProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isCompleted, setIsCompleted] = useState(false);
+
+  const masterAttributes = useMemo(() => {
+    const firstTopic = surveyData?.topics?.[0];
+    const firstQuestion = firstTopic?.pairwise_questions?.[0];
+    
+    // Safely extract the keys from the candidate object (excluding 'id')
+    if (firstQuestion && firstQuestion.candidate1) {
+      return Object.keys(firstQuestion.candidate1).filter(k => k !== 'id');
+    }
+    return [];
+  }, [surveyData]); // Dependency is surveyData. This list only changes if the survey data changes.
+
+  // 2. --- GENERATE FIXED PERMUTATION (USING THE HOOK) ---
+  // Call the hook UNCONDITIONALLY. 
+  // It handles Local Storage persistence using the unique browserId.
+  const fixedPermutedAttributes = usePermutedAttributes(
+    masterAttributes, 
+    browserId || 'loading-key' // Pass the unique ID for persistence
+  );
 
   const STORAGE_KEY = "citizenAssemblySurveyData_v2";
   const BROWSER_ID_KEY = "citizenAssemblyBrowserId";
@@ -71,17 +95,27 @@ export function SurveyProvider({ children }: { children: ReactNode }) {
       setIsLoading(false);
     }
   };
+  const contextValue = useMemo(() => ({
+    surveyData,
+    browserId,
+    isLoading,
+    error,
+    isCompleted,
+    startSurvey,
+    fixedPermutedAttributes, // 🚨 Expose the stable, shuffled list
+  }), [
+    surveyData,
+    browserId,
+    isLoading,
+    error,
+    isCompleted,
+    // Add the new dependency to ensure context updates when the list is ready
+    fixedPermutedAttributes
+  ]);
 
   return (
     <SurveyContext.Provider
-      value={{
-        surveyData,
-        browserId,
-        isLoading,
-        error,
-        isCompleted,
-        startSurvey,
-      }}
+      value={contextValue}
     >
       {children}
     </SurveyContext.Provider>
