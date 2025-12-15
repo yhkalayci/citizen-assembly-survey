@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
-import { startSurvey as fetchSurvey } from "@/lib/api";
+import { startSurvey as fetchSurvey, saveDemographics as fetchDemographicsSubmit } from "@/lib/api";
 import { SurveyData } from "@/polymet/data/types";
 import { COMPLETION_KEY } from "@/polymet/data/submission-utils";
 
@@ -10,6 +10,7 @@ interface SurveyContextType {
   error: string | null;
   isCompleted: boolean;
   startSurvey: () => Promise<void>;
+  saveDemographics: (demographicInfo: any) => Promise<void>;
 }
 
 const SurveyContext = createContext<SurveyContextType | undefined>(undefined);
@@ -72,6 +73,36 @@ export function SurveyProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const saveDemographics = async (demographicInfo: any) => {
+    setIsLoading(true);
+    setError(null);
+    try {
+        if (!browserId) throw new Error("No browser ID");
+        const data = await fetchDemographicsSubmit(browserId, demographicInfo);
+        
+        // Merge topics into surveyData
+        setSurveyData(prev => {
+            if (!prev) return data;
+            return {
+                ...prev,
+                topics: data.topics
+            };
+        });
+        
+        // Update local storage
+        const currentStored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        const newData = { ...currentStored, topics: data.topics };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(newData));
+        
+    } catch (err) {
+        console.error("Failed to save demographics:", err);
+        setError("Failed to save demographics. Please try again.");
+        throw err;
+    } finally {
+        setIsLoading(false);
+    }
+  }
+
   return (
     <SurveyContext.Provider
       value={{
@@ -81,6 +112,7 @@ export function SurveyProvider({ children }: { children: ReactNode }) {
         error,
         isCompleted,
         startSurvey,
+        saveDemographics,
       }}
     >
       {children}

@@ -40,6 +40,25 @@ export async function submitSurvey(data: any) {
   return response.json();
 }
 
+export async function saveDemographics(browserId: string, demographicInfo: any) {
+  const response = await fetch(`${API_BASE_URL}/demographics/`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ 
+        browser_id: browserId,
+        demographic_info: demographicInfo 
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to save demographics: ${response.statusText}`);
+  }
+
+  return response.json();
+}
+
 export async function submitContactMessage(data: { email: string; subject: string; message: string; }) {
   const response = await fetch(`${API_BASE_URL}/contact/`, {
     method: "POST",

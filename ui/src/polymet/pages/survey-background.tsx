@@ -24,7 +24,7 @@ export function SurveyBackground() {
   // or we find the question by ID.
   // The backend ID is what we need for submission.
   
-  const { surveyData, isLoading } = useSurvey();
+  const { surveyData, isLoading, saveDemographics } = useSurvey();
   const navigate = useNavigate();
   
   // If using index in URL:
@@ -68,9 +68,20 @@ export function SurveyBackground() {
     localStorage.setItem(ANSWERS_KEY, JSON.stringify(updatedResponses));
   };
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (!currentQuestionId || !responses.demographic_info[currentQuestionId]) return;
-    navigate(getNextRoute());
+    
+    if (currentIndex < backgroundQuestions.length - 1) {
+      navigate(`/background/${currentIndex + 2}`);
+    } else {
+      try {
+        await saveDemographics(responses.demographic_info);
+        navigate("/instruction/1");
+      } catch (e) {
+        console.error(e);
+        alert("Failed to submit demographics. Please try again.");
+      }
+    }
   };
 
   const handleBack = () => {
