@@ -91,3 +91,12 @@ class Questions(models.Model):
     
     def __str__(self):
         return f"{self.type} - {self.text[:50]}"
+
+class Message(models.Model):
+    email = models.EmailField()
+    subject = models.CharField(max_length=255)
+    message = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Message from {self.email}: {self.subject}"

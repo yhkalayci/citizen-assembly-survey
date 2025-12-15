@@ -40,6 +40,45 @@ export async function submitSurvey(data: any) {
   return response.json();
 }
 
+export async function saveDemographics(browserId: string, demographicInfo: any) {
+  const response = await fetch(`${API_BASE_URL}/demographics/`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ 
+        browser_id: browserId,
+        demographic_info: demographicInfo 
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to save demographics: ${response.statusText}`);
+  }
+
+  return response.json();
+}
+
+export async function submitContactMessage(data: { email: string; subject: string; message: string; }) {
+  const response = await fetch(`${API_BASE_URL}/contact/`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      email: data.email,
+      subject: data.subject, // Map title to subject if needed, or update frontend to use subject
+      message: data.message  // Map body to message if needed
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to send message: ${response.statusText}`);
+  }
+
+  return response.json();
+}
+
 export async function getStats() {
   // Use /api/stats/ endpoint
   const baseUrl = API_BASE_URL.replace(/\/survey\/?$/, "");

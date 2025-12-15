@@ -26,38 +26,60 @@ export function RankingCandidateCard({
   return (
     <div
       className={`
-        bg-card border border-border rounded-lg p-4 transition-all
+        bg-card border border-border rounded-lg p-3 md:p-4 transition-all
         ${isDragging ? "opacity-50 scale-95" : "opacity-100 scale-100"}
         hover:shadow-md cursor-move
       `}
     >
-      <div className="flex items-center gap-3">
-        <div className="flex items-center gap-2 min-w-[80px]">
-          <GripVerticalIcon className="w-5 h-5 text-muted-foreground" />
+      <div className="flex items-start md:items-center gap-2 md:gap-3">
+        {/* Rank indicator */}
+        <div className="flex items-center gap-1 md:gap-2 min-w-[50px] md:min-w-[80px] flex-shrink-0">
+          <GripVerticalIcon className="w-4 h-4 md:w-5 md:h-5 text-muted-foreground" />
 
-          <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-primary-foreground text-sm font-semibold">
+          <div className="flex items-center justify-center w-7 h-7 md:w-8 md:h-8 rounded-full bg-primary text-primary-foreground text-xs md:text-sm font-semibold flex-shrink-0">
             {rank}
           </div>
         </div>
 
-        <div className="flex-1 grid grid-cols-5 gap-4 items-center">
-          <div className="font-semibold">{candidate.name || `Candidate ${candidate.id.substring(0, 4)}`}</div>
-          {attributes.map((attr) => (
-            <div key={attr} className="text-sm">
-              <div className="text-muted-foreground text-xs mb-1">{attr}</div>
-              <div className="font-medium">
-                {candidate[attr]}
+        {/* Attributes grid - responsive layout */}
+        <div className="flex-1 min-w-0">
+          {/* Desktop: Grid layout with candidate name */}
+          <div className="hidden md:grid md:grid-cols-6 gap-3 lg:gap-4 items-center">
+            <div className="font-semibold truncate">{candidate.name || `Candidate ${candidate.id.substring(0, 4)}`}</div>
+            {attributes.map((attr) => (
+              <div key={attr} className="text-sm min-w-0">
+                <div className="text-muted-foreground text-xs mb-1 truncate">
+                  {attr}
+                </div>
+                <div className="font-medium text-xs lg:text-sm break-words">
+                  {candidate[attr]}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+
+          {/* Mobile: Stacked layout without candidate name */}
+          <div className="md:hidden grid grid-cols-2 gap-2 text-xs">
+            {attributes.map((attr) => (
+              <div key={attr} className="min-w-0">
+                <div className="text-muted-foreground text-[10px] mb-0.5 truncate">
+                  {attr}
+                </div>
+                <div className="font-medium break-words leading-tight">
+                  {candidate[attr]}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
+        {/* Action buttons */}
         {(onMoveUp || onMoveDown) && (
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1 flex-shrink-0">
             <Button
               variant="outline"
               size="icon"
-              className="h-8 w-8"
+              className="h-7 w-7 md:h-8 md:w-8"
               onClick={(e) => {
                 e.stopPropagation();
                 onMoveUp?.();
@@ -65,12 +87,12 @@ export function RankingCandidateCard({
               disabled={isFirst}
               title="Move up"
             >
-              <ChevronUpIcon className="h-4 w-4" />
+              <ChevronUpIcon className="h-3 w-3 md:h-4 md:w-4" />
             </Button>
             <Button
               variant="outline"
               size="icon"
-              className="h-8 w-8"
+              className="h-7 w-7 md:h-8 md:w-8"
               onClick={(e) => {
                 e.stopPropagation();
                 onMoveDown?.();
@@ -78,7 +100,7 @@ export function RankingCandidateCard({
               disabled={isLast}
               title="Move down"
             >
-              <ChevronDownIcon className="h-4 w-4" />
+              <ChevronDownIcon className="h-3 w-3 md:h-4 md:w-4" />
             </Button>
           </div>
         )}

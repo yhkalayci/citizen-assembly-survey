@@ -15,18 +15,20 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import heroImage from "@/assets/hero.png";
-import questionsImage from "@/assets/questions.png";
+import { SiteNavigation } from "@/polymet/components/site-navigation";
+import heroImg from "@/assets/heroimg.png";
 
 export function SurveyLanding() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-background via-background to-muted/30">
+      <SiteNavigation />
+
       {/* Hero Section */}
-      <div className="container mx-auto px-4 py-12 md:py-20 max-w-7xl">
-        {/* Hero with Visual */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
-          <div className="space-y-6">
-            <div className="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium mb-2">
+      <div className="container mx-auto px-4 py-8 md:py-12 max-w-[1400px]">
+        {/* Hero with Visual - Overlapping Layout */}
+        <div className="relative grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-0 items-center mb-20">
+          <div className="space-y-4 relative z-10 lg:pr-8">
+            <div className="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium mb-1">
               Academic Research Study
             </div>
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-tight">
@@ -36,49 +38,202 @@ export function SurveyLanding() {
               Help us understand how demographic attributes influence
               representation preferences in citizen assemblies
             </p>
-            <div className="flex flex-wrap gap-4 pt-4">
+            <div className="flex flex-wrap gap-4 pt-2">
               <Link to="/welcome">
                 <Button
                   size="lg"
-                  className="text-lg px-8 py-6 h-auto shadow-lg hover:shadow-xl transition-shadow"
+                  className="text-base px-8 py-5 h-auto shadow-lg hover:shadow-xl transition-shadow"
                 >
                   Start Survey
                   <ArrowRightIcon className="w-5 h-5 ml-2" />
                 </Button>
               </Link>
-              <Link to="/statistics">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="text-lg px-8 py-6 h-auto"
-                >
-                  View Statistics
-                  <BarChart3Icon className="w-5 h-5 ml-2" />
-                </Button>
-              </Link>
-              <Link to="/data-download">
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="text-lg px-8 py-6 h-auto"
-                >
-                  Download Data
-                  <DownloadIcon className="w-5 h-5 ml-2" />
-                </Button>
-              </Link>
             </div>
           </div>
 
-          {/* Hero Illustration Placeholder */}
-          <div className="relative">
-            <img
-              src={heroImage}
-              alt="Citizen Assembly Representation"
-              className="w-full h-auto rounded-3xl shadow-2xl relative z-10"
-            />
+          {/* Hero Image - Wider and Slightly Longer */}
+          <div className="relative lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 lg:w-[55%] mt-8 lg:mt-0">
+            <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-primary/20 via-accent/15 to-primary/10">
+              <img
+                src={heroImg}
+                alt="Diverse group of citizen assembly participants"
+                className="w-full h-auto object-contain"
+              />
+            </div>
             {/* Decorative elements */}
             <div className="absolute -top-4 -right-4 w-24 h-24 bg-primary/10 rounded-full blur-2xl"></div>
             <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-primary/5 rounded-full blur-3xl"></div>
+          </div>
+        </div>
+
+        {/* Partner Institutes Banner */}
+        <div className="mb-20">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl md:text-3xl font-bold">
+              Partner Institutes
+            </h2>
+          </div>
+
+          <div className="bg-card border border-border rounded-2xl p-8">
+            <div className="grid grid-cols-5 gap-8 items-center">
+              {/* Empty Space */}
+              <div></div>
+
+              {/* USC Logo */}
+              <div className="flex items-center justify-center p-6">
+                <img
+                  src="https://assets.polymet.ai/miniature-coffee-818336"
+                  alt="USC - University of Southern California"
+                  className="h-[108px] w-auto object-contain"
+                />
+              </div>
+
+              {/* Empty Space */}
+              <div></div>
+
+              {/* Sortition Foundation Logo */}
+              <div className="flex items-center justify-center p-6">
+                <img
+                  src="https://assets.polymet.ai/scornful-pink-998888"
+                  alt="Sortition Foundation"
+                  className="h-[119px] w-auto object-contain"
+                />
+              </div>
+
+              {/* Empty Space */}
+              <div></div>
+            </div>
+          </div>
+        </div>
+
+        {/* What is Citizen Assemblies Section */}
+        <div className="mb-20">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            {/* Left Column - What is Citizen Assemblies */}
+            <div className="bg-card border border-border rounded-2xl p-8 space-y-6">
+              <div className="space-y-4">
+                <div className="inline-flex items-center gap-3 mb-2">
+                  <UsersIcon className="w-8 h-8 text-primary" />
+
+                  <h2 className="text-3xl font-bold">
+                    What are Citizen Assemblies?
+                  </h2>
+                </div>
+                <p className="text-muted-foreground leading-relaxed">
+                  Citizen assemblies are deliberative democratic processes where
+                  a group of randomly selected citizens come together to learn
+                  about, discuss, and make recommendations on specific policy
+                  issues.
+                </p>
+                <p className="text-muted-foreground leading-relaxed">
+                  Unlike traditional representative democracy, citizen
+                  assemblies aim to create a microcosm of the broader
+                  population, ensuring diverse perspectives are heard in
+                  policy-making processes.
+                </p>
+                <div className="pt-4 space-y-3">
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2Icon className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
+
+                    <div>
+                      <h4 className="font-semibold mb-1">Random Selection</h4>
+                      <p className="text-base text-muted-foreground">
+                        Participants are chosen through sortition to represent
+                        the population
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2Icon className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
+
+                    <div>
+                      <h4 className="font-semibold mb-1">
+                        Informed Deliberation
+                      </h4>
+                      <p className="text-base text-muted-foreground">
+                        Members learn from experts and discuss issues in depth
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2Icon className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
+
+                    <div>
+                      <h4 className="font-semibold mb-1">
+                        Policy Recommendations
+                      </h4>
+                      <p className="text-base text-muted-foreground">
+                        Assemblies produce actionable recommendations for
+                        policymakers
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column - Survey Objective */}
+            <div className="bg-card border border-border rounded-2xl p-8 space-y-6">
+              <div className="space-y-4">
+                <div className="inline-flex items-center gap-3 mb-2">
+                  <BarChart3Icon className="w-8 h-8 text-primary" />
+
+                  <h2 className="text-3xl font-bold">Survey Objective</h2>
+                </div>
+                <p className="text-muted-foreground leading-relaxed">
+                  This research aims to understand how demographic
+                  characteristics influence people's preferences for
+                  representation in citizen assemblies.
+                </p>
+                <p className="text-muted-foreground leading-relaxed">
+                  By examining which demographic attributes matter most to
+                  people when choosing representatives, we can better design
+                  citizen assemblies that truly reflect the diversity of the
+                  population they serve.
+                </p>
+                <div className="pt-4 space-y-3">
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2Icon className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
+
+                    <div>
+                      <h4 className="font-semibold mb-1">
+                        Representation Preferences
+                      </h4>
+                      <p className="text-base text-muted-foreground">
+                        Understand which demographic attributes people value in
+                        representatives
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2Icon className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
+
+                    <div>
+                      <h4 className="font-semibold mb-1">
+                        Context Sensitivity
+                      </h4>
+                      <p className="text-base text-muted-foreground">
+                        Explore how preferences change across different policy
+                        topics
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2Icon className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
+
+                    <div>
+                      <h4 className="font-semibold mb-1">
+                        Improving Democracy
+                      </h4>
+                      <p className="text-base text-muted-foreground">
+                        Inform the design of more inclusive and representative
+                        assemblies
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -104,13 +259,13 @@ export function SurveyLanding() {
                 className="bg-card border border-border rounded-xl px-6 data-[state=open]:shadow-lg transition-shadow"
               >
                 <AccordionTrigger className="text-xl font-semibold hover:no-underline py-6">
-                  Is my participation anonymous?
+                  🎭 Is my identity protected?
                 </AccordionTrigger>
                 <AccordionContent className="text-base text-muted-foreground leading-relaxed pb-6">
-                  Yes, your participation is completely anonymous. We do not
+                  Absolutely! Your participation is 100% anonymous. We don't
                   collect any personally identifiable information such as names,
                   email addresses, IP addresses, or location data. Your
-                  responses cannot be traced back to you.
+                  responses cannot be traced back to you in any way.
                 </AccordionContent>
               </AccordionItem>
 
@@ -119,14 +274,14 @@ export function SurveyLanding() {
                 className="bg-card border border-border rounded-xl px-6 data-[state=open]:shadow-lg transition-shadow"
               >
                 <AccordionTrigger className="text-xl font-semibold hover:no-underline py-6">
-                  How is my data stored?
+                  💾 Where does my data go?
                 </AccordionTrigger>
                 <AccordionContent className="text-base text-muted-foreground leading-relaxed pb-6">
-                  Your responses are stored locally in your browser while you
-                  complete the survey. Upon submission, the data is securely
+                  Your responses are saved locally in your browser as you work
+                  through the survey. When you submit, your data is securely
                   transmitted to our research database using encrypted
-                  connections. All data is stored on secure servers with
-                  restricted access.
+                  connections (HTTPS/TLS). All data is stored on secure servers
+                  with strict access controls.
                 </AccordionContent>
               </AccordionItem>
 
@@ -135,14 +290,14 @@ export function SurveyLanding() {
                 className="bg-card border border-border rounded-xl px-6 data-[state=open]:shadow-lg transition-shadow"
               >
                 <AccordionTrigger className="text-xl font-semibold hover:no-underline py-6">
-                  How will my data be used?
+                  🔬 What happens with my responses?
                 </AccordionTrigger>
                 <AccordionContent className="text-base text-muted-foreground leading-relaxed pb-6">
                   Your data will be used exclusively for academic research on
                   representation in citizen assemblies. Results will be
-                  published in aggregate form only, with no individual responses
-                  identifiable. The data may be shared with other researchers in
-                  anonymized form.
+                  published in aggregate form only—no individual responses will
+                  ever be identifiable. The anonymized data may be shared with
+                  other researchers to advance democratic innovation.
                 </AccordionContent>
               </AccordionItem>
 
@@ -151,13 +306,14 @@ export function SurveyLanding() {
                 className="bg-card border border-border rounded-xl px-6 data-[state=open]:shadow-lg transition-shadow"
               >
                 <AccordionTrigger className="text-xl font-semibold hover:no-underline py-6">
-                  What security measures are in place?
+                  🛡️ How secure is my information?
                 </AccordionTrigger>
                 <AccordionContent className="text-base text-muted-foreground leading-relaxed pb-6">
                   We use industry-standard encryption (HTTPS/TLS) for all data
                   transmission. Our servers are protected by firewalls and
-                  access controls. Only authorized research team members can
-                  access the data, and all access is logged and monitored.
+                  multi-layer access controls. Only authorized research team
+                  members can access the data, and all access is logged and
+                  monitored for security.
                 </AccordionContent>
               </AccordionItem>
 
@@ -166,13 +322,14 @@ export function SurveyLanding() {
                 className="bg-card border border-border rounded-xl px-6 data-[state=open]:shadow-lg transition-shadow"
               >
                 <AccordionTrigger className="text-xl font-semibold hover:no-underline py-6">
-                  Can I withdraw my data?
+                  🚪 Can I change my mind later?
                 </AccordionTrigger>
                 <AccordionContent className="text-base text-muted-foreground leading-relaxed pb-6">
-                  Since responses are anonymous, we cannot identify and remove
-                  individual submissions after they are submitted. However, you
-                  can stop participating at any time before completing the
-                  survey, and your partial responses will not be submitted.
+                  You can stop participating at any time before completing the
+                  survey, and your partial responses won't be submitted.
+                  However, since responses are completely anonymous, we cannot
+                  identify and remove individual submissions after they've been
+                  submitted. This anonymity protects your privacy!
                 </AccordionContent>
               </AccordionItem>
 
@@ -181,13 +338,14 @@ export function SurveyLanding() {
                 className="bg-card border border-border rounded-xl px-6 data-[state=open]:shadow-lg transition-shadow"
               >
                 <AccordionTrigger className="text-xl font-semibold hover:no-underline py-6">
-                  Is this research ethically approved?
+                  ✅ Is this research ethically approved?
                 </AccordionTrigger>
                 <AccordionContent className="text-base text-muted-foreground leading-relaxed pb-6">
-                  Yes, this research has been reviewed and approved by our
-                  institutional review board (IRB). The study follows all
+                  Yes! This research has been thoroughly reviewed and approved
+                  by our institutional review board (IRB). The study follows all
                   ethical guidelines for human subjects research, including
                   informed consent, data protection, and participant rights.
+                  Your wellbeing and privacy are our top priorities.
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
@@ -228,7 +386,7 @@ export function SurveyLanding() {
                       <h4 className="font-semibold mb-1">
                         Pairwise Comparison
                       </h4>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-base text-muted-foreground">
                         Choose between two candidates based on who would better
                         represent you
                       </p>
@@ -240,7 +398,7 @@ export function SurveyLanding() {
 
                     <div>
                       <h4 className="font-semibold mb-1">Rating Scale</h4>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-base text-muted-foreground">
                         Rate how well each candidate would represent you on a
                         5-point scale
                       </p>
@@ -252,7 +410,7 @@ export function SurveyLanding() {
 
                     <div>
                       <h4 className="font-semibold mb-1">Ranking</h4>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-base text-muted-foreground">
                         Rank multiple candidates from best to least
                         representative
                       </p>
@@ -261,12 +419,12 @@ export function SurveyLanding() {
                 </div>
               </div>
 
-              {/* Figure Placeholder */}
-              <div className="mt-6">
+              {/* Figure: Question Types */}
+              <div className="mt-6 rounded-xl overflow-hidden border border-border">
                 <img
-                  src={questionsImage}
-                  alt="Question Types"
-                  className="w-full h-auto rounded-xl shadow-md border border-border"
+                  src="https://assets.polymet.ai/charming-plum-424707"
+                  alt="Visual examples of assessment methods: Pairwise Comparison, Rating Scale, and Ranking"
+                  className="w-full h-auto object-contain"
                 />
               </div>
             </div>
@@ -282,23 +440,23 @@ export function SurveyLanding() {
                   attributes, including:
                 </p>
                 <div className="grid grid-cols-2 gap-3 mt-4">
-                  <div className="flex items-center gap-2 text-sm">
+                  <div className="flex items-center gap-2 text-base">
                     <div className="w-2 h-2 rounded-full bg-primary"></div>
                     <span>Age group</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
+                  <div className="flex items-center gap-2 text-base">
                     <div className="w-2 h-2 rounded-full bg-primary"></div>
                     <span>Gender</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
+                  <div className="flex items-center gap-2 text-base">
                     <div className="w-2 h-2 rounded-full bg-primary"></div>
                     <span>Education level</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
+                  <div className="flex items-center gap-2 text-base">
                     <div className="w-2 h-2 rounded-full bg-primary"></div>
                     <span>Living area</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm">
+                  <div className="flex items-center gap-2 text-base">
                     <div className="w-2 h-2 rounded-full bg-primary"></div>
                     <span>And more...</span>
                   </div>
@@ -315,7 +473,7 @@ export function SurveyLanding() {
                 <div className="space-y-3 mt-4">
                   <div className="p-4 bg-primary/5 rounded-lg border border-primary/20">
                     <h4 className="font-semibold mb-1">General Assembly</h4>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-base text-muted-foreground">
                       Diverse topics over time
                     </p>
                   </div>
@@ -323,7 +481,7 @@ export function SurveyLanding() {
                     <h4 className="font-semibold mb-1">
                       Climate Policy Assembly
                     </h4>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-base text-muted-foreground">
                       Focused on environmental policy
                     </p>
                   </div>
@@ -365,7 +523,7 @@ export function SurveyLanding() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-base">
             <div className="flex items-start gap-3 p-4 bg-background/50 rounded-xl">
               <CheckCircle2Icon className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
 

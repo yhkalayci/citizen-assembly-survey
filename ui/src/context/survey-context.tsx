@@ -1,9 +1,9 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, ReactNode } from "react";
-import { startSurvey as fetchSurvey } from "@/lib/api";
+import { startSurvey as fetchSurvey, saveDemographics as fetchDemographicsSubmit } from "@/lib/api";
 import { SurveyData } from "@/polymet/data/types";
 import { COMPLETION_KEY } from "@/polymet/data/submission-utils";
 import { 
-  shuffleArray, // Although you might not need this here, it's available
+  shuffleArray, 
   usePermutedAttributes 
 } from "@/hooks/usePermutation";
 
@@ -15,6 +15,7 @@ interface SurveyContextType {
   error: string | null;
   isCompleted: boolean;
   startSurvey: () => Promise<void>;
+  saveDemographics: (demographicInfo: any) => Promise<void>;
 }
 
 const SurveyContext = createContext<SurveyContextType | undefined>(undefined);
@@ -35,14 +36,12 @@ export function SurveyProvider({ children }: { children: ReactNode }) {
       return Object.keys(firstQuestion.candidate1).filter(k => k !== 'id');
     }
     return [];
-  }, [surveyData]); // Dependency is surveyData. This list only changes if the survey data changes.
+  }, [surveyData]); 
 
   // 2. --- GENERATE FIXED PERMUTATION (USING THE HOOK) ---
-  // Call the hook UNCONDITIONALLY. 
-  // It handles Local Storage persistence using the unique browserId.
   const fixedPermutedAttributes = usePermutedAttributes(
     masterAttributes, 
-    browserId || 'loading-key' // Pass the unique ID for persistence
+    browserId || 'loading-key' 
   );
 
   const STORAGE_KEY = "citizenAssemblySurveyData_v2";
@@ -74,12 +73,6 @@ export function SurveyProvider({ children }: { children: ReactNode }) {
         localStorage.setItem(BROWSER_ID_KEY, id);
         setBrowserId(id);
       }
-
-      // Only fetch if we don't have data or if we want to refresh (here assuming we want to fetch if not present)
-      // If we already have data in storage, maybe we don't need to fetch? 
-      // But the StartSurveyView creates a NEW surveyer if we call it.
-      // We should only call it if we don't have active survey data.
-      // If browser_id exists, maybe we should check if we have data.
       
       if (!surveyData) {
         const data = await fetchSurvey(id);
@@ -89,12 +82,41 @@ export function SurveyProvider({ children }: { children: ReactNode }) {
     } catch (err) {
       console.error("Failed to start survey:", err);
       setError("Failed to load survey data. Please try again.");
-      // Clear potentially corrupted data
-      // localStorage.removeItem(STORAGE_KEY);
     } finally {
       setIsLoading(false);
     }
   };
+
+  const saveDemographics = async (demographicInfo: any) => {
+    setIsLoading(true);
+    setError(null);
+    try {
+        if (!browserId) throw new Error("No browser ID");
+        const data = await fetchDemographicsSubmit(browserId, demographicInfo);
+        
+        // Merge topics into surveyData
+        setSurveyData(prev => {
+            if (!prev) return data;
+            return {
+                ...prev,
+                topics: data.topics
+            };
+        });
+        
+        // Update local storage
+        const currentStored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        const newData = { ...currentStored, topics: data.topics };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(newData));
+        
+    } catch (err) {
+        console.error("Failed to save demographics:", err);
+        setError("Failed to save demographics. Please try again.");
+        throw err;
+    } finally {
+        setIsLoading(false);
+    }
+  }
+
   const contextValue = useMemo(() => ({
     surveyData,
     browserId,
@@ -102,14 +124,14 @@ export function SurveyProvider({ children }: { children: ReactNode }) {
     error,
     isCompleted,
     startSurvey,
-    fixedPermutedAttributes, // 🚨 Expose the stable, shuffled list
+    saveDemographics,
+    fixedPermutedAttributes,
   }), [
     surveyData,
     browserId,
     isLoading,
     error,
     isCompleted,
-    // Add the new dependency to ensure context updates when the list is ready
     fixedPermutedAttributes
   ]);
 

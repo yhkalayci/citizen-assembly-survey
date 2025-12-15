@@ -7,19 +7,19 @@
 @tailwind utilities;
 
 :root {
-  --background: 48 33.3333% 97.0588%;
+  --background: 210 16.7% 97.6%;
   --foreground: 48 19.6078% 20%;
-  --card: 48 33.3333% 97.0588%;
+  --card: 0 0% 100%;
   --card-foreground: 60 2.5641% 7.6471%;
   --popover: 0 0% 100%;
   --popover-foreground: 50.7692 19.4030% 13.1373%;
-  --primary: 15.1111 55.5556% 52.3529%;
+  --primary: 215.6 38.1% 46.9%;
   --primary-foreground: 0 0% 100%;
   --secondary: 46.1538 22.8070% 88.8235%;
   --secondary-foreground: 50.7692 8.4967% 30.0000%;
   --muted: 44.0000 29.4118% 90%;
   --muted-foreground: 50.0000 2.3622% 50.1961%;
-  --accent: 46.1538 22.8070% 88.8235%;
+  --accent: 180 39% 39.2%;
   --accent-foreground: 50.7692 19.4030% 13.1373%;
   --destructive: 60 2.5641% 7.6471%;
   --destructive-foreground: 0 0% 100%;
@@ -41,13 +41,13 @@
   --card-foreground: 48 33.3333% 97.0588%;
   --popover: 60 2.1277% 18.4314%;
   --popover-foreground: 60 5.4545% 89.2157%;
-  --primary: 14.7692 63.1068% 59.6078%;
+  --primary: 222.2 47.4% 11.2%;
   --primary-foreground: 0 0% 100%;
   --secondary: 48 33.3333% 97.0588%;
   --secondary-foreground: 60 2.1277% 18.4314%;
   --muted: 60 3.8462% 10.1961%;
   --muted-foreground: 51.4286 8.8608% 69.0196%;
-  --accent: 48 10.6383% 9.2157%;
+  --accent: 217.2 91.2% 59.8%;
   --accent-foreground: 51.4286 25.9259% 94.7059%;
   --destructive: 0 84.2365% 60.1961%;
   --destructive-foreground: 0 0% 100%;
@@ -62,8 +62,9 @@
 }
 
 body {
+  font-size: 18px;
   font-family: 'DM Sans', sans-serif;
-  font-weight: 400;
+  font-weight: 500;
 }
 
 body {
