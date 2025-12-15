@@ -20,6 +20,7 @@ import { AMCEChart } from "@/polymet/components/amce-chart";
 import { DemographicCarousel } from "@/polymet/components/demographic-carousel";
 import { MetricSpaceViz } from "@/polymet/components/metric-space-viz";
 import { AttributeSelectionFrequency } from "@/polymet/components/attribute-selection-frequency";
+import { SiteNavigation } from "@/polymet/components/site-navigation";
 import {
   UsersIcon,
   ClipboardListIcon,
@@ -209,15 +210,11 @@ export function StatisticsOverview() {
 
   return (
     <div className="min-h-screen bg-background">
+      <SiteNavigation />
+
       <div className="container mx-auto px-4 py-12 max-w-7xl">
         {/* Header */}
         <div className="mb-8">
-          <Link to="/" className="inline-block mb-4">
-            <Button variant="ghost" className="gap-2">
-              <ArrowLeftIcon className="w-4 h-4" />
-              Back to Landing Page
-            </Button>
-          </Link>
           <h1 className="text-4xl font-bold mb-2">Survey Statistics</h1>
           <p className="text-muted-foreground">
             Comprehensive analysis of citizen assembly representation survey responses

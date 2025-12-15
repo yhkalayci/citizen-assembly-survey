@@ -4,6 +4,8 @@ import { SurveyWelcome } from "@/polymet/pages/survey-welcome";
 import { SurveyLanding } from "@/polymet/pages/survey-landing";
 import { StatisticsOverview } from "@/polymet/pages/statistics-overview";
 import { DataDownload } from "@/polymet/pages/data-download";
+import { Team } from "@/polymet/pages/team";
+import { Contact } from "@/polymet/pages/contact";
 import { SurveyBackground } from "@/polymet/pages/survey-background";
 import { SurveyInstruction } from "@/polymet/pages/survey-instruction";
 import { SurveyBinaryChoice } from "@/polymet/pages/survey-binary-choice";
@@ -23,6 +25,8 @@ function SurveyRouter() {
         <Route path="/" element={<SurveyLanding />} />
         <Route path="/statistics" element={<StatisticsOverview />} />
         <Route path="/data-download" element={<DataDownload />} />
+        <Route path="/team" element={<Team />} />
+        <Route path="/contact" element={<Contact />} />
 
         {isCompleted ? (
           <Route path="*" element={<SurveyComplete />} />

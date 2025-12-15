@@ -18,6 +18,7 @@ import {
   ArrowLeftIcon,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { SiteNavigation } from "@/polymet/components/site-navigation";
 
 export function DataDownload() {
   const [formData, setFormData] = useState({
@@ -56,9 +57,11 @@ export function DataDownload() {
 
   if (isSubmitted) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center p-4">
-        <Card className="max-w-2xl w-full">
-          <CardHeader className="text-center pb-6">
+      <div className="min-h-screen bg-background">
+        <SiteNavigation />
+        <div className="flex items-center justify-center p-4 min-h-[calc(100vh-4rem)]">
+          <Card className="max-w-2xl w-full">
+            <CardHeader className="text-center pb-6">
             <div className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
               <CheckCircle2Icon className="w-10 h-10 text-primary" />
             </div>
@@ -122,23 +125,15 @@ export function DataDownload() {
             </div>
           </CardContent>
         </Card>
+        </div>
       </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-background">
+      <SiteNavigation />
       <div className="container mx-auto px-4 py-12 max-w-4xl">
-        {/* Back Button */}
-        <div className="mb-6">
-          <Button variant="ghost" asChild>
-            <Link to="/" className="flex items-center gap-2">
-              <ArrowLeftIcon className="w-4 h-4" />
-              Back to Landing Page
-            </Link>
-          </Button>
-        </div>
-
         {/* Header */}
         <div className="text-center mb-12">
           <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-full mb-4">
