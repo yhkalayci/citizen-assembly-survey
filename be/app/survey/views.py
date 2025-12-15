@@ -12,16 +12,42 @@ import uuid
 
 # Create your views here.
 
-def generate_random_candidate(attributes):
+def generate_random_candidate(attributes, participant_answers=None):
     candidate = {"id": str(uuid.uuid4())}
     for attr in attributes:
         if attr.options:
-            candidate[attr.name] = random.choice(attr.options)
+            t_i = None
+            if participant_answers:
+                t_i = participant_answers.get(str(attr.id)) or participant_answers.get(attr.id)
+            
+            options = attr.options
+            selected_value = None
+            
+            if t_i and t_i in options:
+                if random.random() < 0.5:
+                    selected_value = t_i
+                else:
+                    other_options = [o for o in options if o != t_i]
+                    if other_options:
+                        selected_value = random.choice(other_options)
+                    else:
+                        selected_value = t_i
+            else:
+                selected_value = random.choice(options)
+            
+            candidate[attr.name] = selected_value
     return candidate
 
 def create_survey(surveyer):
     topics = Topic.objects.all()
     attributes = Attributes.objects.all()
+    
+    # Fetch participant answers
+    try:
+        demo_info = DemographicInfo.objects.filter(surveyer=surveyer).latest('created_at')
+        participant_answers = demo_info.answers
+    except DemographicInfo.DoesNotExist:
+        participant_answers = None
     
     for topic in topics:
         questions = Questions.objects.filter(topic=topic)
@@ -31,8 +57,8 @@ def create_survey(surveyer):
             
             if question.type == 'pairwise':
                 for _ in range(count):
-                    candidate1 = generate_random_candidate(attributes)
-                    candidate2 = generate_random_candidate(attributes)
+                    candidate1 = generate_random_candidate(attributes, participant_answers)
+                    candidate2 = generate_random_candidate(attributes, participant_answers)
                     PairwiseComparison.objects.create(
                         surveyer=surveyer,
                         topic=topic,
@@ -42,7 +68,7 @@ def create_survey(surveyer):
             
             elif question.type == 'rating':
                 for _ in range(count):
-                    candidate = generate_random_candidate(attributes)
+                    candidate = generate_random_candidate(attributes, participant_answers)
                     CandidateRating.objects.create(
                         surveyer=surveyer,
                         topic=topic,
@@ -52,7 +78,7 @@ def create_survey(surveyer):
             
             elif question.type == 'ranking':
                 for _ in range(count):
-                    candidates = [generate_random_candidate(attributes) for _ in range(5)]
+                    candidates = [generate_random_candidate(attributes, participant_answers) for _ in range(5)]
                     CandidateRanking.objects.create(
                         surveyer=surveyer,
                         topic=topic,
@@ -165,7 +191,10 @@ class SaveDemographicsView(APIView):
         browser_id = request.data.get('browser_id')
         demographic_info = request.data.get('demographic_info')
         
-        surveyer = get_object_or_404(Surveyer, browser_id=browser_id)
+        try:
+            surveyer = Surveyer.objects.filter(browser_id=browser_id).latest('created_at')
+        except Surveyer.DoesNotExist:
+            return Response({"error": "Surveyer not found"}, status=status.HTTP_404_NOT_FOUND)
         
         # Save Demographic Info
         if demographic_info:
@@ -188,7 +217,11 @@ class SubmitSurveyView(APIView):
         data = request.data
         browser_id = data.get('browser_id')
         
-        surveyer = get_object_or_404(Surveyer, browser_id=browser_id) 
+        try:
+            surveyer = Surveyer.objects.filter(browser_id=browser_id).latest('created_at')
+        except Surveyer.DoesNotExist:
+            return Response({"error": "Surveyer not found"}, status=status.HTTP_404_NOT_FOUND)
+
         surveyer.completed_at = timezone.now()
         surveyer.save()
         

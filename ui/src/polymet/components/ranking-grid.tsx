@@ -125,15 +125,25 @@ export function RankingGrid({
       )}
 
       <div className="space-y-3">
-        <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground mb-2">
-          <div className="min-w-[80px]">Rank</div>
-          <div className="flex-1 grid grid-cols-5 gap-4">
+        {/* Desktop header */}
+        <div className="hidden md:flex items-center gap-2 md:gap-3 text-sm font-medium text-muted-foreground mb-2">
+          <div className="min-w-[50px] md:min-w-[80px]">Rank</div>
+          <div className="flex-1 grid grid-cols-6 gap-3 lg:gap-4">
             <div>Candidate</div>
             {attributes.map((attr) => (
-              <div key={attr}>{attr}</div>
+              <div key={attr} className="truncate">
+                {attr}
+              </div>
             ))}
           </div>
           <div className="w-[68px]">Actions</div>
+        </div>
+
+        {/* Mobile header - simplified */}
+        <div className="md:hidden flex items-center gap-2 text-xs font-medium text-muted-foreground mb-2 px-1">
+          <div className="min-w-[50px]">Rank</div>
+          <div className="flex-1">Candidate Attributes</div>
+          <div className="w-[60px] text-right">Actions</div>
         </div>
 
         {rankedCandidates.map((candidate, index) => (
@@ -163,13 +173,13 @@ export function RankingGrid({
         ))}
       </div>
 
-      <div className="flex justify-between items-center pt-4">
-        <p className="text-sm text-muted-foreground">
+      <div className="flex flex-col md:flex-row justify-between items-center gap-3 md:gap-4 pt-4">
+        <p className="text-xs md:text-sm text-muted-foreground text-center md:text-left">
           Drag candidates or use arrow buttons to reorder • Rank 1 = Best
           representative
         </p>
         {onNext && (
-          <Button onClick={onNext} size={"lg" as ButtonProps["size"]}>
+          <Button onClick={onNext} size="lg" className="w-full md:w-auto">
             Next
           </Button>
         )}
