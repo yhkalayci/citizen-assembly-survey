@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { MailIcon, CheckCircle2Icon, SendIcon } from "lucide-react";
+import { submitContactMessage } from "@/lib/api";
 
 export function Contact() {
   const [formData, setFormData] = useState({
@@ -26,18 +27,27 @@ export function Contact() {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    try {
+      await submitContactMessage({
+        email: formData.email,
+        subject: formData.title,
+        message: formData.body,
+      });
 
-    // Show success message
-    setIsSubmitted(true);
-    setIsSubmitting(false);
+      // Show success message
+      setIsSubmitted(true);
 
-    // Reset form after 5 seconds
-    setTimeout(() => {
-      setIsSubmitted(false);
-      setFormData({ email: "", title: "", body: "" });
-    }, 5000);
+      // Reset form after 5 seconds
+      setTimeout(() => {
+        setIsSubmitted(false);
+        setFormData({ email: "", title: "", body: "" });
+      }, 5000);
+    } catch (error) {
+      console.error(error);
+      // Optionally show error to user
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (

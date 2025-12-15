@@ -4,7 +4,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from django.shortcuts import get_object_or_404
-from .models import Surveyer, Topic, Attributes, Questions, DemographicInfo, PairwiseComparison, CandidateRating, CandidateRanking, AttributeSelections
+from .models import Surveyer, Topic, Attributes, Questions, DemographicInfo, PairwiseComparison, CandidateRating, CandidateRanking, AttributeSelections, Message
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
 import random
@@ -294,3 +294,19 @@ class SubmitSurveyView(APIView):
                         pass
 
         return Response({"status": "success"}, status=status.HTTP_200_OK)
+
+@method_decorator(csrf_exempt, name='dispatch')
+class ContactMessageView(APIView):
+    authentication_classes = []
+    permission_classes = []
+
+    def post(self, request):
+        email = request.data.get('email')
+        subject = request.data.get('subject')
+        message = request.data.get('message')
+        
+        if not email or not subject or not message:
+            return Response({"error": "All fields are required"}, status=status.HTTP_400_BAD_REQUEST)
+        
+        Message.objects.create(email=email, subject=subject, message=message)
+        return Response({"status": "success"}, status=status.HTTP_201_CREATED)
