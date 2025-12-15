@@ -42,19 +42,13 @@ const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 export function SurveyRating() {
   const { sessionId, questionIndex } = useParams();
   const navigate = useNavigate();
-  const { surveyData, isLoading } = useSurvey();
+  const { surveyData, isLoading, fixedPermutedAttributes } = useSurvey();
   const [selectedRating, setSelectedRating] = useState<number | null>(null);
   const currentSessionId = Number(sessionId) || 1;
   const sessionIndex = currentSessionId - 1;
   const topic = surveyData?.topics?.[sessionIndex];
   const currentQuestionIndex = Number(questionIndex) || 0;
   const currentQuestion = topic?.rating_questions[currentQuestionIndex];
-  const attributes = currentQuestion 
-      ? Object.keys(currentQuestion?.candidate).filter(k => k !== 'id')
-      : []; 
-  
-  // C. This hook MUST be called UNCONDITIONALLY here.
-  const permutedAttributes = usePermutedAttributes(attributes, topic?.short_name || 'default');
   
   useEffect(() => {
     if (!currentQuestion) {
@@ -91,13 +85,13 @@ export function SurveyRating() {
 
   // Calculate progress
   const backgroundQuestionsCount = surveyData["demographic info"].length;
-  const previousSessionsQuestions = sessionIndex * 10;
+  const previousSessionsQuestions = sessionIndex * 14;
   const binaryChoiceCount = topic.pairwise_questions.length;
   
   const currentStep =
     backgroundQuestionsCount +
     previousSessionsQuestions +
-    1 + // Instruction
+    //1 + // Instruction
     binaryChoiceCount +
     currentQuestionIndex +
     1;
@@ -161,7 +155,7 @@ export function SurveyRating() {
   // For now, let's pass what backend gives, but as string if needed.
   // Actually, let's assume 1-5 maps to standard labels or we just show numbers.
   
-  const totalSteps = backgroundQuestionsCount + (surveyData.topics.length * 10);
+  const totalSteps = backgroundQuestionsCount + (surveyData.topics.length * 14);
 
   return (
     <div className="space-y-6">
@@ -183,7 +177,7 @@ export function SurveyRating() {
 
           <RatingScale
             candidate={currentQuestion.candidate}
-            attributes={permutedAttributes}
+            attributes={fixedPermutedAttributes}
             scale={currentQuestion.options.map(getScaleDescription)} // Converting to string just in case
             selectedRating={selectedRating}
             onRatingChange={handleRatingChange}

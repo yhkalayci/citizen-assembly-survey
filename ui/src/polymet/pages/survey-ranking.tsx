@@ -6,10 +6,6 @@ import { RankingGrid } from "@/polymet/components/ranking-grid";
 import { ScenarioSummary } from "@/polymet/components/scenario-summary";
 import { Button } from "@/components/ui/button";
 import { useSurvey } from "@/context/survey-context";
-import { 
-  shuffleArray, // Although you might not need this here, it's available
-  usePermutedAttributes 
-} from "@/hooks/usePermutation";
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 
@@ -19,7 +15,7 @@ export function SurveyRanking() {
     questionIndex: string;
   }>();
   const navigate = useNavigate();
-  const { surveyData, isLoading } = useSurvey();
+  const { surveyData,isLoading,fixedPermutedAttributes } = useSurvey();
   const currentSessionId = parseInt(sessionId || "1");
   const currentQuestionIndex = parseInt(questionIndex || "0");
   const sessionIndex = currentSessionId - 1;
@@ -50,8 +46,6 @@ export function SurveyRanking() {
   const topic = surveyData?.topics?.[sessionIndex];
   const currentQuestion = topic?.ranking_questions?.[currentQuestionIndex];
   const candidates = currentQuestion?.candidates || [];
-  const attributes = candidates.length > 0 && candidates[0] ? Object.keys(candidates[0]).filter(k => k !== 'id') : [];
-  const permutedAttributes = usePermutedAttributes(attributes, topic?.short_name || 'default');
   
   const currentRanking = currentQuestion
     ? responses.rankings?.[currentQuestion.id]
@@ -152,19 +146,19 @@ export function SurveyRanking() {
 
   // Calculate step
   const backgroundQuestionsCount = surveyData["demographic info"]?.length || 0;
-  const previousSessionsQuestions = sessionIndex * 10;
+  const previousSessionsQuestions = sessionIndex * 14;
   const binaryChoiceCount = topic.pairwise_questions?.length || 0;
   const ratingCount = topic.rating_questions?.length || 0;
 
   const currentStep =
     backgroundQuestionsCount +
     previousSessionsQuestions +
-    1 + // instruction
+    //1 + // instruction
     binaryChoiceCount +
     ratingCount +
     currentQuestionIndex + 1;
 
-  const totalSteps = backgroundQuestionsCount + (surveyData.topics.length * 10);
+  const totalSteps = backgroundQuestionsCount + (surveyData.topics.length * 14);
 
   return (
     <div className="min-h-screen p-6">
@@ -190,7 +184,7 @@ export function SurveyRanking() {
             </div>
             <RankingGrid
               candidates={candidates}
-              attributes={permutedAttributes}
+              attributes={fixedPermutedAttributes}
               question="Rank the candidates"
               instructions="Drag and drop candidates to rank them."
               initialRanking={responses.rankings?.[currentQuestion.id]}

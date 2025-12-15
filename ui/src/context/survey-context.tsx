@@ -1,11 +1,16 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import React, { createContext, useContext, useState, useEffect, useMemo, ReactNode } from "react";
 import { startSurvey as fetchSurvey, saveDemographics as fetchDemographicsSubmit } from "@/lib/api";
 import { SurveyData } from "@/polymet/data/types";
 import { COMPLETION_KEY } from "@/polymet/data/submission-utils";
+import { 
+  shuffleArray, 
+  usePermutedAttributes 
+} from "@/hooks/usePermutation";
 
 interface SurveyContextType {
   surveyData: SurveyData | null;
   browserId: string | null;
+  fixedPermutedAttributes: string[];
   isLoading: boolean;
   error: string | null;
   isCompleted: boolean;
@@ -21,6 +26,23 @@ export function SurveyProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isCompleted, setIsCompleted] = useState(false);
+
+  const masterAttributes = useMemo(() => {
+    const firstTopic = surveyData?.topics?.[0];
+    const firstQuestion = firstTopic?.pairwise_questions?.[0];
+    
+    // Safely extract the keys from the candidate object (excluding 'id')
+    if (firstQuestion && firstQuestion.candidate1) {
+      return Object.keys(firstQuestion.candidate1).filter(k => k !== 'id');
+    }
+    return [];
+  }, [surveyData]); 
+
+  // 2. --- GENERATE FIXED PERMUTATION (USING THE HOOK) ---
+  const fixedPermutedAttributes = usePermutedAttributes(
+    masterAttributes, 
+    browserId || 'loading-key' 
+  );
 
   const STORAGE_KEY = "citizenAssemblySurveyData_v2";
   const BROWSER_ID_KEY = "citizenAssemblyBrowserId";
@@ -51,12 +73,6 @@ export function SurveyProvider({ children }: { children: ReactNode }) {
         localStorage.setItem(BROWSER_ID_KEY, id);
         setBrowserId(id);
       }
-
-      // Only fetch if we don't have data or if we want to refresh (here assuming we want to fetch if not present)
-      // If we already have data in storage, maybe we don't need to fetch? 
-      // But the StartSurveyView creates a NEW surveyer if we call it.
-      // We should only call it if we don't have active survey data.
-      // If browser_id exists, maybe we should check if we have data.
       
       if (!surveyData) {
         const data = await fetchSurvey(id);
@@ -66,8 +82,6 @@ export function SurveyProvider({ children }: { children: ReactNode }) {
     } catch (err) {
       console.error("Failed to start survey:", err);
       setError("Failed to load survey data. Please try again.");
-      // Clear potentially corrupted data
-      // localStorage.removeItem(STORAGE_KEY);
     } finally {
       setIsLoading(false);
     }
@@ -103,17 +117,27 @@ export function SurveyProvider({ children }: { children: ReactNode }) {
     }
   }
 
+  const contextValue = useMemo(() => ({
+    surveyData,
+    browserId,
+    isLoading,
+    error,
+    isCompleted,
+    startSurvey,
+    saveDemographics,
+    fixedPermutedAttributes,
+  }), [
+    surveyData,
+    browserId,
+    isLoading,
+    error,
+    isCompleted,
+    fixedPermutedAttributes
+  ]);
+
   return (
     <SurveyContext.Provider
-      value={{
-        surveyData,
-        browserId,
-        isLoading,
-        error,
-        isCompleted,
-        startSurvey,
-        saveDemographics,
-      }}
+      value={contextValue}
     >
       {children}
     </SurveyContext.Provider>

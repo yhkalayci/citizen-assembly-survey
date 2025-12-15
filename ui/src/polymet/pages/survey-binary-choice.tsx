@@ -7,10 +7,6 @@ import { ScenarioSummary } from "@/polymet/components/scenario-summary";
 import { Button } from "@/components/ui/button";
 import { useSurvey } from "@/context/survey-context";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import { 
-  shuffleArray, // Although you might not need this here, it's available
-  usePermutedAttributes 
-} from "@/hooks/usePermutation";
 
 
 
@@ -20,7 +16,7 @@ const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 export function SurveyBinaryChoice() {
   const { sessionId, questionIndex } = useParams();
   const navigate = useNavigate();
-  const { surveyData, isLoading } = useSurvey();
+  const { surveyData, isLoading, fixedPermutedAttributes } = useSurvey();
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
 
   const currentSessionId = Number(sessionId) || 1;
@@ -28,13 +24,6 @@ export function SurveyBinaryChoice() {
   const topic = surveyData?.topics?.[sessionIndex];
   const currentQuestionIndex = Number(questionIndex) || 0;
   const currentQuestion = topic?.pairwise_questions?.[currentQuestionIndex]; 
-
-  const attributes = currentQuestion 
-      ? Object.keys(currentQuestion.candidate1).filter(k => k !== 'id')
-      : []; 
-  
-  // C. This hook MUST be called UNCONDITIONALLY here.
-  const permutedAttributes = usePermutedAttributes(attributes, topic?.short_name || 'default');
   
 
   useEffect(() => {
@@ -71,12 +60,12 @@ export function SurveyBinaryChoice() {
 
   // Calculate progress
   const backgroundQuestionsCount = surveyData["demographic info"].length;
-  const previousSessionsQuestions = sessionIndex * 10;
+  const previousSessionsQuestions = sessionIndex * 14;
   // Instruction page was +1 step.
   const currentStep =
     backgroundQuestionsCount +
     previousSessionsQuestions +
-    1 + // Instruction page
+    //1 + // Instruction page
     currentQuestionIndex +
     1;
 
@@ -133,7 +122,7 @@ export function SurveyBinaryChoice() {
   }
 
   // Extract attributes from candidate (excluding id)
-  const totalSteps = backgroundQuestionsCount + (surveyData.topics.length * 10);
+  const totalSteps = backgroundQuestionsCount + (surveyData.topics.length * 14);
   return (
     <div className="space-y-6">
       <SurveyProgress
@@ -155,14 +144,14 @@ export function SurveyBinaryChoice() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <BinaryChoiceCard
               candidate={currentQuestion.candidate1}
-              attributes={permutedAttributes}
+              attributes={fixedPermutedAttributes}
               isSelected={selectedChoice === currentQuestion.candidate1.id}
               onClick={() => handleSelection(currentQuestion.candidate1.id)}
             />
 
             <BinaryChoiceCard
               candidate={currentQuestion.candidate2}
-              attributes={permutedAttributes}
+              attributes={fixedPermutedAttributes}
               isSelected={selectedChoice === currentQuestion.candidate2.id}
               onClick={() => handleSelection(currentQuestion.candidate2.id)}
             />

@@ -120,8 +120,8 @@ export function SurveyBackground() {
   }
 
   const currentStep = currentIndex + 1;
-  // 10 questions per topic (3 pairwise, 3 ratings, 3 rankings, 1 attr)
-  const totalSteps = backgroundQuestions.length + (surveyData.topics.length * 10);
+  // 14 questions per topic (5 pairwise, 5 ratings, 3 rankings, 1 attr)
+  const totalSteps = backgroundQuestions.length + (surveyData.topics.length * 14);
 
   return (
     <div className="min-h-screen flex items-center justify-center p-6">
