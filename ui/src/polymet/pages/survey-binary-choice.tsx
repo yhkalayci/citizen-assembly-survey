@@ -60,12 +60,12 @@ export function SurveyBinaryChoice() {
 
   // Calculate progress
   const backgroundQuestionsCount = surveyData["demographic info"].length;
-  const previousSessionsQuestions = sessionIndex * 10;
+  const previousSessionsQuestions = sessionIndex * 14;
   // Instruction page was +1 step.
   const currentStep =
     backgroundQuestionsCount +
     previousSessionsQuestions +
-    1 + // Instruction page
+    //1 + // Instruction page
     currentQuestionIndex +
     1;
 
@@ -122,7 +122,7 @@ export function SurveyBinaryChoice() {
   }
 
   // Extract attributes from candidate (excluding id)
-  const totalSteps = backgroundQuestionsCount + (surveyData.topics.length * 10);
+  const totalSteps = backgroundQuestionsCount + (surveyData.topics.length * 14);
   return (
     <div className="space-y-6">
       <SurveyProgress

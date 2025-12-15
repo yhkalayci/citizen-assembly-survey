@@ -85,13 +85,13 @@ export function SurveyRating() {
 
   // Calculate progress
   const backgroundQuestionsCount = surveyData["demographic info"].length;
-  const previousSessionsQuestions = sessionIndex * 10;
+  const previousSessionsQuestions = sessionIndex * 14;
   const binaryChoiceCount = topic.pairwise_questions.length;
   
   const currentStep =
     backgroundQuestionsCount +
     previousSessionsQuestions +
-    1 + // Instruction
+    //1 + // Instruction
     binaryChoiceCount +
     currentQuestionIndex +
     1;
@@ -155,7 +155,7 @@ export function SurveyRating() {
   // For now, let's pass what backend gives, but as string if needed.
   // Actually, let's assume 1-5 maps to standard labels or we just show numbers.
   
-  const totalSteps = backgroundQuestionsCount + (surveyData.topics.length * 10);
+  const totalSteps = backgroundQuestionsCount + (surveyData.topics.length * 14);
 
   return (
     <div className="space-y-6">

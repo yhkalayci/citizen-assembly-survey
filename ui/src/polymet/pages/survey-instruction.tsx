@@ -34,10 +34,10 @@ export function SurveyInstruction() {
   // Calculate step roughly
   const backgroundCount = surveyData["demographic info"].length;
   // Previous sessions complete
-  const previousSessionsQuestions = sessionIndex * 10; 
+  const previousSessionsQuestions = sessionIndex * 14; 
   
-  const currentStep = backgroundCount + previousSessionsQuestions + 1;
-  const totalSteps = backgroundCount + (surveyData.topics.length * 10);
+  const currentStep = backgroundCount + previousSessionsQuestions;
+  const totalSteps = backgroundCount + (surveyData.topics.length * 14);
 
   // Determine next route
   const nextRoute = `/binary-choice/${currentSessionId}/0`;
@@ -84,18 +84,18 @@ export function SurveyInstruction() {
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li className="flex items-start gap-2">
                   <span className="text-primary mt-1">1.</span>
-                  <span>Choose between two candidates (6 questions)</span>
+                  <span>Choose between two candidates (5 questions)</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-primary mt-1">2.</span>
                   <span>
-                    Rate individual candidates on a 5-point scale (6 questions)
+                    Rate individual candidates on a 5-point scale (5 questions)
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-primary mt-1">3.</span>
                   <span>
-                    Rank 5 candidates by dragging and dropping (1 question)
+                    Rank 5 candidates by dragging and dropping (3 questions)
                   </span>
                 </li>
                 <li className="flex items-start gap-2">

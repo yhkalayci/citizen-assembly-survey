@@ -63,7 +63,7 @@ export function SurveyAttributeSelection() {
 
   // Calculate progress
   const backgroundQuestionsCount = surveyData["demographic info"].length;
-  const previousSessionsQuestions = sessionIndex * 10;
+  const previousSessionsQuestions = sessionIndex * 14;
   const binaryChoiceCount = topic.pairwise_questions.length;
   const ratingCount = topic.rating_questions.length;
   const rankingCount = topic.ranking_questions.length;
@@ -71,12 +71,12 @@ export function SurveyAttributeSelection() {
   const currentStep =
     backgroundQuestionsCount +
     previousSessionsQuestions +
-    1 + // instruction
+    //1 + // instruction
     binaryChoiceCount +
     ratingCount +
     rankingCount + 1;
   
-  const totalSteps = backgroundQuestionsCount + (surveyData.topics.length * 10);
+  const totalSteps = backgroundQuestionsCount + (surveyData.topics.length * 14);
 
   // Load saved answer
 
