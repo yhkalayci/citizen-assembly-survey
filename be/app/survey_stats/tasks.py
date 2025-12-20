@@ -5,29 +5,24 @@ import random
 import datetime
 from django.db.models import Count, Avg, F
 from django.utils import timezone
-import torch
-import torch.nn as nn
-import torch.optim as optim
 import numpy as np
 import itertools
+from sklearn.decomposition import PCA
+from scipy.spatial.distance import cdist
 
-class MahalanobisLearner(nn.Module):
+class MahalanobisLearner:
     def __init__(self, input_dim):
-        super().__init__()
-        self.L = nn.Parameter(torch.randn(input_dim, input_dim) * 0.01)
+        self.L = np.random.randn(input_dim, input_dim) * 0.01
         
-    def forward(self, surveyor, cand_win, cand_lose):
+    def __call__(self, surveyor, cand_win, cand_lose):
         s_trans = surveyor @ self.L
         win_trans = cand_win @ self.L
         lose_trans = cand_lose @ self.L
         
-        dist_win = torch.sum((s_trans - win_trans)**2, dim=1)
-        dist_lose = torch.sum((s_trans - lose_trans)**2, dim=1)
+        dist_win = np.sum((s_trans - win_trans)**2, axis=1)
+        dist_lose = np.sum((s_trans - lose_trans)**2, axis=1)
         
         return dist_win, dist_lose
-
-    def get_metric_matrix(self):
-        return self.L.t() @ self.L
 
 def build_attribute_map(all_attributes):
     attr_map = {} # Maps (attr_name, val) -> idx
@@ -45,7 +40,7 @@ def build_attribute_map(all_attributes):
     return attr_map, id_map, idx, ordered_attrs
 
 def one_hot_encode(data_dict, attr_map, id_map, dim):
-    vec = torch.zeros(dim)
+    vec = np.zeros(dim)
     for key, val in data_dict.items():
         if (key, val) in attr_map:
             vec[attr_map[(key, val)]] = 1.0
@@ -93,60 +88,92 @@ def learn_metric_space(rankings, demo_infos, all_attributes):
     if not surveyors_list:
          return None, dim, ordered_attrs, attr_map, id_map, {"train accuracy": 0, "test accuracy": 0}
 
-    surveyors = torch.stack(surveyors_list)
-    winners = torch.stack(winners_list)
-    losers = torch.stack(losers_list)
+    surveyors = np.stack(surveyors_list)
+    winners = np.stack(winners_list)
+    losers = np.stack(losers_list)
     
     model = MahalanobisLearner(input_dim=dim)
-    optimizer = optim.Adam(model.parameters(), lr=0.01)
+    learning_rate = 0.01
     margin = 1.0
     
     final_acc = 0
     final_loss = 0
     
+    # Pre-calculate difference vectors to speed up loop
+    U = surveyors - winners
+    V = surveyors - losers
+    
     for epoch in range(50):
-        optimizer.zero_grad()
-        d_win, d_lose = model(surveyors, winners, losers)
-        losses = torch.relu(d_win - d_lose + margin)
-        mean_loss = losses.mean()
-        mean_loss.backward()
-        optimizer.step()
+        # Forward pass
+        U_proj = U @ model.L
+        V_proj = V @ model.L
         
-        final_loss = mean_loss.item()
-        final_acc = (d_win < d_lose).float().mean().item()
+        dist_win = np.sum(U_proj**2, axis=1)
+        dist_lose = np.sum(V_proj**2, axis=1)
         
+        losses = dist_win - dist_lose + margin
+        # ReLU
+        mask = losses > 0
+        losses = losses[mask]
+        
+        mean_loss = np.mean(losses) if len(losses) > 0 else 0.0
+        
+        # Gradient descent
+        if len(losses) > 0:
+            # Gradient of Mean Loss w.r.t L
+            # d_loss/d_L = (2 * U^T * U_proj - 2 * V^T * V_proj) / N
+            # Only for masked elements
+            
+            grad = (2 * (U[mask].T @ U_proj[mask]) - 2 * (V[mask].T @ V_proj[mask])) / len(losses) # Wait, divisor should be len(surveyors) if mean over batch, or len(losses) if mean over active constraints?
+            # PyTorch logic: mean() is over the batch.
+            # losses = torch.relu(...) returns same shape as input. 
+            # mean() divides by total batch size.
+            
+            grad = (2 * (U[mask].T @ U_proj[mask]) - 2 * (V[mask].T @ V_proj[mask])) / len(surveyors)
+            
+            model.L -= learning_rate * grad
+            
+            final_loss = mean_loss
+            final_acc = np.mean((dist_win < dist_lose).astype(float))
+        else:
+            final_loss = 0
+            final_acc = 1.0
+            
     return model, dim, ordered_attrs, attr_map, id_map, final_acc
 
 def evaluate_model(model, pairwise_comparisons, demo_infos, attr_map, id_map, dim):
     correct = 0
     total = 0
     
-    with torch.no_grad():
-        for pc in pairwise_comparisons:
-            s_id = pc.surveyer_id
-            if s_id not in demo_infos:
-                continue
-                
-            surveyor_vec = one_hot_encode(demo_infos[s_id].answers, attr_map, id_map, dim)
+    # We can batch this too for efficiency, but loop is fine for now as per original code structure
+    # Original code used no_grad and looped.
+    
+    for pc in pairwise_comparisons:
+        s_id = pc.surveyer_id
+        if s_id not in demo_infos:
+            continue
             
-            cand1 = pc.candidate1
-            cand2 = pc.candidate2
-            chosen_id = pc.chosen_candidate_id
-            
-            c1_vec = one_hot_encode(cand1, attr_map, id_map, dim)
-            c2_vec = one_hot_encode(cand2, attr_map, id_map, dim)
-            
-            s_tensor = surveyor_vec.unsqueeze(0)
-            c1_tensor = c1_vec.unsqueeze(0)
-            c2_tensor = c2_vec.unsqueeze(0)
-            
-            d1, d2 = model(s_tensor, c1_tensor, c2_tensor)
-            
-            predicted_id = cand1.get('id') if d1 < d2 else cand2.get('id')
-            
-            if str(predicted_id) == str(chosen_id):
-                correct += 1
-            total += 1
+        surveyor_vec = one_hot_encode(demo_infos[s_id].answers, attr_map, id_map, dim)
+        
+        cand1 = pc.candidate1
+        cand2 = pc.candidate2
+        chosen_id = pc.chosen_candidate_id
+        
+        c1_vec = one_hot_encode(cand1, attr_map, id_map, dim)
+        c2_vec = one_hot_encode(cand2, attr_map, id_map, dim)
+        
+        # Expand dims to match model expectation (batch size 1)
+        s_tensor = surveyor_vec[np.newaxis, :]
+        c1_tensor = c1_vec[np.newaxis, :]
+        c2_tensor = c2_vec[np.newaxis, :]
+        
+        d1, d2 = model(s_tensor, c1_tensor, c2_tensor)
+        
+        predicted_id = cand1.get('id') if d1 < d2 else cand2.get('id')
+        
+        if str(predicted_id) == str(chosen_id):
+            correct += 1
+        total += 1
             
     return correct / total if total > 0 else 0
 
@@ -162,7 +189,7 @@ def visualize_metric_space(model, dim, ordered_attrs, attr_map, id_map):
     points = []
     vectors = []
     
-    L_matrix = model.L.detach()
+    L_matrix = model.L # Numpy array
     
     for combo in all_combinations:
         config = dict(zip(attr_names, combo))
@@ -177,17 +204,18 @@ def visualize_metric_space(model, dim, ordered_attrs, attr_map, id_map):
     if not vectors:
         return {"points": [], "distance_matrix": []}
         
-    vectors_tensor = torch.stack(vectors)
-    mean = torch.mean(vectors_tensor, 0)
+    vectors_tensor = np.stack(vectors)
+    mean = np.mean(vectors_tensor, axis=0)
     centered = vectors_tensor - mean
+    
     try:
-        U, S, V = torch.pca_lowrank(centered, q=2)
-        coords = torch.matmul(centered, V[:, :2])
+        pca = PCA(n_components=2)
+        coords = pca.fit_transform(centered)
     except:
-        coords = torch.zeros(len(vectors), 2)
+        coords = np.zeros((len(vectors), 2))
 
-    pdist = torch.cdist(vectors_tensor, vectors_tensor)
-    dist_matrix = pdist.tolist()
+    # pairwise euclidean distance
+    dist_matrix = cdist(vectors_tensor, vectors_tensor, metric='euclidean').tolist()
     
     for i, point in enumerate(points):
         point["x"] = float(coords[i, 0])
