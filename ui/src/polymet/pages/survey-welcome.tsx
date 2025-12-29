@@ -9,7 +9,7 @@ export function SurveyWelcome() {
   const navigate = useNavigate();
 
   // Static metadata for welcome page (could also be fetched if needed)
-  const title = "Citizen Assembly Representation Survey";
+  const title = "Citizens' Assemblies Representation Survey";
   const estimatedTime = "30 minutes";
   const totalQuestions = "Variable"; // or fetch count
   // const description = "This survey examines how citizens prefer to be represented in citizen assembly panels based on demographic characteristics.";
@@ -82,8 +82,8 @@ export function SurveyWelcome() {
                 <li className="flex items-start gap-2">
                   <span className="text-primary mt-1">•</span>
                   <span>
-                    Rank potential representatives for two different citizen
-                    assembly scenarios
+                    Rank potential representatives for two different citizens'
+                    assemblies scenarios
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -112,7 +112,7 @@ export function SurveyWelcome() {
         </SurveyCard>
 
         <p className="text-center text-sm text-muted-foreground">
-          This survey is part of academic research on citizen assembly
+          This survey is part of academic research on citizens' assemblies
           representation
         </p>
       </div>

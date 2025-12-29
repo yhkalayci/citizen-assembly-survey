@@ -25,26 +25,40 @@ export function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // 1. Check if email is empty
+    if (!formData.email.trim()) {
+      const confirmMessage = 
+        "You are about to submit your question without having specified your email. " +
+        "We value your desire to give anonymous feedback, but in this way, we have no way of getting back to you. " + 
+        "Do you still wish to proceed";
+      
+      // 2. Show browser confirmation (Yes/No)
+      const proceed = window.confirm(confirmMessage);
+      
+      // 3. If user clicks "Cancel" (No), stop the submission
+      if (!proceed) {
+        return;
+      }
+    }
+
     setIsSubmitting(true);
 
     try {
       await submitContactMessage({
-        email: formData.email,
+        email: formData.email.trim() || undefined,
         subject: formData.title,
         message: formData.body,
       });
 
-      // Show success message
       setIsSubmitted(true);
 
-      // Reset form after 5 seconds
       setTimeout(() => {
         setIsSubmitted(false);
         setFormData({ email: "", title: "", body: "" });
       }, 5000);
     } catch (error) {
       console.error(error);
-      // Optionally show error to user
     } finally {
       setIsSubmitting(false);
     }
@@ -64,11 +78,9 @@ export function Contact() {
       <SiteNavigation />
 
       <div className="container mx-auto px-4 py-12 max-w-4xl">
-        {/* Header */}
         <div className="mb-12 text-center">
           <div className="flex items-center justify-center gap-2 mb-4">
             <MailIcon className="w-8 h-8 text-primary" />
-
             <h1 className="text-4xl font-bold">Contact Us</h1>
           </div>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -77,7 +89,6 @@ export function Contact() {
           </p>
         </div>
 
-        {/* Contact Form */}
         <Card className="max-w-2xl mx-auto">
           <CardHeader>
             <CardTitle className="text-xl">Send us a message</CardTitle>
@@ -89,10 +100,10 @@ export function Contact() {
           <CardContent>
             {!isSubmitted ? (
               <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Email Field */}
+                {/* Email Field - MODIFIED: Removed asterisk and 'required' attribute */}
                 <div className="space-y-2">
                   <Label htmlFor="email">
-                    Email Address <span className="text-destructive">*</span>
+                    Email Address <span className="text-muted-foreground font-normal">(Optional)</span>
                   </Label>
                   <Input
                     id="email"
@@ -101,7 +112,6 @@ export function Contact() {
                     placeholder="your.email@example.com"
                     value={formData.email}
                     onChange={handleChange}
-                    required
                     className="w-full"
                   />
                 </div>
@@ -144,7 +154,6 @@ export function Contact() {
                   </p>
                 </div>
 
-                {/* Submit Button */}
                 <Button
                   type="submit"
                   className="w-full gap-2"
@@ -164,7 +173,6 @@ export function Contact() {
                 </Button>
               </form>
             ) : (
-              // Success Message
               <div className="py-12 text-center space-y-6">
                 <div className="flex justify-center">
                   <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center">
@@ -193,36 +201,6 @@ export function Contact() {
             )}
           </CardContent>
         </Card>
-
-        {/* Additional Contact Info */}
-        <div className="mt-12 max-w-2xl mx-auto">
-          <Card className="bg-muted/50 border-none">
-            <CardContent className="p-6">
-              <h3 className="text-lg font-semibold mb-3">
-                Alternative Contact Methods
-              </h3>
-              <div className="space-y-2 text-base text-muted-foreground">
-                <p>
-                  <strong>Research Team Email:</strong>{" "}
-                  <a
-                    href="mailto:research@example.edu"
-                    className="text-primary hover:underline"
-                  >
-                    research@example.edu
-                  </a>
-                </p>
-                <p>
-                  <strong>Response Time:</strong> We typically respond within
-                  2-3 business days
-                </p>
-                <p>
-                  <strong>Office Hours:</strong> Monday - Friday, 9:00 AM - 5:00
-                  PM EST
-                </p>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
       </div>
     </div>
   );

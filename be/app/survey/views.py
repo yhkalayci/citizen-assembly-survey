@@ -308,8 +308,8 @@ class ContactMessageView(APIView):
         subject = request.data.get('subject')
         message = request.data.get('message')
         
-        if not email or not subject or not message:
-            return Response({"error": "All fields are required"}, status=status.HTTP_400_BAD_REQUEST)
+        if not subject or not message:
+            return Response({"error": "Subject and Message fields are required"}, status=status.HTTP_400_BAD_REQUEST)
         
         Message.objects.create(email=email, subject=subject, message=message)
         return Response({"status": "success"}, status=status.HTTP_201_CREATED)

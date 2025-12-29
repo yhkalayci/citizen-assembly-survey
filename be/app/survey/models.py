@@ -93,10 +93,13 @@ class Questions(models.Model):
         return f"{self.type} - {self.text[:50]}"
 
 class Message(models.Model):
-    email = models.EmailField()
+    # Change: added blank=True and null=True
+    email = models.EmailField(blank=True, null=True) 
     subject = models.CharField(max_length=255)
     message = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"Message from {self.email}: {self.subject}"
+        # Change: Handle cases where email might be None or empty
+        sender = self.email if self.email else "Anonymous"
+        return f"Message from {sender}: {self.subject}"

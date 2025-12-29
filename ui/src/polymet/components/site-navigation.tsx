@@ -31,7 +31,7 @@ export function SiteNavigation() {
             <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
               <UsersIcon className="w-6 h-6 text-primary" />
             </div>
-            <span className="hidden sm:inline">Citizen Assembly Survey</span>
+            <span className="hidden sm:inline">Citizens' Assemblies Survey</span>
             <span className="sm:hidden">CA Survey</span>
           </Link>
 
