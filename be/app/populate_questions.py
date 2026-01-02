@@ -53,14 +53,51 @@ def populate():
             "options": ["Male", "Female", "Non-binary", "Prefer not to say", "Other"]
         },
         {
-            "name": "Living Area",
+            "name": "Disability",
+            "question": "Do you have a long-term health condition or disability?",
+            "options": ["Yes", "No", "Prefer not to say"]
+        },
+        {
+            "name": "Country of Residence",
+            "question": "In which country do you permanently live?",
+            "options": ["UK", "Australia", "Other"]
+        },
+        {
+            "name": "Residence-Other",
             "question": "What type of area do you live in?",
             "options": ["Urban (Large city)", "Suburban", "Small town", "Rural", "Remote rural"]
         },
         {
-            "name": "Education Level",
+            "name": "Residence-UK",
+            "question": "Where do you live?",
+            "options": ["London", "South East", "South West", "West Midlands", "East Midlands", "East of England", "Yorkshire and the Humber","North West", "North East", "Wales", "Scotland", "Northern Ireland"]
+
+        },
+        {
+            "name": "Residence-Australia",
+            "question": "Where do you live?",
+            "options": ["ACT","New South Wales", "Northern Territory", "Queensland", "South Australia", "Tasmania", "Victoria", "Western Australia"]
+        },
+        {
+            "name": "Education-Other",
             "question": "What is your highest level of education?",
-            "options": ["High school or less", "Some college", "Bachelor's degree", "Master's degree", "Doctoral degree"]
+            "options": ["No qualifications", "High school", "Some college", "Bachelor's degree", "Postgraduate degree"]
+        },
+        {
+            "name": "Education-UK",
+            "question": "What is your highest level of education?",
+            "options": ["No qualifications", "High school qualifications up to GCSE level", "Further education qualifications including A-levels", "Bachelor's degree", "Postgraduate degree", "Apprenticeship qualification or other"]
+
+        },
+        {
+            "name": "Education-Australia",
+            "question": "What is your highest level of education?",
+            "options": ["No qualifications", "High school qualifications up to Year 11", "Year 12 qualification", "Diploma/ Advanced Diploma/ Certificate 3 or 4", "Bachelor's degree", "Postgraduate degree"]
+        },
+        {
+            "name": "Political-UK",
+            "question": "Generally speaking, which of the following political parties do you feel most closely aligns with your views?",
+            "options":["Conservative", "Green", "Labour", "Liberal Democrat", "Plaid Cymru", "Reform", "Scottish National Party", "Other/ None of the above"]
         }
     ]
 
@@ -111,7 +148,7 @@ def populate():
         Questions.objects.create(
             type='pairwise',
             topic=topic,
-            text="Which of these two individuals do you think would better represent you?",
+            text="Which candidate do you think might be most appropriate to take your place in the citizens' assembly?",
             count=5
         )
         print(f"Configured pairwise questions (5x) for {topic.short_name}")
@@ -129,7 +166,7 @@ def populate():
         Questions.objects.create(
             type='ranking',
             topic=topic,
-            text="Rank the following candidates based on who would best represent your ideas and ideology",
+            text="Which of the following candidates' point of view might be most important for the work of the Citizens' Assembly? Please rank the 5 candidates, with the most important at the top",
             count=3
         )
         print(f"Configured ranking questions (3x) for {topic.short_name}")

@@ -120,8 +120,7 @@ export const surveyData: SurveyData = {
         "High school or less",
         "Some college",
         "Bachelor's degree",
-        "Master's degree",
-        "Doctoral degree",
+        "Postgraduate degree",
       ],
     },
     {

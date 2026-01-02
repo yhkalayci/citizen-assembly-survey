@@ -4,32 +4,15 @@ import { SurveyCard } from "@/polymet/components/survey-card";
 import { SurveyProgress } from "@/polymet/components/survey-progress";
 import { Button } from "@/components/ui/button";
 import { useSurvey } from "@/context/survey-context";
-import { DemographicQuestion } from "@/polymet/data/types";
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 
-interface SurveyResponses {
-  demographic_info: Record<number, string>; // Changed from background to demographic_info to match backend key roughly
-  // We will keep other keys consistent with submission logic later
-  [key: string]: any; 
-}
-
 export function SurveyBackground() {
   const { questionId } = useParams<{ questionId: string }>();
-  // Backend IDs might not be sequential 1, 2, 3. They are DB IDs.
-  // However, for routing, we might want to use index or ID.
-  // The Welcome page links to /background/1.
-  // If we use index, it's cleaner.
-  // Let's assume route param is INDEX (1-based) for navigation simplicity, 
-  // or we find the question by ID.
-  // The backend ID is what we need for submission.
-  
   const { surveyData, isLoading, saveDemographics } = useSurvey();
   const navigate = useNavigate();
   
-  // If using index in URL:
-  const currentIndex = parseInt(questionId || "1") - 1;
-
+  // 1. Initialize Responses from LocalStorage
   const [responses, setResponses] = useState<any>(() => {
     let saved = null;
     if (typeof window !== 'undefined') {
@@ -49,11 +32,48 @@ export function SurveyBackground() {
       return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
 
-  const backgroundQuestions = surveyData["demographic info"];
-  const currentQuestion = backgroundQuestions[currentIndex];
-  const currentQuestionId = currentQuestion?.id;
+  // 2. Identify all potential questions
+  const allBackgroundQuestions = surveyData["demographic info"] || [];
 
-  
+  // 3. Find the Country question ID dynamically
+  const countryQuestion = allBackgroundQuestions.find(q => 
+    q.question.toLowerCase().includes("country") || 
+    q.question.toLowerCase().includes("residence")
+  );
+  const countryQuestionId = countryQuestion?.id;
+  const userCountry = countryQuestionId ? responses.demographic_info[countryQuestionId] : null;
+
+  // 4. Create the visible subset of questions
+  const visibleQuestions = allBackgroundQuestions.filter((q) => {
+    const questionText = q.name;
+    
+    // Check for tags in question text
+    const isUKQuestion = questionText.includes("UK");
+    const isAUQuestion = questionText.includes("Australia");
+    const isOtherQuestion = questionText.includes("Other");
+
+    // Conditional Logic:
+    // If it's a UK question, show only if country is United Kingdom
+    if (isUKQuestion) return userCountry === "UK";
+    
+    // If it's an Australia question, show only if country is Australia
+    if (isAUQuestion) return userCountry === "Australia";
+
+    // If it's an "Other" question, show if country is answered and is NOT UK or Australia
+    if (isOtherQuestion) {
+      return userCountry !== null && 
+             userCountry !== "UK" && 
+             userCountry !== "Australia";
+    }
+
+    // Always show general questions (those without specific country tags)
+    return true;
+  });
+
+  // 5. Navigation & Current Question Logic
+  const currentIndex = parseInt(questionId || "1") - 1;
+  const currentQuestion = visibleQuestions[currentIndex];
+  const currentQuestionId = currentQuestion?.id;
 
   const handleAnswer = (answer: string) => {
     if (!currentQuestionId) return;
@@ -61,7 +81,7 @@ export function SurveyBackground() {
       ...responses,
       demographic_info: {
         ...responses.demographic_info,
-        [currentQuestionId]: answer, // Store by DB ID
+        [currentQuestionId]: answer,
       },
     };
     setResponses(updatedResponses);
@@ -71,7 +91,8 @@ export function SurveyBackground() {
   const handleNext = async () => {
     if (!currentQuestionId || !responses.demographic_info[currentQuestionId]) return;
     
-    if (currentIndex < backgroundQuestions.length - 1) {
+    // Navigate based on the visibleQuestions array length
+    if (currentIndex < visibleQuestions.length - 1) {
       navigate(`/background/${currentIndex + 2}`);
     } else {
       try {
@@ -85,25 +106,14 @@ export function SurveyBackground() {
   };
 
   const handleBack = () => {
-    navigate(getPreviousRoute());
-  };
-
-  const getNextRoute = () => {
-    if (currentIndex < backgroundQuestions.length - 1) {
-      return `/background/${currentIndex + 2}`;
-    } else {
-      return "/instruction/1";
-    }
-  };
-
-  const getPreviousRoute = () => {
     if (currentIndex > 0) {
-      return `/background/${currentIndex}`;
+      navigate(`/background/${currentIndex}`);
     } else {
-      return "/";
+      navigate("/");
     }
   };
 
+  // 6. Handle "Question Not Found"
   if (!currentQuestion) {
     return (
       <div className="min-h-screen flex items-center justify-center p-6">
@@ -119,9 +129,9 @@ export function SurveyBackground() {
     );
   }
 
+  // 7. Calculate Progress
   const currentStep = currentIndex + 1;
-  // 14 questions per topic (5 pairwise, 5 ratings, 3 rankings, 1 attr)
-  const totalSteps = backgroundQuestions.length + (surveyData.topics.length * 14);
+  const totalSteps = visibleQuestions.length + (surveyData.topics.length * 14);
 
   return (
     <div className="min-h-screen flex items-center justify-center p-6">
@@ -145,19 +155,19 @@ export function SurveyBackground() {
                       name="background-question"
                       value={option}
                       checked={
-                        responses.demographic_info[currentQuestionId!] === option
+                        responses.demographic_info[currentQuestionId] === option
                       }
                       onChange={(e) => handleAnswer(e.target.value)}
                       className="w-4 h-4"
                     />
-
                     <span className="text-foreground">{option}</span>
                   </label>
                 ))}
               </div>
             </div>
+            
             <div className="space-y-3">
-              {!responses.demographic_info[currentQuestionId!] && (
+              {!responses.demographic_info[currentQuestionId] && (
                 <p className="text-sm text-muted-foreground text-center">
                   Please select an answer to continue
                 </p>
@@ -167,7 +177,7 @@ export function SurveyBackground() {
                   Back
                 </Button>
                 <Button
-                  disabled={!responses.demographic_info[currentQuestionId!]}
+                  disabled={!responses.demographic_info[currentQuestionId]}
                   size="lg"
                   onClick={handleNext}
                 >

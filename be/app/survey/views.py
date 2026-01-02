@@ -100,7 +100,8 @@ def construct_survey_data(surveyer):
             {
                 'question': attr.question,
                 'options': attr.options,
-                'id': attr.id 
+                'id': attr.id,
+                'name': attr.name
             } for attr in Attributes.objects.all()
         ],
         "topics": []
@@ -174,7 +175,8 @@ class StartSurveyView(APIView):
                 {
                     'question': attr.question,
                     'options': attr.options,
-                    'id': attr.id
+                    'id': attr.id,
+                    'name': attr.name
                 } for attr in Attributes.objects.all()
             ],
             "topics": []

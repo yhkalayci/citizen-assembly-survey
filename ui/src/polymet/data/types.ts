@@ -1,5 +1,6 @@
 export interface DemographicQuestion {
   id: number;
+  name: string;
   question: string;
   options: string[];
 }
