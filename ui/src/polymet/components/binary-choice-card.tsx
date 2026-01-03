@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 interface BinaryChoiceCardProps {
   candidate: Candidate;
   attributes: string[];
+  userCountry:string | null;
   isSelected: boolean;
   onClick: () => void;
 }
@@ -12,9 +13,14 @@ interface BinaryChoiceCardProps {
 export function BinaryChoiceCard({
   candidate,
   attributes,
+  userCountry,
   isSelected,
   onClick,
 }: BinaryChoiceCardProps) {
+  const isCountryAttribute = (name: string) => {
+    const lowerName = name.toLowerCase();
+    return lowerName.includes("country");
+  };
   return (
     <Card
       className={cn(
@@ -43,18 +49,24 @@ export function BinaryChoiceCard({
         </div>
 
         <div className="grid grid-cols-1 gap-3">
-          {attributes.map((attr) => (
-            <div
-              key={attr}
-              className="flex items-center justify-between text-sm"
-            >
-              <span className="text-muted-foreground">{attr}:</span>
-              <span className="font-medium">
-                {candidate[attr]}
-              </span>
-            </div>
-          ))}
-        </div>
+  {attributes.map((attr) => {
+    // 1. Logic goes inside curly braces {}
+    const displayValue = isCountryAttribute(attr) ? userCountry : candidate[attr];
+
+    // 2. You must now explicitly call 'return' for the JSX
+    return (
+      <div
+        key={attr}
+        className="flex items-center justify-between text-sm"
+      >
+        <span className="text-muted-foreground">{attr}:</span>
+        <span className="font-medium">
+          {displayValue} {/* 3. Use the new variable here */}
+        </span>
+      </div>
+    );
+  })}
+</div>
       </div>
     </Card>
   );

@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo} from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { SurveyCard } from "@/polymet/components/survey-card";
 import { SurveyProgress } from "@/polymet/components/survey-progress";
@@ -7,9 +7,6 @@ import { ScenarioSummary } from "@/polymet/components/scenario-summary";
 import { Button } from "@/components/ui/button";
 import { useSurvey } from "@/context/survey-context";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-
-
-
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 
@@ -23,114 +20,136 @@ export function SurveyBinaryChoice() {
   const sessionIndex = currentSessionId - 1;
   const topic = surveyData?.topics?.[sessionIndex];
   const currentQuestionIndex = Number(questionIndex) || 0;
-  const currentQuestion = topic?.pairwise_questions?.[currentQuestionIndex]; 
-  
+  const currentQuestion = topic?.pairwise_questions?.[currentQuestionIndex];
+
+  // --- NEW LOGIC: FILTERING ATTRIBUTES BY COUNTRY ---
+  const { filteredAttributes, userCountry, visibleDemographicCount } = useMemo(() => {
+    if (!surveyData || !fixedPermutedAttributes) {
+      return { filteredAttributes: [], visibleDemographicCount: 0 };
+    }
+
+    // 1. Get the country selection from localStorage
+    const saved = typeof window !== 'undefined' ? localStorage.getItem(ANSWERS_KEY) : null;
+    const parsed = saved ? JSON.parse(saved) : {};
+    const demographics = parsed.demographic_info || {};
+
+    const allDemographics = surveyData["demographic info"] || [];
+    
+    // Find the Country Question ID dynamically
+    const countryQ = allDemographics.find(q => 
+      q.question.toLowerCase().includes("country") || 
+      q.question.toLowerCase().includes("residence")
+    );
+    const countryId = countryQ?.id;
+    const userCountry = countryId ? demographics[countryId] : null;
+
+    // 2. Filter attributes (Fields) based on country tags in attr.name
+    const filtered = fixedPermutedAttributes.filter(attr => {
+      const name = attr.toLowerCase();
+      const isUKAttr = name.includes("uk") || name.includes("united kingdom");
+      const isAUAttr = name.includes("australia") || name.includes("au");
+      const isOtherQuestion = name.includes("other")
+
+      if (isUKAttr) return userCountry === "UK";
+      if (isAUAttr) return userCountry === "Australia";
+      if (isOtherQuestion) {
+      return userCountry !== null && 
+             userCountry !== "UK" && 
+             userCountry !== "Australia";
+      }
+      
+      // Generic attributes (no country tag) are shown to everyone
+      return true;
+    });
+
+    // 3. Recalculate visible demographic count for accurate progress bar
+    const visibleDemographics = allDemographics.filter(q => {
+      if (q.name.includes("UK")) return userCountry === "UK";
+      if (q.name.includes("Australia")) return userCountry === "Australia";
+      if (q.name.includes("Other")) {
+          return userCountry !== null && userCountry !== "UK" && userCountry !== "Australia";
+      }
+      return true;
+    });
+
+    return { 
+      filteredAttributes: filtered, 
+      userCountry: userCountry,
+      visibleDemographicCount: visibleDemographics.length 
+    };
+  }, [surveyData, fixedPermutedAttributes]);
+  // ---------------------------------------------------
 
   useEffect(() => {
-      if (!currentQuestion) {
-        setSelectedChoice(null);
-        return;
+    if (!currentQuestion) {
+      setSelectedChoice(null);
+      return;
     }
-  const saved = localStorage.getItem(ANSWERS_KEY);
-  if (saved) {
-    const data = JSON.parse(saved);
-    const binaryChoice = data.binaryChoice || {};
-    const answer = binaryChoice[currentQuestion.id];
-    setSelectedChoice(answer || null);
-  } else {
-    setSelectedChoice(null);
-  }
+    const saved = localStorage.getItem(ANSWERS_KEY);
+    if (saved) {
+      const data = JSON.parse(saved);
+      const binaryChoice = data.binaryChoice || {};
+      const answer = binaryChoice[currentQuestion.id];
+      setSelectedChoice(answer || null);
+    }
   }, [sessionId, questionIndex, currentQuestion]);
 
-  if (!topic) {
-    return <div>Session not found</div>;
-  }
   if (isLoading || !surveyData) {
     return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
-  if (!currentQuestion) {
-  return <div>Question not found</div>;
+
+  if (!topic || !currentQuestion) {
+    return <div>Data not found</div>;
   }
 
   const totalQuestions = topic.pairwise_questions.length;
 
-  
-
-
-
-  // Calculate progress
-  const backgroundQuestionsCount = surveyData["demographic info"].length;
+  // Calculate progress using the visible demographic count
   const previousSessionsQuestions = sessionIndex * 14;
-  // Instruction page was +1 step.
-  const currentStep =
-    backgroundQuestionsCount +
-    previousSessionsQuestions +
-    //1 + // Instruction page
-    currentQuestionIndex +
-    1;
+  const currentStep = visibleDemographicCount + previousSessionsQuestions + currentQuestionIndex + 1;
+  const totalSteps = visibleDemographicCount + (surveyData.topics.length * 14);
 
-  // Load saved answer
-
-
-  // Save answer
   const handleSelection = (candidateId: string) => {
-    if (!currentQuestion) return;
     setSelectedChoice(candidateId);
-    
     const saved = localStorage.getItem(ANSWERS_KEY);
     const data = saved ? JSON.parse(saved) : {};
+    
     const updatedData = {
-        demographic_info: data.demographic_info || {},
-        rankings: data.rankings || {},
-        binaryChoice: data.binaryChoice || {},
-        ratings: data.ratings || {},
-        attributeSelection: data.attributeSelection || {}
+      ...data,
+      binaryChoice: {
+        ...(data.binaryChoice || {}),
+        [currentQuestion.id]: candidateId,
+      },
     };
-
-    updatedData.binaryChoice[currentQuestion.id] = candidateId;
 
     localStorage.setItem(ANSWERS_KEY, JSON.stringify(updatedData));
   };
 
   const handleNext = () => {
     if (!selectedChoice) return;
-    navigate(getNextRoute());
+    if (currentQuestionIndex < totalQuestions - 1) {
+      navigate(`/binary-choice/${sessionId}/${currentQuestionIndex + 1}`);
+    } else {
+      navigate(`/rating/${sessionId}/0`);
+    }
   };
 
   const handleBack = () => {
-    navigate(getPreviousRoute());
-  };
-
-  const getNextRoute = () => {
-    if (currentQuestionIndex < totalQuestions - 1) {
-      return `/binary-choice/${sessionId}/${currentQuestionIndex + 1}`;
-    } else {
-      return `/rating/${sessionId}/0`;
-    }
-  };
-
-  const getPreviousRoute = () => {
     if (currentQuestionIndex > 0) {
-      return `/binary-choice/${sessionId}/${currentQuestionIndex - 1}`;
+      navigate(`/binary-choice/${sessionId}/${currentQuestionIndex - 1}`);
     } else {
-      return `/instruction/${sessionId}`;
+      navigate(`/instruction/${sessionId}`);
     }
   };
 
-  if (!currentQuestion) {
-    return <div>Question not found</div>;
-  }
-
-  // Extract attributes from candidate (excluding id)
-  const totalSteps = backgroundQuestionsCount + (surveyData.topics.length * 14);
   return (
     <div className="space-y-6">
-      <SurveyProgress
-        currentStep={currentStep}
-        totalSteps={totalSteps}
-      />
+      <SurveyProgress currentStep={currentStep} totalSteps={totalSteps} />
 
-      <ScenarioSummary title={topic.short_name} summary={topic.description.substring(0, 100) + "..."} />
+      <ScenarioSummary 
+        title={topic.short_name} 
+        summary={topic.description.substring(0, 100) + "..."} 
+      />
 
       <SurveyCard className="p-8">
         <div className="space-y-6">
@@ -144,14 +163,16 @@ export function SurveyBinaryChoice() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <BinaryChoiceCard
               candidate={currentQuestion.candidate1}
-              attributes={fixedPermutedAttributes}
+              attributes={filteredAttributes} // Using filtered fields here
+              userCountry={userCountry}
               isSelected={selectedChoice === currentQuestion.candidate1.id}
               onClick={() => handleSelection(currentQuestion.candidate1.id)}
             />
 
             <BinaryChoiceCard
               candidate={currentQuestion.candidate2}
-              attributes={fixedPermutedAttributes}
+              attributes={filteredAttributes} // Using filtered fields here
+              userCountry={userCountry}
               isSelected={selectedChoice === currentQuestion.candidate2.id}
               onClick={() => handleSelection(currentQuestion.candidate2.id)}
             />
