@@ -230,11 +230,11 @@ export function SurveyRanking() {
           <div className="space-y-6">
             <div className="space-y-4">
               <h2 className="text-2xl font-semibold">
-                Rank the candidates
+                Which of the following candidates' point of view might be most important for the work of the Citizens' Assembly?
               </h2>
               <div className="bg-muted/50 border border-border rounded-lg p-4">
                 <p className="text-sm text-muted-foreground">
-                  Drag and drop candidates to rank them.
+                  Please rank the 5 candidates, with the most important at the top.
                 </p>
               </div>
             </div>
@@ -242,8 +242,8 @@ export function SurveyRanking() {
               candidates={candidates}
               attributes={filteredAttributes}
               userCountry = {userCountry}
-              question="Rank the candidates"
-              instructions="Drag and drop candidates to rank them."
+              question="Which of the following candidates' point of view might be most important for the work of the Citizens' Assembly?"
+              instructions="Please rank the 5 candidates, with the most important at the top."
               initialRanking={responses.rankings?.[currentQuestion.id]}
               onRankingChange={handleRankingChange}
               showHeader={false}

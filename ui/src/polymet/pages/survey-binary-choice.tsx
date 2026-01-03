@@ -157,7 +157,7 @@ export function SurveyBinaryChoice() {
             <p className="text-sm text-muted-foreground">
               Question {currentQuestionIndex + 1} of {totalQuestions}
             </p>
-            <h2 className="text-2xl font-bold">Which candidate would you prefer?</h2>
+            <h2 className="text-2xl font-bold"> Which candidate do you think might be most appropriate to take your place in the citizens' assembly?</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

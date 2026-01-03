@@ -22,12 +22,12 @@ def populate():
     # Topics
     topics_data = [
         {
-            "short_name": "General Recurring Citizen Assembly",
-            "description": "Imagine your community is establishing a recurring citizen assembly that will meet regularly to discuss and make recommendations on various local and regional issues. This assembly will address diverse topics over time, from infrastructure and education to healthcare and economic development. The assembly aims to represent the full diversity of the community.\n\nYou have been selected but cannot participate. Instead, you can help choose who should represent your perspective. You will answer several questions about potential representatives with different demographic backgrounds."
+            "short_name": "General Citizen Assembly",
+            "description": "Imagine your community is establishing a citizens' assembly that will meet regularly to discuss and make recommendations on various local and regional issues. This assembly will address diverse topics over time, from infrastructure and education to healthcare and economic development. The assembly aims to represent the full diversity of the community.\n\nYou have been selected but cannot participate. Instead, you can help choose who should represent your perspective. You will answer several questions about potential representatives with different demographic backgrounds."
         },
         {
-            "short_name": "Climate Change Policy Citizen Assembly",
-            "description": "Now imagine a specialized citizen assembly is being formed to specifically address climate change policies in your region. This assembly will deliberate on issues such as renewable energy adoption, carbon emission reduction targets, environmental regulations, sustainable transportation, and climate adaptation strategies. The assembly's recommendations will directly influence local and regional climate policy.\n\nAgain, you have been selected but cannot participate. You can help choose who should represent your perspective on climate change policy. You will answer several questions about potential representatives."
+            "short_name": "Climate Change Policy Citizens' Assembly",
+            "description": "Now imagine a specialized citizens' assembly is being formed to specifically address climate change policies in your region. This assembly will deliberate on issues such as renewable energy adoption, carbon emission reduction targets, environmental regulations, sustainable transportation, and climate adaptation strategies. The assembly's recommendations will directly influence local and regional climate policy.\n\nAgain, you have been selected but cannot participate. You can help choose who should represent your perspective on climate change policy. You will answer several questions about potential representatives."
         }
     ]
 
@@ -61,6 +61,21 @@ def populate():
             "name": "Country of Residence",
             "question": "In which country do you permanently live?",
             "options": ["UK", "Australia", "Other"]
+        },
+        {
+            "name": "Ethnicity-UK",
+            "question": "With which ethnic identity do you most strongly align?",
+            "options": ["Asian", "Black", "Mixed or Multiple Race", "White", "Other"]
+        },
+        {
+            "name": "Ethnicity-Australia",
+            "question": "With which ethnic identity do you most strongly align?",
+            "options": ["Asian", "Black", "Indigenous Australian", "Mixed or Multiple Race", "White", "Other"]
+        },
+        {
+            "name": "Ethnicity-Other",
+            "question": "With which ethnic identity do you most strongly align?",
+            "options": ["Asian", "Hispanic or Latino", "Mixed or Multiple Race", "Native American", "White", "Other"]
         },
         {
             "name": "Residence-Other",
