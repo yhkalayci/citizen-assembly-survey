@@ -6,6 +6,7 @@ import { Button, type ButtonProps } from "@/components/ui/button";
 interface RankingGridProps {
   candidates: Candidate[];
   attributes: string[];
+  userCountry: string | null;
   question: string;
   instructions: string;
   initialRanking?: string[];
@@ -21,6 +22,7 @@ type DragEventLike = {
 export function RankingGrid({
   candidates,
   attributes,
+  userCountry,
   question,
   instructions,
   initialRanking,
@@ -163,6 +165,7 @@ export function RankingGrid({
               candidate={candidate}
               rank={index + 1}
               isDragging={draggedIndex === index}
+              userCountry = {userCountry}
               attributes={attributes}
               onMoveUp={() => handleMoveUp(index)}
               onMoveDown={() => handleMoveDown(index)}

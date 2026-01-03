@@ -7,6 +7,7 @@ interface RankingCandidateCardProps {
   rank: number;
   isDragging?: boolean;
   attributes: string[];
+  userCountry: string | null;
   onMoveUp?: () => void;
   onMoveDown?: () => void;
   isFirst?: boolean;
@@ -18,11 +19,16 @@ export function RankingCandidateCard({
   rank,
   isDragging = false,
   attributes,
+  userCountry,
   onMoveUp,
   onMoveDown,
   isFirst = false,
   isLast = false,
 }: RankingCandidateCardProps) {
+  const isCountryAttribute = (name: string) => {
+    const lowerName = name.toLowerCase();
+    return lowerName.includes("country");
+  };
   return (
     <div
       className={`
@@ -46,30 +52,36 @@ export function RankingCandidateCard({
           {/* Desktop: Grid layout with candidate name */}
           <div className="hidden md:grid md:grid-cols-6 gap-3 lg:gap-4 items-center">
             <div className="font-semibold truncate">{candidate.name || `Candidate ${candidate.id.substring(0, 4)}`}</div>
-            {attributes.map((attr) => (
+            {attributes.map((attr) => {
+              const displayValue = isCountryAttribute(attr) ? userCountry : candidate[attr];
+              return (
               <div key={attr} className="text-sm min-w-0">
                 <div className="text-muted-foreground text-xs mb-1 truncate">
                   {attr}
                 </div>
                 <div className="font-medium text-xs lg:text-sm break-words">
-                  {candidate[attr]}
+                  {displayValue}
                 </div>
               </div>
-            ))}
+            );
+          })}
           </div>
 
           {/* Mobile: Stacked layout without candidate name */}
           <div className="md:hidden grid grid-cols-2 gap-2 text-xs">
-            {attributes.map((attr) => (
+            {attributes.map((attr) => {
+              const displayValue = isCountryAttribute(attr) ? userCountry : candidate[attr];
+              return (
               <div key={attr} className="min-w-0">
                 <div className="text-muted-foreground text-[10px] mb-0.5 truncate">
                   {attr}
                 </div>
                 <div className="font-medium break-words leading-tight">
-                  {candidate[attr]}
+                  {displayValue}
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
