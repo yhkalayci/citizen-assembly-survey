@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { SurveyCard } from "@/polymet/components/survey-card";
 import { SurveyProgress } from "@/polymet/components/survey-progress";
@@ -19,6 +19,62 @@ export function SurveyRanking() {
   const currentSessionId = parseInt(sessionId || "1");
   const currentQuestionIndex = parseInt(questionIndex || "0");
   const sessionIndex = currentSessionId - 1;
+
+  const { filteredAttributes, userCountry, visibleDemographicCount } = useMemo(() => {
+      if (!surveyData || !fixedPermutedAttributes) {
+        return { filteredAttributes: [], visibleDemographicCount: 0 };
+      }
+  
+      // 1. Get the country selection from localStorage
+      const saved = typeof window !== 'undefined' ? localStorage.getItem(ANSWERS_KEY) : null;
+      const parsed = saved ? JSON.parse(saved) : {};
+      const demographics = parsed.demographic_info || {};
+  
+      const allDemographics = surveyData["demographic info"] || [];
+      
+      // Find the Country Question ID dynamically
+      const countryQ = allDemographics.find(q => 
+        q.question.toLowerCase().includes("country") || 
+        q.question.toLowerCase().includes("residence")
+      );
+      const countryId = countryQ?.id;
+      const userCountry = countryId ? demographics[countryId] : null;
+  
+      // 2. Filter attributes (Fields) based on country tags in attr.name
+      const filtered = fixedPermutedAttributes.filter(attr => {
+        const name = attr.toLowerCase();
+        const isUKAttr = name.includes("uk") || name.includes("united kingdom");
+        const isAUAttr = name.includes("australia") || name.includes("au");
+        const isOtherQuestion = name.includes("other")
+  
+        if (isUKAttr) return userCountry === "UK";
+        if (isAUAttr) return userCountry === "Australia";
+        if (isOtherQuestion) {
+        return userCountry !== null && 
+               userCountry !== "UK" && 
+               userCountry !== "Australia";
+        }
+        
+        // Generic attributes (no country tag) are shown to everyone
+        return true;
+      });
+  
+      // 3. Recalculate visible demographic count for accurate progress bar
+      const visibleDemographics = allDemographics.filter(q => {
+        if (q.name.includes("UK")) return userCountry === "UK";
+        if (q.name.includes("Australia")) return userCountry === "Australia";
+        if (q.name.includes("Other")) {
+            return userCountry !== null && userCountry !== "UK" && userCountry !== "Australia";
+        }
+        return true;
+      });
+  
+      return { 
+        filteredAttributes: filtered, 
+        userCountry: userCountry,
+        visibleDemographicCount: visibleDemographics.length 
+      };
+    }, [surveyData, fixedPermutedAttributes]);
 
   const [responses, setResponses] = useState<any>(() => {
     const saved = localStorage.getItem(ANSWERS_KEY);
@@ -174,19 +230,20 @@ export function SurveyRanking() {
           <div className="space-y-6">
             <div className="space-y-4">
               <h2 className="text-2xl font-semibold">
-                Rank the candidates
+                Which of the following candidates' point of view might be most important for the work of the Citizens' Assembly?
               </h2>
               <div className="bg-muted/50 border border-border rounded-lg p-4">
                 <p className="text-sm text-muted-foreground">
-                  Drag and drop candidates to rank them.
+                  Please rank the 5 candidates, with the most important at the top.
                 </p>
               </div>
             </div>
             <RankingGrid
               candidates={candidates}
-              attributes={fixedPermutedAttributes}
-              question="Rank the candidates"
-              instructions="Drag and drop candidates to rank them."
+              attributes={filteredAttributes}
+              userCountry = {userCountry}
+              question="Which of the following candidates' point of view might be most important for the work of the Citizens' Assembly?"
+              instructions="Please rank the 5 candidates, with the most important at the top."
               initialRanking={responses.rankings?.[currentQuestion.id]}
               onRankingChange={handleRankingChange}
               showHeader={false}

@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 interface RatingScaleProps {
   candidate: Candidate;
   attributes: string[];
+  userCountry: string | null;
   scale: string[];
   selectedRating: number | null;
   onRatingChange: (rating: number) => void;
@@ -13,24 +14,32 @@ interface RatingScaleProps {
 export function RatingScale({
   candidate,
   attributes,
+  userCountry,
   scale,
   selectedRating,
   onRatingChange,
 }: RatingScaleProps) {
+  const isCountryAttribute = (name: string) => {
+    const lowerName = name.toLowerCase();
+    return lowerName.includes("country");
+  };
   return (
     <div className="space-y-6">
       <Card className="p-6 border-2 border-border">
         <div className="space-y-4">
           <h3 className="text-lg font-semibold">{candidate.name || `Candidate ${candidate.id.substring(0, 4)}`}</h3>
           <div className="space-y-3">
-            {attributes.map((attr) => (
+            {attributes.map((attr) => {
+               const displayValue = isCountryAttribute(attr) ? userCountry : candidate[attr];
+               return (
               <div key={attr} className="flex justify-between items-center py-2 border-b border-border/50 last:border-0">
                 <span className="text-sm text-muted-foreground">{attr}:</span>
                 <p className="text-sm font-medium">
-                  {candidate[attr]}
+                  {displayValue}
                 </p>
               </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </Card>

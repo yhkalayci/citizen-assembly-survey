@@ -59,7 +59,7 @@ export async function saveDemographics(browserId: string, demographicInfo: any) 
   return response.json();
 }
 
-export async function submitContactMessage(data: { email: string; subject: string; message: string; }) {
+export async function submitContactMessage(data: { email?: string | null ; subject: string; message: string; }) {
   const response = await fetch(`${API_BASE_URL}/contact/`, {
     method: "POST",
     headers: {

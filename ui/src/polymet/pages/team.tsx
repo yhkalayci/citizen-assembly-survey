@@ -5,6 +5,7 @@ import { ExternalLinkIcon, BuildingIcon } from "lucide-react";
 import eviJpg from "@/assets/evi.jpg";
 import yusufJpg from "@/assets/yusuf.jpg";
 import vasilisJpg from "@/assets/vasilis.jpg";
+import nickJpg from "@/assets/nick2.jpg";
 
 interface TeamMember {
   name: string;
@@ -58,13 +59,13 @@ export function Team() {
       website: "https://vasilisvar00.github.io/vasilisvarsamis/",
       institution: "USC - University of Southern California",
     },
-    // {
-    //   name: "Dr. James Wilson",
-    //   role: "Data Analyst",
-    //   photo: "",
-    //   website: "https://example.edu/~jwilson",
-    //   institution: "Research Institution 2",
-    // },
+     {
+       name: "Dr. Nick Gill",
+       role: "TBD",
+       photo: nickJpg,
+       website: "https://www.sortitionfoundation.org/nick_gill",
+       institution: "Sortition Foundation",
+     },
   ];
 
   // Acknowledgements
@@ -82,8 +83,8 @@ export function Team() {
           <h1 className="text-4xl font-bold mb-4">Research Team</h1>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
             Our interdisciplinary team of researchers is dedicated to
-            understanding how demographic representation influences citizen
-            assembly effectiveness.
+            understanding how demographic representation influences the effectiveness
+            of citizens' assemblies.
           </p>
         </div>
 
@@ -92,7 +93,7 @@ export function Team() {
           <div className="flex items-center justify-center gap-2 mb-8">
             <BuildingIcon className="w-6 h-6 text-primary" />
 
-            <h2 className="text-2xl font-bold">Partner Institutions</h2>
+            <h2 className="text-2xl font-bold">A collaboration between </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
@@ -218,7 +219,7 @@ export function Team() {
         </div>
 
         {/* Grants Section */}
-        <div className="mt-16 text-center">
+        {/*<div className="mt-16 text-center">
           <Card className="bg-muted/50 border-none">
             <CardContent className="p-8">
               <p className="text-muted-foreground">
@@ -226,7 +227,7 @@ export function Team() {
               </p>
             </CardContent>
           </Card>
-        </div>
+        </div>*/}
       </div>
     </div>
   );

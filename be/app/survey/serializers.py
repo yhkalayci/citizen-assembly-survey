@@ -41,7 +41,11 @@ class QuestionsSerializer(serializers.ModelSerializer):
         model = Questions
         fields = '__all__'
 
+
 class MessageSerializer(serializers.ModelSerializer):
+    # If you defined this manually, ensure required=False
+    email = serializers.EmailField(required=False, allow_null=True, allow_blank=True)
+
     class Meta:
         model = Message
-        fields = '__all__'
+        fields = ['email', 'subject', 'message']

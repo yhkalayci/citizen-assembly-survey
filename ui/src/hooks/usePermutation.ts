@@ -40,7 +40,7 @@ export function usePermutedAttributes<T>(initialArray: T[], browserId: string): 
 
   const permutedOrder = useMemo(() => {
     
-    // 🛑 CRITICAL CHECK: If the initial array is empty, we must return empty
+    //  CRITICAL CHECK: If the initial array is empty, we must return empty
     // and skip the storage/shuffle logic, otherwise we cache an empty list forever.
     if (!initialArray || initialArray.length === 0) {
       return [];

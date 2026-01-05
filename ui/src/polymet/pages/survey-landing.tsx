@@ -32,11 +32,11 @@ export function SurveyLanding() {
               Academic Research Study
             </div>
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-tight">
-              Citizen Assembly Representation Survey
+              Citizens' Assemblies Representation Survey
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground">
               Help us understand how demographic attributes influence
-              representation preferences in citizen assemblies
+              representation preferences in citizens' assemblies
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <Link to="/welcome">
@@ -56,7 +56,7 @@ export function SurveyLanding() {
             <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-primary/20 via-accent/15 to-primary/10">
               <img
                 src={heroImg}
-                alt="Diverse group of citizen assembly participants"
+                alt="Diverse group of participants of a citizens' assembly"
                 className="w-full h-auto object-contain"
               />
             </div>
@@ -70,7 +70,7 @@ export function SurveyLanding() {
         <div className="mb-20">
           <div className="text-center mb-8">
             <h2 className="text-2xl md:text-3xl font-bold">
-              Partner Institutes
+              A collaboration between
             </h2>
           </div>
 
@@ -116,17 +116,17 @@ export function SurveyLanding() {
                   <UsersIcon className="w-8 h-8 text-primary" />
 
                   <h2 className="text-3xl font-bold">
-                    What are Citizen Assemblies?
+                    What are Citizens' Assemblies?
                   </h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Citizen assemblies are deliberative democratic processes where
+                  Citizens' assemblies are deliberative democratic processes where
                   a group of randomly selected citizens come together to learn
                   about, discuss, and make recommendations on specific policy
                   issues.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  Unlike traditional representative democracy, citizen
+                  Unlike traditional representative democracy, citizens'
                   assemblies aim to create a microcosm of the broader
                   population, ensuring diverse perspectives are heard in
                   policy-making processes.
@@ -183,12 +183,12 @@ export function SurveyLanding() {
                 <p className="text-muted-foreground leading-relaxed">
                   This research aims to understand how demographic
                   characteristics influence people's preferences for
-                  representation in citizen assemblies.
+                  representation in citizens' assemblies.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
                   By examining which demographic attributes matter most to
                   people when choosing representatives, we can better design
-                  citizen assemblies that truly reflect the diversity of the
+                  citizens' assemblies that truly reflect the diversity of the
                   population they serve.
                 </p>
                 <div className="pt-4 space-y-3">
@@ -294,7 +294,7 @@ export function SurveyLanding() {
                 </AccordionTrigger>
                 <AccordionContent className="text-base text-muted-foreground leading-relaxed pb-6">
                   Your data will be used exclusively for academic research on
-                  representation in citizen assemblies. Results will be
+                  representation in citizens' assemblies. Results will be
                   published in aggregate form only—no individual responses will
                   ever be identifiable. The anonymized data may be shared with
                   other researchers to advance democratic innovation.
@@ -374,7 +374,7 @@ export function SurveyLanding() {
                   Representation Assessment
                 </h3>
                 <p className="text-muted-foreground">
-                  Evaluate potential citizen assembly participants using three
+                  Evaluate potential citizens' assembly participants using three
                   different methods:
                 </p>
 
@@ -498,7 +498,7 @@ export function SurveyLanding() {
               <div className="w-20 h-20 mx-auto mb-4 rounded-2xl bg-primary/10 flex items-center justify-center">
                 <span className="text-3xl">⏱️</span>
               </div>
-              <div className="text-4xl font-bold text-primary mb-2">30 min</div>
+              <div className="text-4xl font-bold text-primary mb-2">15 min</div>
               <div className="text-sm font-medium text-muted-foreground">
                 Estimated Time
               </div>
@@ -547,7 +547,7 @@ export function SurveyLanding() {
           <h3 className="text-2xl font-bold mb-4">Ready to Begin?</h3>
           <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
             Your participation helps advance our understanding of democratic
-            representation in citizen assemblies
+            representation in citizens' assemblies
           </p>
           <Link to="/welcome">
             <Button
