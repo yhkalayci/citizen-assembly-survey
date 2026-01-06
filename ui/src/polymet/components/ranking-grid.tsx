@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { RankingCandidateCard } from "@/polymet/components/ranking-candidate-card";
 import { Candidate } from "@/polymet/data/types";
 import { Button, type ButtonProps } from "@/components/ui/button";
@@ -30,6 +30,17 @@ export function RankingGrid({
   onNext,
   showHeader = true,
 }: RankingGridProps) {
+  const candidateColors = useMemo(() => {
+    const palette = ["#CDDAE680", "#E6D8CC80", "#CCE0D280", "#DCCCE680", "#E6E2CC80"];
+    const colors: Record<string, string> = {};
+    candidates.forEach((candidate, index) => {
+      if (index < palette.length) {
+        colors[candidate.id] = palette[index];
+      }
+    });
+    return colors;
+  }, [candidates]);
+
   const [rankedCandidates, setRankedCandidates] = useState<Candidate[]>(() => {
     if (initialRanking && initialRanking.length > 0) {
       return initialRanking
@@ -167,6 +178,7 @@ export function RankingGrid({
               isDragging={draggedIndex === index}
               userCountry = {userCountry}
               attributes={attributes}
+              backgroundColor={candidateColors[candidate.id]}
               onMoveUp={() => handleMoveUp(index)}
               onMoveDown={() => handleMoveDown(index)}
               isFirst={index === 0}

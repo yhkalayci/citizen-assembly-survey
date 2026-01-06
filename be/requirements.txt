@@ -6,3 +6,5 @@ celery
 redis
 django-celery-results
 pandas
+scikit-learn
+numpy

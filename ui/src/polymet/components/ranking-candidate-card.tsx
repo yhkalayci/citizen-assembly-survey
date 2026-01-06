@@ -8,6 +8,7 @@ interface RankingCandidateCardProps {
   isDragging?: boolean;
   attributes: string[];
   userCountry: string | null;
+  backgroundColor?: string;
   onMoveUp?: () => void;
   onMoveDown?: () => void;
   isFirst?: boolean;
@@ -20,6 +21,7 @@ export function RankingCandidateCard({
   isDragging = false,
   attributes,
   userCountry,
+  backgroundColor,
   onMoveUp,
   onMoveDown,
   isFirst = false,
@@ -36,6 +38,7 @@ export function RankingCandidateCard({
         ${isDragging ? "opacity-50 scale-95" : "opacity-100 scale-100"}
         hover:shadow-md cursor-move
       `}
+      style={backgroundColor ? { backgroundColor } : undefined}
     >
       <div className="flex items-start md:items-center gap-2 md:gap-3">
         {/* Rank indicator */}

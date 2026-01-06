@@ -12,6 +12,11 @@ import uuid
 
 # Create your views here.
 
+def get_session_uuid(surveyer):
+    # Create a stable UUID based on the surveyer's unique properties
+    unique_string = f"{surveyer.id}-{surveyer.created_at.isoformat()}"
+    return str(uuid.uuid5(uuid.NAMESPACE_OID, unique_string))
+
 def generate_random_candidate(attributes, participant_answers=None):
     candidate = {"id": str(uuid.uuid4())}
     for attr in attributes:
@@ -96,6 +101,7 @@ def create_survey(surveyer):
 
 def construct_survey_data(surveyer):
     response_data = {
+        "survey_session_id": get_session_uuid(surveyer),
         "demographic info": [
             {
                 'question': attr.question,
@@ -167,10 +173,21 @@ class StartSurveyView(APIView):
         if not browser_id:
             return Response({"error": "browser_id is required"}, status=status.HTTP_400_BAD_REQUEST)
         
-        surveyer = Surveyer.objects.create(browser_id=browser_id, started_at=timezone.now())
+        # Check for existing surveyer
+        surveyer = Surveyer.objects.filter(browser_id=browser_id).order_by('-created_at').first()
+        
+        if surveyer:
+             # Check if it has generated data
+             data = construct_survey_data(surveyer)
+             if data.get('topics') and len(data['topics']) > 0:
+                 return Response(data)
+        
+        if not surveyer:
+            surveyer = Surveyer.objects.create(browser_id=browser_id, started_at=timezone.now())
         
         # Only return demographic info, do not generate random parts yet
         response_data = {
+            "survey_session_id": get_session_uuid(surveyer),
             "demographic info": [
                 {
                     'question': attr.question,

@@ -27,14 +27,12 @@ function SurveyRouter() {
         <Route path="/data-download" element={<DataDownload />} />
         <Route path="/team" element={<Team />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/welcome" element={<SurveyWelcome />} />
 
         {isCompleted ? (
           <Route path="*" element={<SurveyComplete />} />
         ) : (
           <>
-            {/* Welcome page - survey start */}
-            <Route path="/welcome" element={<SurveyWelcome />} />
-
             {/* Background questions */}
             <Route
               path="/background/:questionId"

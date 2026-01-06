@@ -7,6 +7,7 @@ interface BinaryChoiceCardProps {
   attributes: string[];
   userCountry:string | null;
   isSelected: boolean;
+  backgroundColor?: string;
   onClick: () => void;
 }
 
@@ -15,6 +16,7 @@ export function BinaryChoiceCard({
   attributes,
   userCountry,
   isSelected,
+  backgroundColor,
   onClick,
 }: BinaryChoiceCardProps) {
   const isCountryAttribute = (name: string) => {
@@ -29,6 +31,7 @@ export function BinaryChoiceCard({
           ? "border-primary bg-primary/5"
           : "border-border hover:border-primary/50"
       )}
+      style={backgroundColor ? { backgroundColor } : undefined}
       onClick={onClick}
     >
       <div className="space-y-4">

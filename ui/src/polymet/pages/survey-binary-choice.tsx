@@ -166,6 +166,7 @@ export function SurveyBinaryChoice() {
               attributes={filteredAttributes} // Using filtered fields here
               userCountry={userCountry}
               isSelected={selectedChoice === currentQuestion.candidate1.id}
+              backgroundColor="#CDDAE680"
               onClick={() => handleSelection(currentQuestion.candidate1.id)}
             />
 
@@ -174,6 +175,7 @@ export function SurveyBinaryChoice() {
               attributes={filteredAttributes} // Using filtered fields here
               userCountry={userCountry}
               isSelected={selectedChoice === currentQuestion.candidate2.id}
+              backgroundColor="#E6D8CC80"
               onClick={() => handleSelection(currentQuestion.candidate2.id)}
             />
           </div>
