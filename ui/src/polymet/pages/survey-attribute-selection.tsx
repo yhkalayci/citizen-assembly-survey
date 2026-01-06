@@ -45,6 +45,19 @@ export function SurveyAttributeSelection() {
     }
   }, [sessionId, attributeQuestion]);
 
+  // Skip if no questions found
+  useEffect(() => {
+    if (topic && !attributeQuestion) {
+      const nextSessionId = Number(sessionId) + 1;
+      const nextSession = surveyData.topics[currentSessionId - 1 + 1]; // Check if next topic exists
+      if (nextSession) {
+        navigate(`/instruction/${nextSessionId}`, { replace: true });
+      } else {
+        navigate("/complete", { replace: true });
+      }
+    }
+  }, [topic, attributeQuestion, sessionId, surveyData, navigate]);
+
   if (isLoading || !surveyData) {
       return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
@@ -58,7 +71,7 @@ export function SurveyAttributeSelection() {
 
 
   if (!attributeQuestion) {
-    return <div>Question not found</div>;
+    return <div className="min-h-screen flex items-center justify-center">Skipping section...</div>;
   }
 
   // Calculate progress

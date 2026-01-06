@@ -123,6 +123,13 @@ export function SurveyRating() {
       }
   }, [sessionId, questionIndex, currentQuestion]);
 
+  // Skip if no questions found
+  useEffect(() => {
+    if (topic && !currentQuestion) {
+      navigate(`/ranking/${sessionId}/0`, { replace: true });
+    }
+  }, [topic, currentQuestion, sessionId, navigate]);
+
   if (isLoading || !surveyData) {
       return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
@@ -135,7 +142,7 @@ export function SurveyRating() {
 
     
   if (!currentQuestion) {
-    return <div>Question not found</div>;
+    return <div className="min-h-screen flex items-center justify-center">Skipping section...</div>;
   }
 
   const totalQuestions = topic.rating_questions.length;

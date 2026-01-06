@@ -131,6 +131,14 @@ export function SurveyRanking() {
       },
     }));
   }, [currentQuestion, responses.rankings, updateResponses]);
+
+  // Skip if no questions found
+  useEffect(() => {
+    if (topic && !currentQuestion) {
+      navigate(`/attribute-selection/${currentSessionId}`, { replace: true });
+    }
+  }, [topic, currentQuestion, currentSessionId, navigate]);
+
   if (isLoading || !surveyData || !surveyData.topics) {
       return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
@@ -186,12 +194,12 @@ export function SurveyRanking() {
     }
   };
 
-  if (!topic || !currentQuestion) {
+  if (!topic) {
     return (
       <div className="min-h-screen flex items-center justify-center p-6">
         <SurveyCard className="p-8">
           <div className="text-center space-y-4">
-            <p className="text-muted-foreground">Question not found.</p>
+            <p className="text-muted-foreground">Session not found.</p>
             <Link to="/">
               <Button>Return to Home</Button>
             </Link>
@@ -199,6 +207,10 @@ export function SurveyRanking() {
         </SurveyCard>
       </div>
     );
+  }
+
+  if (!currentQuestion) {
+    return <div className="min-h-screen flex items-center justify-center">Skipping section...</div>;
   }
 
   // Calculate step

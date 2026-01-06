@@ -11,12 +11,39 @@ export function SurveyInstruction() {
   const currentSessionId = parseInt(sessionId || "1");
   const sessionIndex = currentSessionId - 1;
 
-  if (isLoading || !surveyData) {
-      return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+  // Determine loading/error state
+  const isDataMissing = !surveyData || !surveyData.topics;
+  const showLoading = isLoading || isDataMissing;
+
+  // Safe access to data
+  const topic = !showLoading && surveyData && surveyData.topics ? surveyData.topics[sessionIndex] : null;
+  const backgroundCount = !showLoading && surveyData ? (surveyData["demographic info"]?.length || 0) : 0;
+  
+  const previousSessionsQuestions = sessionIndex * 14; 
+  const currentStep = backgroundCount + previousSessionsQuestions;
+  const totalSteps = (!showLoading && surveyData) ? (backgroundCount + (surveyData.topics.length * 14)) : 0;
+
+  const nextRoute = `/binary-choice/${currentSessionId}/0`;
+
+  const getPreviousRoute = () => {
+    if (currentSessionId === 1) {
+      return `/background/${backgroundCount}`;
+    } else {
+      const prevSessionId = currentSessionId - 1;
+      return `/attribute-selection/${prevSessionId}`;
+    }
+  };
+
+  if (showLoading) {
+    return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
 
-  const topic = surveyData.topics[sessionIndex];
-
+  // NOTE: Even though we have an early return above, there are no hooks declared after it.
+  // However, to be absolutely safe against "Rendered fewer hooks" errors if any invisible hooks exist,
+  // we could nest everything. But simpler verification shows no hooks after this.
+  // The user reported crash #300. If this persists, something else is wrong.
+  // Let's try to KEEP the early return for Loading as it's cleaner, but ensure NO access to 'topic' before it.
+  
   if (!topic) {
     return (
       <div className="min-h-screen flex items-center justify-center p-6">
@@ -32,29 +59,6 @@ export function SurveyInstruction() {
     );
   }
 
-  // Calculate step roughly
-  const backgroundCount = surveyData["demographic info"].length;
-  // Previous sessions complete
-  const previousSessionsQuestions = sessionIndex * 14; 
-  
-  const currentStep = backgroundCount + previousSessionsQuestions;
-  const totalSteps = backgroundCount + (surveyData.topics.length * 14);
-
-  // Determine next route
-  const nextRoute = `/binary-choice/${currentSessionId}/0`;
-
-  // Determine previous route
-  const getPreviousRoute = () => {
-    if (currentSessionId === 1) {
-      // Go back to last background question
-      return `/background/${backgroundCount}`;
-    } else {
-      // Go back to attribute selection of previous session
-      const prevSessionId = currentSessionId - 1;
-      return `/attribute-selection/${prevSessionId}`;
-    }
-  };
-
   return (
     <div className="min-h-screen flex items-center justify-center p-6">
       <div className="w-full max-w-4xl space-y-6">
@@ -65,13 +69,13 @@ export function SurveyInstruction() {
             <div className="space-y-3">
               <div className="flex items-start justify-between gap-4">
                 <h1 className="text-3xl font-bold">{topic.short_name}</h1>
-                <TextToSpeechButton text={topic.description} />
+                <TextToSpeechButton text={topic.description || ""} />
               </div>
               <div className="h-1 w-20 bg-primary rounded-full" />
             </div>
 
             <div className="prose prose-sm max-w-none">
-              {topic.description
+              {(topic.description || "")
                 .split("\n\n")
                 .map((paragraph, index) => (
                   <p

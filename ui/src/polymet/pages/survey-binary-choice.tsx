@@ -95,12 +95,23 @@ export function SurveyBinaryChoice() {
     }
   }, [sessionId, questionIndex, currentQuestion]);
 
+  // Skip if no questions found
+  useEffect(() => {
+    if (topic && !currentQuestion) {
+      navigate(`/rating/${sessionId}/0`, { replace: true });
+    }
+  }, [topic, currentQuestion, sessionId, navigate]);
+
   if (isLoading || !surveyData) {
     return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
 
-  if (!topic || !currentQuestion) {
-    return <div>Data not found</div>;
+  if (!topic) {
+    return <div>Session not found</div>;
+  }
+
+  if (!currentQuestion) {
+    return <div className="min-h-screen flex items-center justify-center">Skipping section...</div>;
   }
 
   const totalQuestions = topic.pairwise_questions.length;
