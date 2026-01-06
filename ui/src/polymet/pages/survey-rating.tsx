@@ -5,6 +5,7 @@ import { SurveyProgress } from "@/polymet/components/survey-progress";
 import { RatingScale } from "@/polymet/components/rating-scale";
 import { ScenarioSummary } from "@/polymet/components/scenario-summary";
 import { Button } from "@/components/ui/button";
+import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
 import { useSurvey } from "@/context/survey-context";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { 
@@ -228,7 +229,10 @@ export function SurveyRating() {
             <p className="text-sm text-muted-foreground">
               Question {currentQuestionIndex + 1} of {totalQuestions}
             </p>
-            <h2 className="text-2xl font-bold">How well does this candidate represent you?</h2>
+            <div className="flex items-start gap-2">
+              <h2 className="text-2xl font-bold flex-1">How well does this candidate represent you?</h2>
+              <TextToSpeechButton text="How well does this candidate represent you?" className="mt-1" />
+            </div>
           </div>
 
           <RatingScale

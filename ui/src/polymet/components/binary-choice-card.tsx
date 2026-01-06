@@ -62,7 +62,7 @@ export function BinaryChoiceCard({
         key={attr}
         className="flex items-center justify-between text-sm"
       >
-        <span className="text-muted-foreground">{attr}:</span>
+        <span className="text-muted-foreground">{attr.split('-')[0].trim()}:</span>
         <span className="font-medium">
           {displayValue} {/* 3. Use the new variable here */}
         </span>

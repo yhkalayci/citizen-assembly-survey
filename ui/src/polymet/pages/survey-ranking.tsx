@@ -5,6 +5,7 @@ import { SurveyProgress } from "@/polymet/components/survey-progress";
 import { RankingGrid } from "@/polymet/components/ranking-grid";
 import { ScenarioSummary } from "@/polymet/components/scenario-summary";
 import { Button } from "@/components/ui/button";
+import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
 import { useSurvey } from "@/context/survey-context";
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
@@ -229,9 +230,12 @@ export function SurveyRanking() {
         <SurveyCard className="p-8">
           <div className="space-y-6">
             <div className="space-y-4">
-              <h2 className="text-2xl font-semibold">
-                Which of the following candidates' point of view might be most important for the work of the Citizens' Assembly?
-              </h2>
+              <div className="flex items-start gap-2">
+                <h2 className="text-2xl font-semibold flex-1">
+                  Which of the following candidates' point of view might be most important for the work of the Citizens' Assembly?
+                </h2>
+                <TextToSpeechButton text="Which of the following candidates' point of view might be most important for the work of the Citizens' Assembly?" className="mt-1" />
+              </div>
               <div className="bg-muted/50 border border-border rounded-lg p-4">
                 <p className="text-sm text-muted-foreground">
                   Please rank the 5 candidates, with the most important at the top.

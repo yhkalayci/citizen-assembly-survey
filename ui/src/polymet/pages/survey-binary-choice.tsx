@@ -5,6 +5,7 @@ import { SurveyProgress } from "@/polymet/components/survey-progress";
 import { BinaryChoiceCard } from "@/polymet/components/binary-choice-card";
 import { ScenarioSummary } from "@/polymet/components/scenario-summary";
 import { Button } from "@/components/ui/button";
+import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
 import { useSurvey } from "@/context/survey-context";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
@@ -157,7 +158,10 @@ export function SurveyBinaryChoice() {
             <p className="text-sm text-muted-foreground">
               Question {currentQuestionIndex + 1} of {totalQuestions}
             </p>
-            <h2 className="text-2xl font-bold"> Which candidate do you think might be most appropriate to take your place in the citizens' assembly?</h2>
+            <div className="flex items-start gap-2">
+              <h2 className="text-2xl font-bold flex-1">Which candidate do you think might be most appropriate to take your place in the citizens' assembly?</h2>
+              <TextToSpeechButton text="Which candidate do you think might be most appropriate to take your place in the citizens' assembly?" className="mt-1" />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

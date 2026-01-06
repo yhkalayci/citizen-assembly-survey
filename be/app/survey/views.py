@@ -44,6 +44,13 @@ def generate_random_candidate(attributes, participant_answers=None):
     return candidate
 
 def create_survey(surveyer):
+    # Check if survey data already exists for this surveyer to prevent duplicates
+    if (PairwiseComparison.objects.filter(surveyer=surveyer).exists() or
+        CandidateRating.objects.filter(surveyer=surveyer).exists() or
+        CandidateRanking.objects.filter(surveyer=surveyer).exists() or
+        AttributeSelections.objects.filter(surveyer=surveyer).exists()):
+        return
+
     topics = Topic.objects.all()
     attributes = Attributes.objects.all()
     

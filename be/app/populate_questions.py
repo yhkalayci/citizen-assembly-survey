@@ -50,7 +50,7 @@ def populate():
         {
             "name": "Gender",
             "question": "What is your gender?",
-            "options": ["Male", "Female", "Non-binary", "Prefer not to say", "Other"]
+            "options": ["Male", "Female", "Other"]
         },
         {
             "name": "Disability",
@@ -150,14 +150,14 @@ def populate():
 
     for topic_name, topic in topics.items():
         # Create Attribute Selection Question (1 time)
-        Questions.objects.create(
-            type='attribute_selection',
-            topic=topic,
-            text="Select the top 5 most important demographic attributes",
-            options=attr_selection_options,
-            count=1
-        )
-        print(f"Configured attribute selection for {topic.short_name}")
+        # Questions.objects.create(
+        #     type='attribute_selection',
+        #     topic=topic,
+        #     text="Select the top 5 most important demographic attributes",
+        #     options=attr_selection_options,
+        #     count=1
+        # )
+        # print(f"Configured attribute selection for {topic.short_name}")
         
         # Create Pairwise Question (5 times)
         Questions.objects.create(
@@ -169,13 +169,13 @@ def populate():
         print(f"Configured pairwise questions (5x) for {topic.short_name}")
              
         # Create Rating Question (5 times)
-        Questions.objects.create(
-            type='rating',
-            topic=topic,
-            text="How closely do you think this individual would represent you?",
-            count=5
-        )
-        print(f"Configured rating questions (5x) for {topic.short_name}")
+        # Questions.objects.create(
+        #     type='rating',
+        #     topic=topic,
+        #     text="How closely do you think this individual would represent you?",
+        #     count=5
+        # )
+        # print(f"Configured rating questions (5x) for {topic.short_name}")
              
         # Create Ranking Question (3 times)
         Questions.objects.create(

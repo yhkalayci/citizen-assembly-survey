@@ -2,6 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { SurveyCard } from "@/polymet/components/survey-card";
 import { SurveyProgress } from "@/polymet/components/survey-progress";
 import { Button } from "@/components/ui/button";
+import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
 import { useSurvey } from "@/context/survey-context";
 
 export function SurveyInstruction() {
@@ -62,7 +63,10 @@ export function SurveyInstruction() {
         <SurveyCard className="p-8">
           <div className="space-y-6">
             <div className="space-y-3">
-              <h1 className="text-3xl font-bold">{topic.short_name}</h1>
+              <div className="flex items-start justify-between gap-4">
+                <h1 className="text-3xl font-bold">{topic.short_name}</h1>
+                <TextToSpeechButton text={topic.description} />
+              </div>
               <div className="h-1 w-20 bg-primary rounded-full" />
             </div>
 

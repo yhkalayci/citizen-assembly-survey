@@ -17,35 +17,63 @@ services:
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock:ro"
       - "./acme.json:/acme.json"
+    mem_limit: 50m
+    restart: always
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      - POSTGRES_DB=citizens_db
+      - POSTGRES_USER=citizens_user
+      - POSTGRES_PASSWORD=citizens_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    mem_limit: 150m
     restart: always
 
   backend:
     build: ./be
+    command: gunicorn app.wsgi:application --bind unix:/sock/django.sock --access-logfile - --error-logfile - --log-level info --workers 4
+    environment:
+      - DB_NAME=citizens_db
+      - DB_USER=citizens_user
+      - DB_PASSWORD=citizens_password
+      - DB_HOST=db
+      - DB_PORT=5432
     ports:
       - "8000:8000"
     volumes:
-      - ./be/app/db.sqlite3:/app/db.sqlite3
       - sock_vol:/sock
       - static_vol:/app/static
     depends_on:
       - redis
+      - db
+    mem_limit: 350m
     restart: always
 
   redis:
     image: redis:alpine
+    mem_limit: 50m
     restart: always
 
-  worker:
-    build: ./be
-    command: celery -A app worker -l info
-    volumes:
-      - ./be/app/db.sqlite3:/app/db.sqlite3
-      - sock_vol:/sock
-      - static_vol:/app/static
-    depends_on:
-      - backend
-      - redis
-    restart: always
+  # worker:
+  #   build: ./be
+  #   command: celery -A app worker -l info
+  #   environment:
+  #     - DB_NAME=citizens_db
+  #     - DB_USER=citizens_user
+  #     - DB_PASSWORD=citizens_password
+  #     - DB_HOST=db
+  #     - DB_PORT=5432
+  #   volumes:
+  #     - sock_vol:/sock
+  #     - static_vol:/app/static
+  #   depends_on:
+  #     - backend
+  #     - redis
+  #     - db
+  #   mem_limit: 150m
+  #   restart: always
 
   frontend:
     build: ./ui
@@ -73,9 +101,11 @@ services:
       - "traefik.http.routers.nginx-http.entrypoints=web"
       - "traefik.http.routers.nginx-http.middlewares=https-redirect"
       - "traefik.http.middlewares.https-redirect.redirectscheme.scheme=https"
+    mem_limit: 50m
     restart: always
 
 volumes:
   frontend_build:
   sock_vol:
   static_vol:
+  postgres_data:
