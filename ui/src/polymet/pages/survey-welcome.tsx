@@ -3,6 +3,7 @@ import { SurveyCard } from "@/polymet/components/survey-card";
 import { ClockIcon, FileTextIcon, UsersIcon } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useSurvey } from "@/context/survey-context";
+import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
 
 export function SurveyWelcome() {
   const { startSurvey, isLoading, error } = useSurvey();
@@ -24,7 +25,10 @@ export function SurveyWelcome() {
     <div className="min-h-screen flex items-center justify-center p-6">
       <div className="w-full max-w-3xl space-y-6">
         <div className="text-center space-y-3">
-          <h1 className="text-4xl font-bold tracking-tight">{title}</h1>
+          <div className="flex items-center justify-center gap-2">
+            <h1 className="text-4xl font-bold tracking-tight">{title}</h1>
+            <TextToSpeechButton text={`${title}. ${description}`} />
+          </div>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             {description}
           </p>

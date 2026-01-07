@@ -7,6 +7,7 @@ import { ScenarioSummary } from "@/polymet/components/scenario-summary";
 import { Button } from "@/components/ui/button";
 import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
 import { useSurvey } from "@/context/survey-context";
+import { getTotalQuestionsCount, getTopicQuestionsCount } from "@/lib/survey-utils";
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 
@@ -186,11 +187,18 @@ export function SurveyRanking() {
       // Go back to previous question in same session
       return `/ranking/${currentSessionId}/${currentQuestionIndex - 1}`;
     } else {
-      // Go back to last rating question
-      const ratingLastIndex = topic?.rating_questions?.length
-        ? topic.rating_questions.length - 1
-        : 0;
-      return `/rating/${currentSessionId}/${ratingLastIndex}`;
+      // Go back to last rating question if exists
+      if (topic?.rating_questions && topic.rating_questions.length > 0) {
+        return `/rating/${currentSessionId}/${topic.rating_questions.length - 1}`;
+      }
+      
+      // Else go to last binary choice question if exists
+      if (topic?.pairwise_questions && topic.pairwise_questions.length > 0) {
+        return `/binary-choice/${currentSessionId}/${topic.pairwise_questions.length - 1}`;
+      }
+
+      // Else go to instruction
+      return `/instruction/${currentSessionId}`;
     }
   };
 
@@ -214,20 +222,18 @@ export function SurveyRanking() {
   }
 
   // Calculate step
-  const backgroundQuestionsCount = surveyData["demographic info"]?.length || 0;
-  const previousSessionsQuestions = sessionIndex * 14;
+  const previousSessionsQuestions = surveyData.topics.slice(0, sessionIndex).reduce((acc, t) => acc + getTopicQuestionsCount(t), 0);
   const binaryChoiceCount = topic.pairwise_questions?.length || 0;
   const ratingCount = topic.rating_questions?.length || 0;
 
   const currentStep =
-    backgroundQuestionsCount +
+    visibleDemographicCount +
     previousSessionsQuestions +
-    //1 + // instruction
     binaryChoiceCount +
     ratingCount +
     currentQuestionIndex + 1;
 
-  const totalSteps = backgroundQuestionsCount + (surveyData.topics.length * 14);
+  const totalSteps = getTotalQuestionsCount(surveyData, userCountry);
 
   return (
     <div className="min-h-screen p-6">

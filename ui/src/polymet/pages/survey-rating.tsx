@@ -12,6 +12,7 @@ import {
   shuffleArray, // Although you might not need this here, it's available
   usePermutedAttributes 
 } from "@/hooks/usePermutation";
+import { getTotalQuestionsCount, getTopicQuestionsCount } from "@/lib/survey-utils";
 
 // Define the types
 type ScaleKey = '1' | '2' | '3' | '4' | '5';
@@ -148,14 +149,12 @@ export function SurveyRating() {
   const totalQuestions = topic.rating_questions.length;
 
   // Calculate progress
-  const backgroundQuestionsCount = surveyData["demographic info"].length;
-  const previousSessionsQuestions = sessionIndex * 14;
+  const previousSessionsQuestions = surveyData.topics.slice(0, sessionIndex).reduce((acc, t) => acc + getTopicQuestionsCount(t), 0);
   const binaryChoiceCount = topic.pairwise_questions.length;
   
   const currentStep =
-    backgroundQuestionsCount +
+    visibleDemographicCount +
     previousSessionsQuestions +
-    //1 + // Instruction
     binaryChoiceCount +
     currentQuestionIndex +
     1;
@@ -203,8 +202,13 @@ export function SurveyRating() {
     if (currentQuestionIndex > 0) {
       return `/rating/${sessionId}/${currentQuestionIndex - 1}`;
     } else {
-      const binaryChoiceLastIndex = topic.pairwise_questions.length - 1;
-      return `/binary-choice/${sessionId}/${binaryChoiceLastIndex}`;
+      // Go back to last binary choice question if exists
+      if (topic?.pairwise_questions && topic.pairwise_questions.length > 0) {
+        return `/binary-choice/${sessionId}/${topic.pairwise_questions.length - 1}`;
+      }
+      
+      // Else go to instruction
+      return `/instruction/${sessionId}`;
     }
   };
 
@@ -219,7 +223,7 @@ export function SurveyRating() {
   // For now, let's pass what backend gives, but as string if needed.
   // Actually, let's assume 1-5 maps to standard labels or we just show numbers.
   
-  const totalSteps = backgroundQuestionsCount + (surveyData.topics.length * 14);
+  const totalSteps = getTotalQuestionsCount(surveyData, userCountry);
 
   return (
     <div className="space-y-6">

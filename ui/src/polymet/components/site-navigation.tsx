@@ -1,13 +1,12 @@
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { HomeIcon, BarChart3Icon, UsersIcon, MailIcon } from "lucide-react";
+import { HomeIcon, UsersIcon, MailIcon } from "lucide-react";
 
 export function SiteNavigation() {
   const location = useLocation();
 
   const navItems = [
     { path: "/", label: "Home", icon: HomeIcon },
-    { path: "/statistics", label: "Statistics", icon: BarChart3Icon },
     { path: "/team", label: "Team", icon: UsersIcon },
     { path: "/contact", label: "Contact", icon: MailIcon },
   ];

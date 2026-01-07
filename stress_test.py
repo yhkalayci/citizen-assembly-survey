@@ -290,10 +290,10 @@ def plot_histogram():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='Stress test for Citizen Assembly Survey')
-    parser.add_argument('--clients', type=int, default=100, help='Number of simultaneous clients')
-    parser.add_argument('--delta', type=float, default=0.1, help='Average start interval (seconds)')
-    parser.add_argument('--backend-url', type=str, default='http://localhost:8000', help='Base URL of the backend')
-    parser.add_argument('--frontend-url', type=str, default='http://localhost:5173', help='Base URL of the frontend')
+    parser.add_argument('--clients', type=int, default=200, help='Number of simultaneous clients')
+    parser.add_argument('--delta', type=float, default=0.2, help='Average start interval (seconds)')
+    parser.add_argument('--backend-url', type=str, default='https://citizens-assembly-survey.com', help='Base URL of the backend')
+    parser.add_argument('--frontend-url', type=str, default='https://citizens-assembly-survey.com', help='Base URL of the frontend')
     
     args = parser.parse_args()
     

@@ -4,6 +4,9 @@ import { SurveyProgress } from "@/polymet/components/survey-progress";
 import { Button } from "@/components/ui/button";
 import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
 import { useSurvey } from "@/context/survey-context";
+import { getVisibleDemographicQuestions, getTotalQuestionsCount, getTopicQuestionsCount } from "@/lib/survey-utils";
+
+const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 
 export function SurveyInstruction() {
   const { sessionId } = useParams<{ sessionId: string }>();
@@ -15,13 +18,38 @@ export function SurveyInstruction() {
   const isDataMissing = !surveyData || !surveyData.topics;
   const showLoading = isLoading || isDataMissing;
 
+  // Helper to get user country from local storage
+  const userCountry = (() => {
+    if (typeof window === 'undefined') return null;
+    const saved = localStorage.getItem(ANSWERS_KEY);
+    if (!saved) return null;
+    const parsed = JSON.parse(saved);
+    const demographic_info = parsed.demographic_info || {};
+    
+    if (!surveyData || !surveyData["demographic info"]) return null;
+    const allBackgroundQuestions = surveyData["demographic info"];
+    const countryQuestion = allBackgroundQuestions.find(q => 
+      q.question.toLowerCase().includes("country") || 
+      q.question.toLowerCase().includes("residence")
+    );
+    if (!countryQuestion) return null;
+    return demographic_info[countryQuestion.id];
+  })();
+
   // Safe access to data
   const topic = !showLoading && surveyData && surveyData.topics ? surveyData.topics[sessionIndex] : null;
-  const backgroundCount = !showLoading && surveyData ? (surveyData["demographic info"]?.length || 0) : 0;
   
-  const previousSessionsQuestions = sessionIndex * 14; 
+  const backgroundCount = !showLoading && surveyData ? 
+    getVisibleDemographicQuestions(surveyData["demographic info"] || [], userCountry).length 
+    : 0;
+  
+  // Calculate previous questions count
+  const previousSessionsQuestions = !showLoading && surveyData ? 
+    surveyData.topics.slice(0, sessionIndex).reduce((acc, t) => acc + getTopicQuestionsCount(t), 0)
+    : 0;
+
   const currentStep = backgroundCount + previousSessionsQuestions;
-  const totalSteps = (!showLoading && surveyData) ? (backgroundCount + (surveyData.topics.length * 14)) : 0;
+  const totalSteps = getTotalQuestionsCount(surveyData, userCountry);
 
   const nextRoute = `/binary-choice/${currentSessionId}/0`;
 
@@ -29,8 +57,33 @@ export function SurveyInstruction() {
     if (currentSessionId === 1) {
       return `/background/${backgroundCount}`;
     } else {
+      if (!surveyData) return "/";
       const prevSessionId = currentSessionId - 1;
-      return `/attribute-selection/${prevSessionId}`;
+      const prevTopic = surveyData.topics[prevSessionId - 1];
+      
+      if (!prevTopic) return "/";
+
+      // Check if previous topic has attribute selection
+      if (prevTopic.attribute_selection_questions && prevTopic.attribute_selection_questions.length > 0) {
+          return `/attribute-selection/${prevSessionId}`;
+      }
+      
+      // Else go to ranking (last ranking question)
+      if (prevTopic.ranking_questions && prevTopic.ranking_questions.length > 0) {
+          return `/ranking/${prevSessionId}/${prevTopic.ranking_questions.length - 1}`;
+      }
+      
+      // Else go to rating (last rating)
+      if (prevTopic.rating_questions && prevTopic.rating_questions.length > 0) {
+          return `/rating/${prevSessionId}/${prevTopic.rating_questions.length - 1}`;
+      }
+
+      // Else go to binary choice (last)
+      if (prevTopic.pairwise_questions && prevTopic.pairwise_questions.length > 0) {
+          return `/binary-choice/${prevSessionId}/${prevTopic.pairwise_questions.length - 1}`;
+      }
+      
+      return `/instruction/${prevSessionId}`;
     }
   };
 

@@ -90,7 +90,7 @@ export function TextToSpeechButton({
     <Button
       variant={variant}
       size={size}
-      className={cn("rounded-full h-11 w-11 [&_svg]:size-5", className)}
+      className={cn("rounded-full h-14 w-14 [&_svg]:w-8 [&_svg]:h-8", className)}
       onClick={toggleSpeech}
       title={isSpeaking ? "Stop reading" : "Read aloud"}
     >

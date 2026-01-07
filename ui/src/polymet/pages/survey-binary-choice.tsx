@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
 import { useSurvey } from "@/context/survey-context";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { getTotalQuestionsCount, getTopicQuestionsCount } from "@/lib/survey-utils";
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 
@@ -117,9 +118,10 @@ export function SurveyBinaryChoice() {
   const totalQuestions = topic.pairwise_questions.length;
 
   // Calculate progress using the visible demographic count
-  const previousSessionsQuestions = sessionIndex * 14;
+  const previousSessionsQuestions = surveyData.topics.slice(0, sessionIndex).reduce((acc, t) => acc + getTopicQuestionsCount(t), 0);
+  
   const currentStep = visibleDemographicCount + previousSessionsQuestions + currentQuestionIndex + 1;
-  const totalSteps = visibleDemographicCount + (surveyData.topics.length * 14);
+  const totalSteps = getTotalQuestionsCount(surveyData, userCountry);
 
   const handleSelection = (candidateId: string) => {
     setSelectedChoice(candidateId);

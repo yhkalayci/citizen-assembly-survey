@@ -507,7 +507,7 @@ export function SurveyLanding() {
               <div className="w-20 h-20 mx-auto mb-4 rounded-2xl bg-primary/10 flex items-center justify-center">
                 <span className="text-3xl">📋</span>
               </div>
-              <div className="text-4xl font-bold text-primary mb-2">42</div>
+              <div className="text-4xl font-bold text-primary mb-2">23</div>
               <div className="text-sm font-medium text-muted-foreground">
                 Total Questions
               </div>

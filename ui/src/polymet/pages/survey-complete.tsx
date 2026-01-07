@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
 import { SurveyCard } from "@/polymet/components/survey-card";
 import { Button } from "@/components/ui/button";
-import { CheckCircle2Icon, DownloadIcon, FileJsonIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  CheckCircle2Icon,
+  DownloadIcon,
+  FileJsonIcon,
+} from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   collectSurveyResponses,
@@ -127,24 +132,32 @@ export function SurveyComplete() {
                       Background
                     </div>
                   </div>
-                  <div className="p-4 bg-muted/50 rounded-lg">
-                    <div className="text-2xl font-bold">
-                      {totalBinaryChoice}
+                  {totalBinaryChoice > 0 && (
+                    <div className="p-4 bg-muted/50 rounded-lg">
+                      <div className="text-2xl font-bold">
+                        {totalBinaryChoice}
+                      </div>
+                      <div className="text-sm text-muted-foreground">
+                        Binary Choices
+                      </div>
                     </div>
-                    <div className="text-sm text-muted-foreground">
-                      Binary Choices
+                  )}
+                  {totalRatings > 0 && (
+                    <div className="p-4 bg-muted/50 rounded-lg">
+                      <div className="text-2xl font-bold">{totalRatings}</div>
+                      <div className="text-sm text-muted-foreground">
+                        Ratings
+                      </div>
                     </div>
-                  </div>
-                  <div className="p-4 bg-muted/50 rounded-lg">
-                    <div className="text-2xl font-bold">{totalRatings}</div>
-                    <div className="text-sm text-muted-foreground">Ratings</div>
-                  </div>
-                  <div className="p-4 bg-muted/50 rounded-lg">
-                    <div className="text-2xl font-bold">{totalRankings}</div>
-                    <div className="text-sm text-muted-foreground">
-                      Rankings
+                  )}
+                  {totalRankings > 0 && (
+                    <div className="p-4 bg-muted/50 rounded-lg">
+                      <div className="text-2xl font-bold">{totalRankings}</div>
+                      <div className="text-sm text-muted-foreground">
+                        Rankings
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
 
                 <div className="pt-4 border-t border-border">
@@ -156,14 +169,6 @@ export function SurveyComplete() {
                       </span>
                       <span className="font-mono text-xs">
                         {submission?.browser_id}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">
-                        Sessions Completed:
-                      </span>
-                      <span className="font-medium">
-                        {sessionCount} of {surveyData?.topics.length || 0}
                       </span>
                     </div>
                   </div>
@@ -183,16 +188,24 @@ export function SurveyComplete() {
                           {key}
                         </div>
                         <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground">
-                          <div>
-                            Binary: {topic.pairwise_comparisons.length}
-                          </div>
-                          <div>Ratings: {topic.candidate_ratings.length}</div>
-                          <div>
-                            Rankings: {topic.candidate_rankings.length}
-                          </div>
-                          <div>
-                            Attributes: {topic.attribute_selections.length}
-                          </div>
+                          {topic.pairwise_comparisons.length > 0 && (
+                            <div>
+                              Binary: {topic.pairwise_comparisons.length}
+                            </div>
+                          )}
+                          {topic.candidate_ratings.length > 0 && (
+                            <div>Ratings: {topic.candidate_ratings.length}</div>
+                          )}
+                          {topic.candidate_rankings.length > 0 && (
+                            <div>
+                              Rankings: {topic.candidate_rankings.length}
+                            </div>
+                          )}
+                          {topic.attribute_selections.length > 0 && (
+                            <div>
+                              Attributes: {topic.attribute_selections.length}
+                            </div>
+                          )}
                         </div>
                       </div>
                     )})}
@@ -209,6 +222,10 @@ export function SurveyComplete() {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <Button variant="outline" onClick={() => navigate(-1)}>
+                  <ArrowLeftIcon className="w-4 h-4 mr-2" />
+                  Back
+                </Button>
                 <Button variant="outline" onClick={handleDownload}>
                   <DownloadIcon className="w-4 h-4 mr-2" />
                   Download JSON
