@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { SurveyCard } from "@/polymet/components/survey-card";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,20 +19,22 @@ import { useSurvey } from "@/context/survey-context";
 export function SurveyComplete() {
   const navigate = useNavigate();
   const { surveyData, isLoading, isCompleted } = useSurvey();
-  const [submission, setSubmission] = useState<any | null>(null);
   const [submitted, setSubmitted] = useState(isCompleted);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const submission = useMemo(() => {
+    if (isCompleted) return null;
+    if (surveyData) {
+        return collectSurveyResponses(surveyData);
+    }
+    return null;
+  }, [surveyData, isCompleted]);
 
   useEffect(() => {
     if (isCompleted) {
         setSubmitted(true);
-        return;
     }
-    if (surveyData) {
-        const data = collectSurveyResponses(surveyData);
-        setSubmission(data);
-    }
-  }, [surveyData, isCompleted]);
+  }, [isCompleted]);
 
   if (isCompleted) {
     // If completed, we will show the submitted view below
