@@ -9,6 +9,7 @@ import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
 import { useSurvey } from "@/context/survey-context";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { getTotalQuestionsCount, getTopicQuestionsCount } from "@/lib/survey-utils";
+import { stripHtml } from "@/lib/utils";
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 
@@ -173,7 +174,7 @@ export function SurveyBinaryChoice() {
 
       <ScenarioSummary 
         title={topic.short_name} 
-        summary={topic.description.substring(0, 100) + "..."} 
+        summary={stripHtml(topic.description || "").substring(0, 100) + "..."} 
       />
 
       <SurveyCard className="p-8">
@@ -183,8 +184,10 @@ export function SurveyBinaryChoice() {
               Question {currentQuestionIndex + 1} of {totalQuestions}
             </p>
             <div className="flex items-start gap-2">
-              <h2 className="text-2xl font-bold flex-1">Which candidate do you think might be most appropriate to take your place in the citizens' assembly?</h2>
-              <TextToSpeechButton text="Which candidate do you think might be most appropriate to take your place in the citizens' assembly?" className="mt-1" />
+              {/* <h2 className="text-2xl font-bold flex-1">Which candidate do you think might be most appropriate to take your place in the citizens' assembly?</h2>
+              <TextToSpeechButton text="Which candidate do you think might be most appropriate to take your place in the citizens' assembly?" className="mt-1" /> */}
+              <h2 className="text-2xl font-bold flex-1">Based only on the information shown for the two people below, which person do you believe would better represent you and people like you in this citizens’ assembly?</h2>
+              <TextToSpeechButton text="Based only on the information shown for the two people below, which person do you believe would better represent you and people like you in this citizens’ assembly?" className="mt-1" />
             </div>
           </div>
 
@@ -194,7 +197,7 @@ export function SurveyBinaryChoice() {
               attributes={filteredAttributes} // Using filtered fields here
               userCountry={userCountry}
               isSelected={selectedChoice === currentQuestion.candidate1.id}
-              backgroundColor="#CDDAE680"
+              backgroundColor="#CDDAE6"
               onClick={() => handleSelection(currentQuestion.candidate1.id)}
               displayName={getCandidateName(
                 (previousPairwiseQuestionsCount + currentQuestionIndex) * 2
@@ -206,7 +209,7 @@ export function SurveyBinaryChoice() {
               attributes={filteredAttributes} // Using filtered fields here
               userCountry={userCountry}
               isSelected={selectedChoice === currentQuestion.candidate2.id}
-              backgroundColor="#E6D8CC80"
+              backgroundColor="#E6D8CC"
               onClick={() => handleSelection(currentQuestion.candidate2.id)}
               displayName={getCandidateName(
                 (previousPairwiseQuestionsCount + currentQuestionIndex) * 2 + 1

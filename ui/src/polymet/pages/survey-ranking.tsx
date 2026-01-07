@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
 import { useSurvey } from "@/context/survey-context";
 import { getTotalQuestionsCount, getTopicQuestionsCount } from "@/lib/survey-utils";
+import { stripHtml } from "@/lib/utils";
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 
@@ -242,7 +243,7 @@ export function SurveyRanking() {
 
         <ScenarioSummary
           title={topic.short_name}
-          summary={topic.description.substring(0, 100) + "..."}
+          summary={stripHtml(topic.description || "").substring(0, 100) + "..."}
         />
 
         <SurveyCard className="p-8">
@@ -250,9 +251,9 @@ export function SurveyRanking() {
             <div className="space-y-4">
               <div className="flex items-start gap-2">
                 <h2 className="text-2xl font-semibold flex-1">
-                  Which of the following candidates' point of view might be most important for the work of the Citizens' Assembly?
+                  Based only on the information shown, please rank the people below by how well they would represent you and people like you in this citizens’ assembly. A rank of 1 means the person represents you best, and a rank of 5 means the person represents you least.
                 </h2>
-                <TextToSpeechButton text="Which of the following candidates' point of view might be most important for the work of the Citizens' Assembly?" className="mt-1" />
+                <TextToSpeechButton text="Based only on the information shown, please rank the people below by how well they would represent you and people like you in this citizens’ assembly. A rank of 1 means the person represents you best, and a rank of 5 means the person represents you least." className="mt-1" />
               </div>
               <div className="bg-muted/50 border border-border rounded-lg p-4">
                 <p className="text-sm text-muted-foreground">

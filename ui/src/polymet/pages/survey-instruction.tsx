@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
 import { useSurvey } from "@/context/survey-context";
 import { getVisibleDemographicQuestions, getTotalQuestionsCount, getTopicQuestionsCount } from "@/lib/survey-utils";
+import { stripHtml } from "@/lib/utils";
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 
@@ -122,23 +123,15 @@ export function SurveyInstruction() {
             <div className="space-y-3">
               <div className="flex items-start justify-between gap-4">
                 <h1 className="text-3xl font-bold">{topic.short_name}</h1>
-                <TextToSpeechButton text={topic.description || ""} />
+                <TextToSpeechButton text={stripHtml(topic.description || "")} />
               </div>
               <div className="h-1 w-20 bg-primary rounded-full" />
             </div>
 
-            <div className="prose prose-sm max-w-none">
-              {(topic.description || "")
-                .split("\n\n")
-                .map((paragraph, index) => (
-                  <p
-                    key={index}
-                    className="text-muted-foreground leading-relaxed"
-                  >
-                    {paragraph}
-                  </p>
-                ))}
-            </div>
+            <div 
+              className="prose prose-sm max-w-none text-muted-foreground leading-relaxed [&_p]:mb-4"
+              dangerouslySetInnerHTML={{ __html: topic.description || "" }}
+            />
 
             <div className="bg-muted/50 border border-border rounded-lg p-4">
               <h3 className="font-semibold mb-2">What to Expect</h3>

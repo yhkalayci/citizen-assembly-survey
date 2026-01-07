@@ -31,7 +31,7 @@ export function RankingGrid({
   showHeader = true,
 }: RankingGridProps) {
   const candidateColors = useMemo(() => {
-    const palette = ["#CDDAE680", "#E6D8CC80", "#CCE0D280", "#DCCCE680", "#E6E2CC80"];
+    const palette = ["#CDDAE6", "#E6D8CC", "#CCE0D2", "#DCCCE6", "#E6E2CC"];
     const colors: Record<string, string> = {};
     candidates.forEach((candidate, index) => {
       if (index < palette.length) {

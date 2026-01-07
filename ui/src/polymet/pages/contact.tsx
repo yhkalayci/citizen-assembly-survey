@@ -29,9 +29,9 @@ export function Contact() {
     // 1. Check if email is empty
     if (!formData.email.trim()) {
       const confirmMessage = 
-        "You are about to submit your question without having specified your email. " +
-        "We value your desire to give anonymous feedback, but in this way, we have no way of getting back to you. " + 
-        "Do you still wish to proceed";
+        "You are about to submit your message without providing an email address. " + 
+        "Providing an email is optional, but without one we will not be able to contact you. " +
+        "Do you wish to proceed without entering your email?";
       
       // 2. Show browser confirmation (Yes/No)
       const proceed = window.confirm(confirmMessage);

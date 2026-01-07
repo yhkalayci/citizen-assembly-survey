@@ -12,6 +12,7 @@ import {
   usePermutedAttributes 
 } from "@/hooks/usePermutation";
 import { getVisibleDemographicQuestions, getTotalQuestionsCount, getTopicQuestionsCount } from "@/lib/survey-utils";
+import { stripHtml } from "@/lib/utils";
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 
@@ -163,7 +164,7 @@ export function SurveyAttributeSelection() {
         totalSteps={totalSteps}
       />
 
-      <ScenarioSummary title={topic.short_name} summary={topic.description.substring(0, 100) + "..."} />
+      <ScenarioSummary title={topic.short_name} summary={stripHtml(topic.description || "").substring(0, 100) + "..."} />
 
       <SurveyCard className="p-8">
         <div className="space-y-6">
