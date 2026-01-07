@@ -1,6 +1,8 @@
 import { useEffect, useState, useMemo } from "react";
 import { SurveyCard } from "@/polymet/components/survey-card";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
   ArrowLeftIcon,
   CheckCircle2Icon,
@@ -15,12 +17,19 @@ import {
   clearSurveyData,
 } from "@/polymet/data/submission-utils";
 import { useSurvey } from "@/context/survey-context";
+import { enterLottery } from "@/lib/api";
 
 export function SurveyComplete() {
   const navigate = useNavigate();
-  const { surveyData, isLoading, isCompleted } = useSurvey();
+  const { surveyData, isLoading, isCompleted, browserId } = useSurvey();
   const [submitted, setSubmitted] = useState(isCompleted);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Lottery state
+  const [lotteryEmail, setLotteryEmail] = useState("");
+  const [lotteryCountry, setLotteryCountry] = useState("");
+  const [isLotterySubmitting, setIsLotterySubmitting] = useState(false);
+  const [lotterySubmitted, setLotterySubmitted] = useState(false);
 
   const submission = useMemo(() => {
     if (isCompleted) return null;
@@ -68,6 +77,22 @@ export function SurveyComplete() {
   const handleDownload = () => {
     if (!submission) return;
     downloadSubmissionData(submission);
+  };
+
+  const handleLotterySubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!lotteryEmail || !lotteryCountry || !browserId) return;
+    
+    setIsLotterySubmitting(true);
+    try {
+        await enterLottery(lotteryEmail, lotteryCountry, browserId);
+        setLotterySubmitted(true);
+    } catch (error) {
+        console.error("Lottery submission error:", error);
+        alert("Failed to enter lottery. Please try again.");
+    } finally {
+        setIsLotterySubmitting(false);
+    }
   };
 
   if (!submitted && !submission) {
@@ -267,6 +292,63 @@ export function SurveyComplete() {
                   assemblies. All data is anonymized and will be used solely for
                   research purposes.
                 </p>
+              </div>
+
+              {/* Lottery Section */}
+              <div className="bg-primary/5 border border-primary/20 rounded-lg p-6 max-w-xl mx-auto text-left">
+                {!lotterySubmitted ? (
+                    <form onSubmit={handleLotterySubmit} className="space-y-4">
+                        <div className="space-y-2 text-center sm:text-left">
+                            <h3 className="font-semibold text-lg flex items-center justify-center sm:justify-start gap-2">
+                                <span className="text-2xl">🎁</span> Enter Gift Lottery
+                            </h3>
+                            <p className="text-sm text-muted-foreground">
+                                As a token of appreciation, you can enter our gift lottery. 
+                                Please provide your email and country of residence.
+                            </p>
+                        </div>
+                        
+                        <div className="grid gap-4">
+                            <div className="grid gap-2">
+                                <Label htmlFor="email">Email</Label>
+                                <Input 
+                                    id="email" 
+                                    type="email" 
+                                    placeholder="your@email.com" 
+                                    value={lotteryEmail}
+                                    onChange={(e) => setLotteryEmail(e.target.value)}
+                                    required
+                                />
+                            </div>
+                            <div className="grid gap-2">
+                                <Label htmlFor="country">Country of Residence</Label>
+                                <Input 
+                                    id="country" 
+                                    type="text" 
+                                    placeholder="e.g. United Kingdom" 
+                                    value={lotteryCountry}
+                                    onChange={(e) => setLotteryCountry(e.target.value)}
+                                    required
+                                />
+                            </div>
+                        </div>
+
+                        <Button type="submit" className="w-full" disabled={isLotterySubmitting}>
+                            {isLotterySubmitting ? "Entering..." : "Enter Lottery"}
+                        </Button>
+                    </form>
+                ) : (
+                    <div className="text-center space-y-3 py-4">
+                        <div className="w-12 h-12 bg-green-500/10 rounded-full flex items-center justify-center mx-auto">
+                            <CheckCircle2Icon className="w-6 h-6 text-green-600 dark:text-green-500" />
+                        </div>
+                        <h3 className="font-semibold text-lg">Good Luck!</h3>
+                        <p className="text-muted-foreground">
+                            You have been successfully entered into the gift lottery. 
+                            Winners will be contacted via email.
+                        </p>
+                    </div>
+                )}
               </div>
 
               <div className="pt-4">
