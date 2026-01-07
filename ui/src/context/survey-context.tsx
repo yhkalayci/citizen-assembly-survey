@@ -74,11 +74,48 @@ export function SurveyProvider({ children }: { children: ReactNode }) {
         setBrowserId(id);
       }
       
-      if (!surveyData) {
-        const data = await fetchSurvey(id);
-        setSurveyData(data);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      // Always fetch from backend
+      const backendData = await fetchSurvey(id);
+      
+      // Check local storage
+      const storedDataStr = localStorage.getItem(STORAGE_KEY);
+      let shouldUseLocal = false;
+
+      if (storedDataStr) {
+          try {
+            const localData = JSON.parse(storedDataStr);
+            
+            // Compare unique session IDs
+            // If both exist and match, we use local to preserve progress.
+            if (
+              localData.survey_session_id && 
+              backendData.survey_session_id && 
+              String(localData.survey_session_id) === String(backendData.survey_session_id)
+            ) {
+                shouldUseLocal = true;
+            }
+          } catch (e) {
+            console.warn("Failed to parse local storage for comparison", e);
+          }
       }
+
+      if (shouldUseLocal && storedDataStr) {
+          // Use local data (resume)
+          setSurveyData(JSON.parse(storedDataStr));
+      } else {
+          // Use backend data (start fresh or resume from backend state)
+          // Completely remove local storage data as requested, preserving only browser ID
+          const browserIdToKeep = localStorage.getItem(BROWSER_ID_KEY);
+          localStorage.clear();
+          if (browserIdToKeep) {
+            localStorage.setItem(BROWSER_ID_KEY, browserIdToKeep);
+          }
+
+          setSurveyData(backendData);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(backendData));
+          setIsCompleted(false);
+      }
+
     } catch (err) {
       console.error("Failed to start survey:", err);
       setError("Failed to load survey data. Please try again.");
@@ -99,13 +136,18 @@ export function SurveyProvider({ children }: { children: ReactNode }) {
             if (!prev) return data;
             return {
                 ...prev,
-                topics: data.topics
+                topics: data.topics,
+                survey_session_id: data.survey_session_id
             };
         });
         
         // Update local storage
         const currentStored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-        const newData = { ...currentStored, topics: data.topics };
+        const newData = { 
+            ...currentStored, 
+            topics: data.topics,
+            survey_session_id: data.survey_session_id 
+        };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(newData));
         
     } catch (err) {

@@ -5,8 +5,11 @@ import { SurveyProgress } from "@/polymet/components/survey-progress";
 import { BinaryChoiceCard } from "@/polymet/components/binary-choice-card";
 import { ScenarioSummary } from "@/polymet/components/scenario-summary";
 import { Button } from "@/components/ui/button";
+import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
 import { useSurvey } from "@/context/survey-context";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { getTotalQuestionsCount, getTopicQuestionsCount } from "@/lib/survey-utils";
+import { stripHtml } from "@/lib/utils";
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 
@@ -94,20 +97,43 @@ export function SurveyBinaryChoice() {
     }
   }, [sessionId, questionIndex, currentQuestion]);
 
+  // Skip if no questions found
+  useEffect(() => {
+    if (topic && !currentQuestion) {
+      navigate(`/rating/${sessionId}/0`, { replace: true });
+    }
+  }, [topic, currentQuestion, sessionId, navigate]);
+
   if (isLoading || !surveyData) {
     return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
 
-  if (!topic || !currentQuestion) {
-    return <div>Data not found</div>;
+  if (!topic) {
+    return <div>Session not found</div>;
+  }
+
+  if (!currentQuestion) {
+    return <div className="min-h-screen flex items-center justify-center">Skipping section...</div>;
   }
 
   const totalQuestions = topic.pairwise_questions.length;
 
   // Calculate progress using the visible demographic count
-  const previousSessionsQuestions = sessionIndex * 14;
-  const currentStep = visibleDemographicCount + previousSessionsQuestions + currentQuestionIndex + 1;
-  const totalSteps = visibleDemographicCount + (surveyData.topics.length * 14);
+  const previousSessionsQuestions = surveyData.topics
+    .slice(0, sessionIndex)
+    .reduce((acc, t) => acc + getTopicQuestionsCount(t), 0);
+
+  const previousPairwiseQuestionsCount = surveyData.topics
+    .slice(0, sessionIndex)
+    .reduce((acc, t) => acc + (t.pairwise_questions?.length || 0), 0);
+
+  const currentStep =
+    visibleDemographicCount + previousSessionsQuestions + currentQuestionIndex + 1;
+  const totalSteps = getTotalQuestionsCount(surveyData, userCountry);
+
+  const getCandidateName = (index: number) => {
+    return `Candidate ${String.fromCharCode(65 + index)}`;
+  };
 
   const handleSelection = (candidateId: string) => {
     setSelectedChoice(candidateId);
@@ -148,7 +174,7 @@ export function SurveyBinaryChoice() {
 
       <ScenarioSummary 
         title={topic.short_name} 
-        summary={topic.description.substring(0, 100) + "..."} 
+        summary={stripHtml(topic.description || "").substring(0, 100) + "..."} 
       />
 
       <SurveyCard className="p-8">
@@ -157,7 +183,12 @@ export function SurveyBinaryChoice() {
             <p className="text-sm text-muted-foreground">
               Question {currentQuestionIndex + 1} of {totalQuestions}
             </p>
-            <h2 className="text-2xl font-bold"> Which candidate do you think might be most appropriate to take your place in the citizens' assembly?</h2>
+            <div className="flex items-start gap-2">
+              {/* <h2 className="text-2xl font-bold flex-1">Which candidate do you think might be most appropriate to take your place in the citizens' assembly?</h2>
+              <TextToSpeechButton text="Which candidate do you think might be most appropriate to take your place in the citizens' assembly?" className="mt-1" /> */}
+              <h2 className="text-2xl font-bold flex-1">Based only on the information shown for the two people below, which person do you believe would better represent you and people like you in this citizens’ assembly?</h2>
+              <TextToSpeechButton text="Based only on the information shown for the two people below, which person do you believe would better represent you and people like you in this citizens’ assembly?" className="mt-1" />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -166,7 +197,11 @@ export function SurveyBinaryChoice() {
               attributes={filteredAttributes} // Using filtered fields here
               userCountry={userCountry}
               isSelected={selectedChoice === currentQuestion.candidate1.id}
+              backgroundColor="#CDDAE6"
               onClick={() => handleSelection(currentQuestion.candidate1.id)}
+              displayName={getCandidateName(
+                (previousPairwiseQuestionsCount + currentQuestionIndex) * 2
+              )}
             />
 
             <BinaryChoiceCard
@@ -174,7 +209,11 @@ export function SurveyBinaryChoice() {
               attributes={filteredAttributes} // Using filtered fields here
               userCountry={userCountry}
               isSelected={selectedChoice === currentQuestion.candidate2.id}
+              backgroundColor="#E6D8CC"
               onClick={() => handleSelection(currentQuestion.candidate2.id)}
+              displayName={getCandidateName(
+                (previousPairwiseQuestionsCount + currentQuestionIndex) * 2 + 1
+              )}
             />
           </div>
 

@@ -4,13 +4,19 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from django.shortcuts import get_object_or_404
-from .models import Surveyer, Topic, Attributes, Questions, DemographicInfo, PairwiseComparison, CandidateRating, CandidateRanking, AttributeSelections, Message
+from .models import Surveyer, Topic, Attributes, Questions, DemographicInfo, PairwiseComparison, CandidateRating, CandidateRanking, AttributeSelections, Message, LotteryParticipant
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
+from .serializers import LotteryParticipantSerializer
 import random
 import uuid
 
 # Create your views here.
+
+def get_session_uuid(surveyer):
+    # Create a stable UUID based on the surveyer's unique properties
+    unique_string = f"{surveyer.id}-{surveyer.created_at.isoformat()}"
+    return str(uuid.uuid5(uuid.NAMESPACE_OID, unique_string))
 
 def generate_random_candidate(attributes, participant_answers=None):
     candidate = {"id": str(uuid.uuid4())}
@@ -39,6 +45,13 @@ def generate_random_candidate(attributes, participant_answers=None):
     return candidate
 
 def create_survey(surveyer):
+    # Check if survey data already exists for this surveyer to prevent duplicates
+    if (PairwiseComparison.objects.filter(surveyer=surveyer).exists() or
+        CandidateRating.objects.filter(surveyer=surveyer).exists() or
+        CandidateRanking.objects.filter(surveyer=surveyer).exists() or
+        AttributeSelections.objects.filter(surveyer=surveyer).exists()):
+        return
+
     topics = Topic.objects.all()
     attributes = Attributes.objects.all()
     
@@ -96,6 +109,7 @@ def create_survey(surveyer):
 
 def construct_survey_data(surveyer):
     response_data = {
+        "survey_session_id": get_session_uuid(surveyer),
         "demographic info": [
             {
                 'question': attr.question,
@@ -167,10 +181,21 @@ class StartSurveyView(APIView):
         if not browser_id:
             return Response({"error": "browser_id is required"}, status=status.HTTP_400_BAD_REQUEST)
         
-        surveyer = Surveyer.objects.create(browser_id=browser_id, started_at=timezone.now())
+        # Check for existing surveyer
+        surveyer = Surveyer.objects.filter(browser_id=browser_id).order_by('-created_at').first()
+        
+        if surveyer:
+             # Check if it has generated data
+             data = construct_survey_data(surveyer)
+             if data.get('topics') and len(data['topics']) > 0:
+                 return Response(data)
+        
+        if not surveyer:
+            surveyer = Surveyer.objects.create(browser_id=browser_id, started_at=timezone.now())
         
         # Only return demographic info, do not generate random parts yet
         response_data = {
+            "survey_session_id": get_session_uuid(surveyer),
             "demographic info": [
                 {
                     'question': attr.question,
@@ -315,3 +340,26 @@ class ContactMessageView(APIView):
         
         Message.objects.create(email=email, subject=subject, message=message)
         return Response({"status": "success"}, status=status.HTTP_201_CREATED)
+
+@method_decorator(csrf_exempt, name='dispatch')
+class LotteryParticipationView(APIView):
+    authentication_classes = []
+    permission_classes = []
+
+    def post(self, request):
+        browser_id = request.data.get('browser_id')
+        if not browser_id:
+            return Response({"error": "browser_id is required"}, status=status.HTTP_400_BAD_REQUEST)
+
+        try:
+            surveyer = Surveyer.objects.filter(browser_id=browser_id).latest('created_at')
+            if not surveyer.completed_at:
+                return Response({"error": "Survey not completed. Please complete the survey first."}, status=status.HTTP_400_BAD_REQUEST)
+        except Surveyer.DoesNotExist:
+             return Response({"error": "Surveyer not found"}, status=status.HTTP_404_NOT_FOUND)
+
+        serializer = LotteryParticipantSerializer(data=request.data)
+        if serializer.is_valid():
+            serializer.save(surveyer=surveyer)
+            return Response({"status": "success"}, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)

@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Surveyer, Topic, Attributes, DemographicInfo, PairwiseComparison, CandidateRating, CandidateRanking, Questions, Message
+from .models import Surveyer, Topic, Attributes, DemographicInfo, PairwiseComparison, CandidateRating, CandidateRanking, Questions, Message, LotteryParticipant
 
 class SurveyerSerializer(serializers.ModelSerializer):
     class Meta:
@@ -49,3 +49,9 @@ class MessageSerializer(serializers.ModelSerializer):
     class Meta:
         model = Message
         fields = ['email', 'subject', 'message']
+
+class LotteryParticipantSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = LotteryParticipant
+        fields = '__all__'
+        read_only_fields = ['surveyer']

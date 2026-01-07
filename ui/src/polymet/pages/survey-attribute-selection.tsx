@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { SurveyCard } from "@/polymet/components/survey-card";
 import { SurveyProgress } from "@/polymet/components/survey-progress";
@@ -11,6 +11,8 @@ import {
   shuffleArray, // Although you might not need this here, it's available
   usePermutedAttributes 
 } from "@/hooks/usePermutation";
+import { getVisibleDemographicQuestions, getTotalQuestionsCount, getTopicQuestionsCount } from "@/lib/survey-utils";
+import { stripHtml } from "@/lib/utils";
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 
@@ -25,11 +27,25 @@ export function SurveyAttributeSelection() {
   const attributeQuestion = topic?.attribute_selection_questions?.[0];
   const permutedAttributes = usePermutedAttributes(attributeQuestion?.options || [], topic?.short_name || 'default');
 
+  // Helper to get user country from local storage
+  const userCountry = useMemo(() => {
+    if (typeof window === 'undefined') return null;
+    const saved = localStorage.getItem(ANSWERS_KEY);
+    if (!saved) return null;
+    const parsed = JSON.parse(saved);
+    const demographic_info = parsed.demographic_info || {};
+    
+    if (!surveyData || !surveyData["demographic info"]) return null;
+    const allBackgroundQuestions = surveyData["demographic info"];
+    const countryQuestion = allBackgroundQuestions.find(q => 
+      q.question.toLowerCase().includes("country") || 
+      q.question.toLowerCase().includes("residence")
+    );
+    if (!countryQuestion) return null;
+    return demographic_info[countryQuestion.id];
+  }, [surveyData]);
 
-
-
-
-    useEffect(() => {
+  useEffect(() => {
     if (!attributeQuestion) {
       setSelectedAttributes([]);
     return;
@@ -45,6 +61,19 @@ export function SurveyAttributeSelection() {
     }
   }, [sessionId, attributeQuestion]);
 
+  // Skip if no questions found
+  useEffect(() => {
+    if (topic && !attributeQuestion) {
+      const nextSessionId = Number(sessionId) + 1;
+      const nextSession = surveyData.topics[currentSessionId - 1 + 1]; // Check if next topic exists
+      if (nextSession) {
+        navigate(`/instruction/${nextSessionId}`, { replace: true });
+      } else {
+        navigate("/complete", { replace: true });
+      }
+    }
+  }, [topic, attributeQuestion, sessionId, surveyData, navigate]);
+
   if (isLoading || !surveyData) {
       return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
@@ -58,25 +87,27 @@ export function SurveyAttributeSelection() {
 
 
   if (!attributeQuestion) {
-    return <div>Question not found</div>;
+    return <div className="min-h-screen flex items-center justify-center">Skipping section...</div>;
   }
 
   // Calculate progress
-  const backgroundQuestionsCount = surveyData["demographic info"].length;
-  const previousSessionsQuestions = sessionIndex * 14;
+  const visibleDemographicCount = useMemo(() => {
+      return getVisibleDemographicQuestions(surveyData?.["demographic info"] || [], userCountry).length;
+  }, [surveyData, userCountry]);
+
+  const previousSessionsQuestions = surveyData.topics.slice(0, sessionIndex).reduce((acc, t) => acc + getTopicQuestionsCount(t), 0);
   const binaryChoiceCount = topic.pairwise_questions.length;
   const ratingCount = topic.rating_questions.length;
   const rankingCount = topic.ranking_questions.length;
 
   const currentStep =
-    backgroundQuestionsCount +
+    visibleDemographicCount +
     previousSessionsQuestions +
-    //1 + // instruction
     binaryChoiceCount +
     ratingCount +
     rankingCount + 1;
   
-  const totalSteps = backgroundQuestionsCount + (surveyData.topics.length * 14);
+  const totalSteps = getTotalQuestionsCount(surveyData, userCountry);
 
   // Load saved answer
 
@@ -133,7 +164,7 @@ export function SurveyAttributeSelection() {
         totalSteps={totalSteps}
       />
 
-      <ScenarioSummary title={topic.short_name} summary={topic.description.substring(0, 100) + "..."} />
+      <ScenarioSummary title={topic.short_name} summary={stripHtml(topic.description || "").substring(0, 100) + "..."} />
 
       <SurveyCard className="p-8">
         <div className="space-y-6">

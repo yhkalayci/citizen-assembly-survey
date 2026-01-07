@@ -35,8 +35,8 @@ export function SurveyLanding() {
               Citizens' Assemblies Representation Survey
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground">
-              Help us understand how demographic attributes influence
-              representation preferences in citizens' assemblies
+              Help us understand how people perceive representativeness in citizens’
+              assemblies based on demographic features.
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <Link to="/welcome">
@@ -181,15 +181,20 @@ export function SurveyLanding() {
                   <h2 className="text-3xl font-bold">Survey Objective</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  This research aims to understand how demographic
-                  characteristics influence people's preferences for
-                  representation in citizens' assemblies.
+                  This study aims to understand how people perceive representativeness in 
+                  citizens’ assemblies and how different demographic features shape these 
+                  perceptions. By examining how individuals assess potential representatives 
+                  based on limited information, we seek to gain insight into which characteristics 
+                  people consider most relevant for feeling represented.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  By examining which demographic attributes matter most to
-                  people when choosing representatives, we can better design
-                  citizens' assemblies that truly reflect the diversity of the
-                  population they serve.
+                  To do this, we will first ask a few questions about your demographic background. 
+                  You will then be presented with 16 questions in which you will be asked to choose 
+                  which person would better represent you and people like you, based on the 
+                  information provided about their background, experiences, and situation.
+                </p>
+                <p className="text-muted-foreground leading-relaxed">
+                  All responses are completely anonymous.
                 </p>
                 <div className="pt-4 space-y-3">
                   <div className="flex items-start gap-3">
@@ -238,7 +243,7 @@ export function SurveyLanding() {
         </div>
 
         {/* FAQ Section */}
-        <div className="mb-20">
+        {/* <div className="mb-20">
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-3 mb-4">
               <HelpCircleIcon className="w-8 h-8 text-primary" />
@@ -350,7 +355,7 @@ export function SurveyLanding() {
               </AccordionItem>
             </Accordion>
           </div>
-        </div>
+        </div> */}
 
         {/* Question Types */}
         <div className="mb-20">
@@ -507,7 +512,7 @@ export function SurveyLanding() {
               <div className="w-20 h-20 mx-auto mb-4 rounded-2xl bg-primary/10 flex items-center justify-center">
                 <span className="text-3xl">📋</span>
               </div>
-              <div className="text-4xl font-bold text-primary mb-2">42</div>
+              <div className="text-4xl font-bold text-primary mb-2">23</div>
               <div className="text-sm font-medium text-muted-foreground">
                 Total Questions
               </div>

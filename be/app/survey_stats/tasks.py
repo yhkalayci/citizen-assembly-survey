@@ -5,29 +5,18 @@ import random
 import datetime
 from django.db.models import Count, Avg, F
 from django.utils import timezone
-import torch
-import torch.nn as nn
-import torch.optim as optim
 import numpy as np
+from sklearn.linear_model import SGDClassifier
+from sklearn.decomposition import PCA
+from sklearn.metrics.pairwise import euclidean_distances
 import itertools
 
-class MahalanobisLearner(nn.Module):
-    def __init__(self, input_dim):
-        super().__init__()
-        self.L = nn.Parameter(torch.randn(input_dim, input_dim) * 0.01)
-        
-    def forward(self, surveyor, cand_win, cand_lose):
-        s_trans = surveyor @ self.L
-        win_trans = cand_win @ self.L
-        lose_trans = cand_lose @ self.L
-        
-        dist_win = torch.sum((s_trans - win_trans)**2, dim=1)
-        dist_lose = torch.sum((s_trans - lose_trans)**2, dim=1)
-        
-        return dist_win, dist_lose
+class MahalanobisLearner:
+    def __init__(self, L):
+        self.L = L
 
-    def get_metric_matrix(self):
-        return self.L.t() @ self.L
+    def transform(self, X):
+        return X @ self.L
 
 def build_attribute_map(all_attributes):
     attr_map = {} # Maps (attr_name, val) -> idx
@@ -45,7 +34,7 @@ def build_attribute_map(all_attributes):
     return attr_map, id_map, idx, ordered_attrs
 
 def one_hot_encode(data_dict, attr_map, id_map, dim):
-    vec = torch.zeros(dim)
+    vec = np.zeros(dim)
     for key, val in data_dict.items():
         if (key, val) in attr_map:
             vec[attr_map[(key, val)]] = 1.0
@@ -93,60 +82,125 @@ def learn_metric_space(rankings, demo_infos, all_attributes):
     if not surveyors_list:
          return None, dim, ordered_attrs, attr_map, id_map, {"train accuracy": 0, "test accuracy": 0}
 
-    surveyors = torch.stack(surveyors_list)
-    winners = torch.stack(winners_list)
-    losers = torch.stack(losers_list)
+    S = np.stack(surveyors_list)
+    W = np.stack(winners_list)
+    L_mat = np.stack(losers_list)
     
-    model = MahalanobisLearner(input_dim=dim)
-    optimizer = optim.Adam(model.parameters(), lr=0.01)
-    margin = 1.0
+    # Create pairwise difference features for SVM
+    # We want to learn M such that:
+    # (s-w)T M (s-w) < (s-l)T M (s-l) - 1
+    # sum M_ij * [ (s-w)_i(s-w)_j - (s-l)_i(s-l)_j ] < -1
+    # Let phi = (s-l)(s-l)T - (s-w)(s-w)T
+    # sum M_ij * phi_ij > 1
     
-    final_acc = 0
-    final_loss = 0
+    diff_W = S - W
+    diff_L = S - L_mat
     
-    for epoch in range(50):
-        optimizer.zero_grad()
-        d_win, d_lose = model(surveyors, winners, losers)
-        losses = torch.relu(d_win - d_lose + margin)
-        mean_loss = losses.mean()
-        mean_loss.backward()
-        optimizer.step()
+    # Outer products (N, dim, dim)
+    # Using einsum for cleaner outer product broadcasting
+    outer_W = np.einsum('ni,nj->nij', diff_W, diff_W)
+    outer_L = np.einsum('ni,nj->nij', diff_L, diff_L)
+    
+    phi = outer_L - outer_W
+    N = phi.shape[0]
+    X_train = phi.reshape(N, -1)
+    y_train = np.ones(N)
+    
+    # Use SGDClassifier as a linear SVM
+    clf = SGDClassifier(loss='hinge', fit_intercept=False, alpha=0.01, max_iter=1000, random_state=42)
+    clf.fit(X_train, y_train)
+    
+    # Extract learned matrix M
+    M_flat = clf.coef_.flatten()
+    if M_flat.shape[0] != dim * dim:
+        # Should not happen if dim matches
+        M = np.zeros((dim, dim))
+    else:
+        M = M_flat.reshape(dim, dim)
         
-        final_loss = mean_loss.item()
-        final_acc = (d_win < d_lose).float().mean().item()
+    # Enforce PSD and decompose to L
+    M = (M + M.T) / 2
+    eigvals, eigvecs = np.linalg.eigh(M)
+    eigvals[eigvals < 0] = 0 # Clamp negative eigenvalues
+    
+    # L = sqrt(vals) * vecs.T
+    # So that L.T @ L = vecs * sqrt(vals) * sqrt(vals) * vecs.T = vecs * vals * vecs.T = M
+    # Note: The original code used s @ L, so distance is ||s@L||^2 = s @ L @ L.T @ s.T ??
+    # Original code:
+    # self.L = nn.Parameter(...)
+    # s_trans = surveyor @ self.L
+    # dist = (s_trans - win_trans)**2
+    # sum(dist) = ||(s-w) @ L||^2 = (s-w) @ L @ L.T @ (s-w).T
+    # So the metric matrix learned implicitly was M = L @ L.T
+    # Wait, my derivation above assumed M = L.T @ L. 
+    # Let's check original code: self.L.t() @ self.L returned by get_metric_matrix().
+    # And distance calculation: torch.sum((s @ L - w @ L)**2) = ||(s-w)L||^2 = ((s-w)L) ((s-w)L)^T = (s-w) L L^T (s-w)^T.
+    # So M = L L^T.
+    #
+    # My derivation above:
+    # diff_W = S - W
+    # dist = (diff_W @ L) ** 2 ... sum
+    # dist = || diff_W @ L ||^2
+    #      = (diff_W @ L) @ (diff_W @ L).T
+    #      = diff_W @ L @ L.T @ diff_W.T
+    # So effectively M = L @ L.T.
+    
+    # So if I have M, I want L such that M = L @ L.T.
+    # M = V @ diag(vals) @ V.T
+    # L = V @ diag(sqrt(vals))
+    # Then L @ L.T = V @ diag(vals) @ V.T = M.
+    
+    L_matrix = eigvecs @ np.diag(np.sqrt(eigvals))
+    
+    model = MahalanobisLearner(L_matrix)
+    
+    # Calculate training accuracy
+    # dist_win = ||(S-W)L||^2
+    s_trans = model.transform(S)
+    w_trans = model.transform(W)
+    l_trans = model.transform(L_mat)
+    
+    dist_win = np.sum((s_trans - w_trans)**2, axis=1)
+    dist_lose = np.sum((s_trans - l_trans)**2, axis=1)
+    
+    train_acc = np.mean(dist_win < dist_lose)
         
-    return model, dim, ordered_attrs, attr_map, id_map, final_acc
+    return model, dim, ordered_attrs, attr_map, id_map, train_acc
 
 def evaluate_model(model, pairwise_comparisons, demo_infos, attr_map, id_map, dim):
     correct = 0
     total = 0
     
-    with torch.no_grad():
-        for pc in pairwise_comparisons:
-            s_id = pc.surveyer_id
-            if s_id not in demo_infos:
-                continue
-                
-            surveyor_vec = one_hot_encode(demo_infos[s_id].answers, attr_map, id_map, dim)
+    if not model:
+        return 0
+
+    for pc in pairwise_comparisons:
+        s_id = pc.surveyer_id
+        if s_id not in demo_infos:
+            continue
             
-            cand1 = pc.candidate1
-            cand2 = pc.candidate2
-            chosen_id = pc.chosen_candidate_id
-            
-            c1_vec = one_hot_encode(cand1, attr_map, id_map, dim)
-            c2_vec = one_hot_encode(cand2, attr_map, id_map, dim)
-            
-            s_tensor = surveyor_vec.unsqueeze(0)
-            c1_tensor = c1_vec.unsqueeze(0)
-            c2_tensor = c2_vec.unsqueeze(0)
-            
-            d1, d2 = model(s_tensor, c1_tensor, c2_tensor)
-            
-            predicted_id = cand1.get('id') if d1 < d2 else cand2.get('id')
-            
-            if str(predicted_id) == str(chosen_id):
-                correct += 1
-            total += 1
+        surveyor_vec = one_hot_encode(demo_infos[s_id].answers, attr_map, id_map, dim)
+        
+        cand1 = pc.candidate1
+        cand2 = pc.candidate2
+        chosen_id = pc.chosen_candidate_id
+        
+        c1_vec = one_hot_encode(cand1, attr_map, id_map, dim)
+        c2_vec = one_hot_encode(cand2, attr_map, id_map, dim)
+        
+        # Transform
+        s_trans = model.transform(surveyor_vec)
+        c1_trans = model.transform(c1_vec)
+        c2_trans = model.transform(c2_vec)
+        
+        d1 = np.sum((s_trans - c1_trans)**2)
+        d2 = np.sum((s_trans - c2_trans)**2)
+        
+        predicted_id = cand1.get('id') if d1 < d2 else cand2.get('id')
+        
+        if str(predicted_id) == str(chosen_id):
+            correct += 1
+        total += 1
             
     return correct / total if total > 0 else 0
 
@@ -162,12 +216,10 @@ def visualize_metric_space(model, dim, ordered_attrs, attr_map, id_map):
     points = []
     vectors = []
     
-    L_matrix = model.L.detach()
-    
     for combo in all_combinations:
         config = dict(zip(attr_names, combo))
         vec = one_hot_encode(config, attr_map, id_map, dim)
-        proj = vec @ L_matrix
+        proj = model.transform(vec)
         vectors.append(proj)
         points.append({
             "candidate configuration": config,
@@ -177,17 +229,18 @@ def visualize_metric_space(model, dim, ordered_attrs, attr_map, id_map):
     if not vectors:
         return {"points": [], "distance_matrix": []}
         
-    vectors_tensor = torch.stack(vectors)
-    mean = torch.mean(vectors_tensor, 0)
-    centered = vectors_tensor - mean
-    try:
-        U, S, V = torch.pca_lowrank(centered, q=2)
-        coords = torch.matmul(centered, V[:, :2])
-    except:
-        coords = torch.zeros(len(vectors), 2)
+    vectors_array = np.stack(vectors)
+    
+    # PCA
+    if vectors_array.shape[0] > 1:
+        pca = PCA(n_components=2)
+        coords = pca.fit_transform(vectors_array)
+    else:
+        coords = np.zeros((len(vectors), 2))
 
-    pdist = torch.cdist(vectors_tensor, vectors_tensor)
-    dist_matrix = pdist.tolist()
+    # Distance matrix
+    # pairwise euclidean distance in the projected space
+    dist_matrix = euclidean_distances(vectors_array).tolist()
     
     for i, point in enumerate(points):
         point["x"] = float(coords[i, 0])

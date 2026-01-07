@@ -6,3 +6,6 @@ celery
 redis
 django-celery-results
 pandas
+scikit-learn
+numpy
+psycopg2-binary

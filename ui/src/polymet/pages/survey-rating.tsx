@@ -5,12 +5,15 @@ import { SurveyProgress } from "@/polymet/components/survey-progress";
 import { RatingScale } from "@/polymet/components/rating-scale";
 import { ScenarioSummary } from "@/polymet/components/scenario-summary";
 import { Button } from "@/components/ui/button";
+import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
 import { useSurvey } from "@/context/survey-context";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { 
   shuffleArray, // Although you might not need this here, it's available
   usePermutedAttributes 
 } from "@/hooks/usePermutation";
+import { getTotalQuestionsCount, getTopicQuestionsCount } from "@/lib/survey-utils";
+import { stripHtml } from "@/lib/utils";
 
 // Define the types
 type ScaleKey = '1' | '2' | '3' | '4' | '5';
@@ -122,6 +125,13 @@ export function SurveyRating() {
       }
   }, [sessionId, questionIndex, currentQuestion]);
 
+  // Skip if no questions found
+  useEffect(() => {
+    if (topic && !currentQuestion) {
+      navigate(`/ranking/${sessionId}/0`, { replace: true });
+    }
+  }, [topic, currentQuestion, sessionId, navigate]);
+
   if (isLoading || !surveyData) {
       return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
@@ -134,20 +144,18 @@ export function SurveyRating() {
 
     
   if (!currentQuestion) {
-    return <div>Question not found</div>;
+    return <div className="min-h-screen flex items-center justify-center">Skipping section...</div>;
   }
 
   const totalQuestions = topic.rating_questions.length;
 
   // Calculate progress
-  const backgroundQuestionsCount = surveyData["demographic info"].length;
-  const previousSessionsQuestions = sessionIndex * 14;
+  const previousSessionsQuestions = surveyData.topics.slice(0, sessionIndex).reduce((acc, t) => acc + getTopicQuestionsCount(t), 0);
   const binaryChoiceCount = topic.pairwise_questions.length;
   
   const currentStep =
-    backgroundQuestionsCount +
+    visibleDemographicCount +
     previousSessionsQuestions +
-    //1 + // Instruction
     binaryChoiceCount +
     currentQuestionIndex +
     1;
@@ -195,8 +203,13 @@ export function SurveyRating() {
     if (currentQuestionIndex > 0) {
       return `/rating/${sessionId}/${currentQuestionIndex - 1}`;
     } else {
-      const binaryChoiceLastIndex = topic.pairwise_questions.length - 1;
-      return `/binary-choice/${sessionId}/${binaryChoiceLastIndex}`;
+      // Go back to last binary choice question if exists
+      if (topic?.pairwise_questions && topic.pairwise_questions.length > 0) {
+        return `/binary-choice/${sessionId}/${topic.pairwise_questions.length - 1}`;
+      }
+      
+      // Else go to instruction
+      return `/instruction/${sessionId}`;
     }
   };
 
@@ -211,7 +224,7 @@ export function SurveyRating() {
   // For now, let's pass what backend gives, but as string if needed.
   // Actually, let's assume 1-5 maps to standard labels or we just show numbers.
   
-  const totalSteps = backgroundQuestionsCount + (surveyData.topics.length * 14);
+  const totalSteps = getTotalQuestionsCount(surveyData, userCountry);
 
   return (
     <div className="space-y-6">
@@ -220,7 +233,7 @@ export function SurveyRating() {
         totalSteps={totalSteps}
       />
 
-      <ScenarioSummary title={topic.short_name} summary={topic.description.substring(0, 100) + "..."} />
+      <ScenarioSummary title={topic.short_name} summary={stripHtml(topic.description || "").substring(0, 100) + "..."} />
 
       <SurveyCard className="p-8">
         <div className="space-y-6">
@@ -228,7 +241,10 @@ export function SurveyRating() {
             <p className="text-sm text-muted-foreground">
               Question {currentQuestionIndex + 1} of {totalQuestions}
             </p>
-            <h2 className="text-2xl font-bold">How well does this candidate represent you?</h2>
+            <div className="flex items-start gap-2">
+              <h2 className="text-2xl font-bold flex-1">How well does this candidate represent you?</h2>
+              <TextToSpeechButton text="How well does this candidate represent you?" className="mt-1" />
+            </div>
           </div>
 
           <RatingScale

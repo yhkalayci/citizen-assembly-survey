@@ -103,3 +103,12 @@ class Message(models.Model):
         # Change: Handle cases where email might be None or empty
         sender = self.email if self.email else "Anonymous"
         return f"Message from {sender}: {self.subject}"
+
+class LotteryParticipant(models.Model):
+    surveyer = models.ForeignKey(Surveyer, on_delete=models.CASCADE)
+    email = models.EmailField()
+    country = models.CharField(max_length=255)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.email} ({self.country})"

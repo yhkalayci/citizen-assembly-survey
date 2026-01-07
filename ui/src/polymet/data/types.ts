@@ -44,6 +44,7 @@ export interface Topic {
 }
 
 export interface SurveyData {
+  survey_session_id?: string;
   "demographic info": DemographicQuestion[];
   topics: Topic[];
 }

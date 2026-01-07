@@ -1,9 +1,12 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { SurveyCard } from "@/polymet/components/survey-card";
 import { SurveyProgress } from "@/polymet/components/survey-progress";
 import { Button } from "@/components/ui/button";
 import { useSurvey } from "@/context/survey-context";
+import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
+import { getVisibleDemographicQuestions, getTotalQuestionsCount } from "@/lib/survey-utils";
+import { useEffect } from "react";
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 
@@ -28,12 +31,8 @@ export function SurveyBackground() {
     };
   });
 
-  if (isLoading || !surveyData) {
-      return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
-  }
-
   // 2. Identify all potential questions
-  const allBackgroundQuestions = surveyData["demographic info"] || [];
+  const allBackgroundQuestions = surveyData?.["demographic info"] || [];
 
   // 3. Find the Country question ID dynamically
   const countryQuestion = allBackgroundQuestions.find(q => 
@@ -44,36 +43,27 @@ export function SurveyBackground() {
   const userCountry = countryQuestionId ? responses.demographic_info[countryQuestionId] : null;
 
   // 4. Create the visible subset of questions
-  const visibleQuestions = allBackgroundQuestions.filter((q) => {
-    const questionText = q.name;
-    
-    // Check for tags in question text
-    const isUKQuestion = questionText.includes("UK");
-    const isAUQuestion = questionText.includes("Australia");
-    const isOtherQuestion = questionText.includes("Other");
-
-    // Conditional Logic:
-    // If it's a UK question, show only if country is United Kingdom
-    if (isUKQuestion) return userCountry === "UK";
-    
-    // If it's an Australia question, show only if country is Australia
-    if (isAUQuestion) return userCountry === "Australia";
-
-    // If it's an "Other" question, show if country is answered and is NOT UK or Australia
-    if (isOtherQuestion) {
-      return userCountry !== null && 
-             userCountry !== "UK" && 
-             userCountry !== "Australia";
-    }
-
-    // Always show general questions (those without specific country tags)
-    return true;
-  });
+  const visibleQuestions = useMemo(
+    () => getVisibleDemographicQuestions(allBackgroundQuestions, userCountry),
+    [allBackgroundQuestions, userCountry]
+  );
 
   // 5. Navigation & Current Question Logic
   const currentIndex = parseInt(questionId || "1") - 1;
   const currentQuestion = visibleQuestions[currentIndex];
   const currentQuestionId = currentQuestion?.id;
+
+  // 6. Handle "Question Not Found" and Fallback
+  useEffect(() => {
+    if (isLoading) return;
+    if (!currentQuestion && visibleQuestions.length > 0 && currentIndex >= visibleQuestions.length) {
+       navigate(`/background/${visibleQuestions.length}`, { replace: true });
+    }
+  }, [currentQuestion, visibleQuestions, currentIndex, navigate, isLoading]);
+
+  if (isLoading || !surveyData) {
+      return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+  }
 
   const handleAnswer = (answer: string) => {
     if (!currentQuestionId) return;
@@ -113,8 +103,12 @@ export function SurveyBackground() {
     }
   };
 
-  // 6. Handle "Question Not Found"
   if (!currentQuestion) {
+    // If we are redirecting, return null to avoid flash
+    if (!isLoading && visibleQuestions.length > 0 && currentIndex >= visibleQuestions.length) {
+        return null;
+    }
+    
     return (
       <div className="min-h-screen flex items-center justify-center p-6">
         <SurveyCard className="p-8">
@@ -131,7 +125,7 @@ export function SurveyBackground() {
 
   // 7. Calculate Progress
   const currentStep = currentIndex + 1;
-  const totalSteps = visibleQuestions.length + (surveyData.topics.length * 14);
+  const totalSteps = getTotalQuestionsCount(surveyData, userCountry);
 
   return (
     <div className="min-h-screen flex items-center justify-center p-6">
@@ -141,9 +135,12 @@ export function SurveyBackground() {
         <SurveyCard className="p-8">
           <div className="space-y-6">
             <div className="space-y-4">
-              <h2 className="text-2xl font-semibold">
-                {currentQuestion.question}
-              </h2>
+              <div className="flex items-center gap-2">
+                <h2 className="text-2xl font-semibold flex-1">
+                  {currentQuestion.question}
+                </h2>
+                <TextToSpeechButton text={currentQuestion.question} />
+              </div>
               <div className="space-y-3">
                 {currentQuestion.options.map((option) => (
                   <label

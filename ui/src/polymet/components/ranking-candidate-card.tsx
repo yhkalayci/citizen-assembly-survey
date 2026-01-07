@@ -4,10 +4,12 @@ import { Button } from "@/components/ui/button";
 
 interface RankingCandidateCardProps {
   candidate: Candidate;
-  rank: number;
+  rank?: number; // Made optional as we might not use it or use label instead
+  label: string; // New prop for fixed label
   isDragging?: boolean;
   attributes: string[];
   userCountry: string | null;
+  backgroundColor?: string;
   onMoveUp?: () => void;
   onMoveDown?: () => void;
   isFirst?: boolean;
@@ -17,9 +19,11 @@ interface RankingCandidateCardProps {
 export function RankingCandidateCard({
   candidate,
   rank,
+  label,
   isDragging = false,
   attributes,
   userCountry,
+  backgroundColor,
   onMoveUp,
   onMoveDown,
   isFirst = false,
@@ -36,6 +40,7 @@ export function RankingCandidateCard({
         ${isDragging ? "opacity-50 scale-95" : "opacity-100 scale-100"}
         hover:shadow-md cursor-move
       `}
+      style={backgroundColor ? { backgroundColor } : undefined}
     >
       <div className="flex items-start md:items-center gap-2 md:gap-3">
         {/* Rank indicator */}
@@ -43,7 +48,7 @@ export function RankingCandidateCard({
           <GripVerticalIcon className="w-4 h-4 md:w-5 md:h-5 text-muted-foreground" />
 
           <div className="flex items-center justify-center w-7 h-7 md:w-8 md:h-8 rounded-full bg-primary text-primary-foreground text-xs md:text-sm font-semibold flex-shrink-0">
-            {rank}
+            {label}
           </div>
         </div>
 
@@ -51,13 +56,13 @@ export function RankingCandidateCard({
         <div className="flex-1 min-w-0">
           {/* Desktop: Grid layout with candidate name */}
           <div className="hidden md:grid md:grid-cols-6 gap-3 lg:gap-4 items-center">
-            <div className="font-semibold truncate">{candidate.name || `Candidate ${candidate.id.substring(0, 4)}`}</div>
+            {/* Removed candidate name */}
             {attributes.map((attr) => {
               const displayValue = isCountryAttribute(attr) ? userCountry : candidate[attr];
               return (
               <div key={attr} className="text-sm min-w-0">
                 <div className="text-muted-foreground text-xs mb-1 truncate">
-                  {attr}
+                  {attr.split('-')[0].trim()}
                 </div>
                 <div className="font-medium text-xs lg:text-sm break-words">
                   {displayValue}
@@ -74,7 +79,7 @@ export function RankingCandidateCard({
               return (
               <div key={attr} className="min-w-0">
                 <div className="text-muted-foreground text-[10px] mb-0.5 truncate">
-                  {attr}
+                  {attr.split('-')[0].trim()}
                 </div>
                 <div className="font-medium break-words leading-tight">
                   {displayValue}

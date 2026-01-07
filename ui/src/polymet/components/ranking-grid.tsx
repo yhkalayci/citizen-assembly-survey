@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { RankingCandidateCard } from "@/polymet/components/ranking-candidate-card";
 import { Candidate } from "@/polymet/data/types";
 import { Button, type ButtonProps } from "@/components/ui/button";
@@ -30,6 +30,28 @@ export function RankingGrid({
   onNext,
   showHeader = true,
 }: RankingGridProps) {
+  const candidateColors = useMemo(() => {
+    const palette = ["#CDDAE6", "#E6D8CC", "#CCE0D2", "#DCCCE6", "#E6E2CC"];
+    const colors: Record<string, string> = {};
+    candidates.forEach((candidate, index) => {
+      if (index < palette.length) {
+        colors[candidate.id] = palette[index];
+      }
+    });
+    return colors;
+  }, [candidates]);
+
+  const candidateLabels = useMemo(() => {
+    const labels = ["A", "B", "C", "D", "E"];
+    const candidateToLabel: Record<string, string> = {};
+    candidates.forEach((candidate, index) => {
+      if (index < labels.length) {
+        candidateToLabel[candidate.id] = labels[index];
+      }
+    });
+    return candidateToLabel;
+  }, [candidates]);
+
   const [rankedCandidates, setRankedCandidates] = useState<Candidate[]>(() => {
     if (initialRanking && initialRanking.length > 0) {
       return initialRanking
@@ -127,51 +149,39 @@ export function RankingGrid({
       )}
 
       <div className="space-y-3">
-        {/* Desktop header */}
-        <div className="hidden md:flex items-center gap-2 md:gap-3 text-sm font-medium text-muted-foreground mb-2">
-          <div className="min-w-[50px] md:min-w-[80px]">Rank</div>
-          <div className="flex-1 grid grid-cols-6 gap-3 lg:gap-4">
-            <div>Candidate</div>
-            {attributes.map((attr) => (
-              <div key={attr} className="truncate">
-                {attr}
-              </div>
-            ))}
-          </div>
-          <div className="w-[68px]">Actions</div>
-        </div>
-
-        {/* Mobile header - simplified */}
-        <div className="md:hidden flex items-center gap-2 text-xs font-medium text-muted-foreground mb-2 px-1">
-          <div className="min-w-[50px]">Rank</div>
-          <div className="flex-1">Candidate Attributes</div>
-          <div className="w-[60px] text-right">Actions</div>
-        </div>
-
         {rankedCandidates.map((candidate, index) => (
           <div
             key={candidate.id}
-            draggable
-            onDragStart={() => handleDragStart(index)}
             onDragOver={(e) => handleDragOver(e, index)}
-            onDragEnd={handleDragEnd}
             onDragLeave={handleDragLeave}
             className={`
-              transition-all
+              flex items-center gap-4 transition-all
               ${dragOverIndex === index && draggedIndex !== index ? "border-t-2 border-primary pt-2" : ""}
             `}
           >
-            <RankingCandidateCard
-              candidate={candidate}
-              rank={index + 1}
-              isDragging={draggedIndex === index}
-              userCountry = {userCountry}
-              attributes={attributes}
-              onMoveUp={() => handleMoveUp(index)}
-              onMoveDown={() => handleMoveDown(index)}
-              isFirst={index === 0}
-              isLast={index === rankedCandidates.length - 1}
-            />
+            <div className="text-xl font-bold w-6 text-center text-muted-foreground select-none">
+              {index + 1}
+            </div>
+            <div
+              className="flex-1"
+              draggable
+              onDragStart={() => handleDragStart(index)}
+              onDragEnd={handleDragEnd}
+            >
+              <RankingCandidateCard
+                candidate={candidate}
+                rank={index + 1}
+                label={candidateLabels[candidate.id]}
+                isDragging={draggedIndex === index}
+                userCountry={userCountry}
+                attributes={attributes}
+                backgroundColor={candidateColors[candidate.id]}
+                onMoveUp={() => handleMoveUp(index)}
+                onMoveDown={() => handleMoveDown(index)}
+                isFirst={index === 0}
+                isLast={index === rankedCandidates.length - 1}
+              />
+            </div>
           </div>
         ))}
       </div>

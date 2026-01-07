@@ -19,7 +19,7 @@ from django.contrib import admin
 # Import all your models here
 from .models import (
     Surveyer, Topic, Attributes, DemographicInfo, PairwiseComparison,
-    CandidateRating, CandidateRanking, AttributeSelections, Questions, Message
+    CandidateRating, CandidateRanking, AttributeSelections, Questions, Message, LotteryParticipant
 )
 from django.core.serializers.json import DjangoJSONEncoder # Useful for JSONField data
 
@@ -299,5 +299,12 @@ class QuestionsAdmin(admin.ModelAdmin):
 class MessageAdmin(admin.ModelAdmin):
     list_display = ('email', 'subject', 'created_at')
     search_fields = ('email', 'subject', 'message')
+    list_filter = ('created_at',)
+    actions = [export_as_csv]
+
+@admin.register(LotteryParticipant)
+class LotteryParticipantAdmin(admin.ModelAdmin):
+    list_display = ('email', 'country', 'created_at')
+    search_fields = ('email', 'country')
     list_filter = ('created_at',)
     actions = [export_as_csv]

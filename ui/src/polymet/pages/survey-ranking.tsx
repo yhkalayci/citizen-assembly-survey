@@ -5,7 +5,10 @@ import { SurveyProgress } from "@/polymet/components/survey-progress";
 import { RankingGrid } from "@/polymet/components/ranking-grid";
 import { ScenarioSummary } from "@/polymet/components/scenario-summary";
 import { Button } from "@/components/ui/button";
+import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
 import { useSurvey } from "@/context/survey-context";
+import { getTotalQuestionsCount, getTopicQuestionsCount } from "@/lib/survey-utils";
+import { stripHtml } from "@/lib/utils";
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 
@@ -130,6 +133,14 @@ export function SurveyRanking() {
       },
     }));
   }, [currentQuestion, responses.rankings, updateResponses]);
+
+  // Skip if no questions found
+  useEffect(() => {
+    if (topic && !currentQuestion) {
+      navigate(`/attribute-selection/${currentSessionId}`, { replace: true });
+    }
+  }, [topic, currentQuestion, currentSessionId, navigate]);
+
   if (isLoading || !surveyData || !surveyData.topics) {
       return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
@@ -177,20 +188,27 @@ export function SurveyRanking() {
       // Go back to previous question in same session
       return `/ranking/${currentSessionId}/${currentQuestionIndex - 1}`;
     } else {
-      // Go back to last rating question
-      const ratingLastIndex = topic?.rating_questions?.length
-        ? topic.rating_questions.length - 1
-        : 0;
-      return `/rating/${currentSessionId}/${ratingLastIndex}`;
+      // Go back to last rating question if exists
+      if (topic?.rating_questions && topic.rating_questions.length > 0) {
+        return `/rating/${currentSessionId}/${topic.rating_questions.length - 1}`;
+      }
+      
+      // Else go to last binary choice question if exists
+      if (topic?.pairwise_questions && topic.pairwise_questions.length > 0) {
+        return `/binary-choice/${currentSessionId}/${topic.pairwise_questions.length - 1}`;
+      }
+
+      // Else go to instruction
+      return `/instruction/${currentSessionId}`;
     }
   };
 
-  if (!topic || !currentQuestion) {
+  if (!topic) {
     return (
       <div className="min-h-screen flex items-center justify-center p-6">
         <SurveyCard className="p-8">
           <div className="text-center space-y-4">
-            <p className="text-muted-foreground">Question not found.</p>
+            <p className="text-muted-foreground">Session not found.</p>
             <Link to="/">
               <Button>Return to Home</Button>
             </Link>
@@ -200,21 +218,23 @@ export function SurveyRanking() {
     );
   }
 
+  if (!currentQuestion) {
+    return <div className="min-h-screen flex items-center justify-center">Skipping section...</div>;
+  }
+
   // Calculate step
-  const backgroundQuestionsCount = surveyData["demographic info"]?.length || 0;
-  const previousSessionsQuestions = sessionIndex * 14;
+  const previousSessionsQuestions = surveyData.topics.slice(0, sessionIndex).reduce((acc, t) => acc + getTopicQuestionsCount(t), 0);
   const binaryChoiceCount = topic.pairwise_questions?.length || 0;
   const ratingCount = topic.rating_questions?.length || 0;
 
   const currentStep =
-    backgroundQuestionsCount +
+    visibleDemographicCount +
     previousSessionsQuestions +
-    //1 + // instruction
     binaryChoiceCount +
     ratingCount +
     currentQuestionIndex + 1;
 
-  const totalSteps = backgroundQuestionsCount + (surveyData.topics.length * 14);
+  const totalSteps = getTotalQuestionsCount(surveyData, userCountry);
 
   return (
     <div className="min-h-screen p-6">
@@ -223,15 +243,18 @@ export function SurveyRanking() {
 
         <ScenarioSummary
           title={topic.short_name}
-          summary={topic.description.substring(0, 100) + "..."}
+          summary={stripHtml(topic.description || "").substring(0, 100) + "..."}
         />
 
         <SurveyCard className="p-8">
           <div className="space-y-6">
             <div className="space-y-4">
-              <h2 className="text-2xl font-semibold">
-                Which of the following candidates' point of view might be most important for the work of the Citizens' Assembly?
-              </h2>
+              <div className="flex items-start gap-2">
+                <h2 className="text-2xl font-semibold flex-1">
+                  Based only on the information shown, please rank the people below by how well they would represent you and people like you in this citizens’ assembly. A rank of 1 means the person represents you best, and a rank of 5 means the person represents you least.
+                </h2>
+                <TextToSpeechButton text="Based only on the information shown, please rank the people below by how well they would represent you and people like you in this citizens’ assembly. A rank of 1 means the person represents you best, and a rank of 5 means the person represents you least." className="mt-1" />
+              </div>
               <div className="bg-muted/50 border border-border rounded-lg p-4">
                 <p className="text-sm text-muted-foreground">
                   Please rank the 5 candidates, with the most important at the top.

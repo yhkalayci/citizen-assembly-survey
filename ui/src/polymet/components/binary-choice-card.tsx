@@ -5,9 +5,11 @@ import { cn } from "@/lib/utils";
 interface BinaryChoiceCardProps {
   candidate: Candidate;
   attributes: string[];
-  userCountry:string | null;
+  userCountry: string | null;
   isSelected: boolean;
+  backgroundColor?: string;
   onClick: () => void;
+  displayName?: string;
 }
 
 export function BinaryChoiceCard({
@@ -15,7 +17,9 @@ export function BinaryChoiceCard({
   attributes,
   userCountry,
   isSelected,
+  backgroundColor,
   onClick,
+  displayName,
 }: BinaryChoiceCardProps) {
   const isCountryAttribute = (name: string) => {
     const lowerName = name.toLowerCase();
@@ -29,11 +33,16 @@ export function BinaryChoiceCard({
           ? "border-primary bg-primary/5"
           : "border-border hover:border-primary/50"
       )}
+      style={backgroundColor ? { backgroundColor } : undefined}
       onClick={onClick}
     >
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-lg font-semibold">{candidate.name || `Candidate ${candidate.id.substring(0, 4)}`}</h3>
+          <h3 className="text-lg font-semibold">
+            {displayName ||
+              candidate.name ||
+              `Candidate ${candidate.id.substring(0, 4)}`}
+          </h3>
           <div
             className={cn(
               "w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all",
@@ -59,7 +68,7 @@ export function BinaryChoiceCard({
         key={attr}
         className="flex items-center justify-between text-sm"
       >
-        <span className="text-muted-foreground">{attr}:</span>
+        <span className="text-muted-foreground">{attr.split('-')[0].trim()}:</span>
         <span className="font-medium">
           {displayValue} {/* 3. Use the new variable here */}
         </span>

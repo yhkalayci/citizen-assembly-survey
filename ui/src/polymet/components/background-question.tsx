@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
+import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
 
 interface BackgroundQuestionProps {
   question: string;
@@ -33,7 +34,10 @@ export function BackgroundQuestion({
 
   return (
     <div className="space-y-6">
-      <h2 className="text-2xl font-semibold">{question}</h2>
+      <div className="flex items-start gap-2">
+        <h2 className="text-2xl font-semibold flex-1">{question}</h2>
+        <TextToSpeechButton text={question} className="mt-1" />
+      </div>
 
       <RadioGroup
         value={selected}

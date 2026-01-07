@@ -40,28 +40,28 @@ export function Team() {
   const teamMembers: TeamMember[] = [
     {
       name: "Dr. Evi Micha",
-      role: "Principal Investigator",
+      role: "Assistant Professor",
       photo: eviJpg,
       website: "https://evi-micha.github.io/",
       institution: "USC - University of Southern California",
     },
     {
       name: "Yusuf Hakan Kalayci",
-      role: "Research Assistant",
+      role: "PhD student",
       photo: yusufJpg,
       website: "https://yhkalayci.github.io/",
       institution: "USC - University of Southern California",
     },
     {
       name: "Vasilis Varsamis",
-      role: "Research Assistant",
+      role: "PhD student",
       photo: vasilisJpg,
       website: "https://vasilisvar00.github.io/vasilisvarsamis/",
       institution: "USC - University of Southern California",
     },
      {
        name: "Dr. Nick Gill",
-       role: "TBD",
+       role: "Chief Technical Project Manager",
        photo: nickJpg,
        website: "https://www.sortitionfoundation.org/nick_gill",
        institution: "Sortition Foundation",
@@ -79,14 +79,14 @@ export function Team() {
 
       <div className="container mx-auto px-4 py-12 max-w-7xl">
         {/* Header */}
-        <div className="mb-12 text-center">
+        {/* <div className="mb-12 text-center">
           <h1 className="text-4xl font-bold mb-4">Research Team</h1>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
             Our interdisciplinary team of researchers is dedicated to
             understanding how demographic representation influences the effectiveness
             of citizens' assemblies.
           </p>
-        </div>
+        </div> */}
 
         {/* Institutions Section */}
         <div className="mb-16">
