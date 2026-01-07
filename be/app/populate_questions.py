@@ -23,11 +23,11 @@ def populate():
     topics_data = [
         {
             "short_name": "General Citizen Assembly",
-            "description": "Imagine your community is establishing a citizens' assembly that will meet regularly to discuss and make recommendations on various local and regional issues. This assembly will address diverse topics over time, from infrastructure and education to healthcare and economic development. The assembly aims to represent the full diversity of the community.\n\nYou have been selected but cannot participate. Instead, you can help choose who should represent your perspective. You will answer several questions about potential representatives with different demographic backgrounds."
+            "description": "Imagine a citizens’ assembly formed to deliberate to address <b>various local and regional issues</b>. The goal is to ensure that people who do not directly participate are nevertheless represented by someone with a similar background and lived experiences.</br>\n\n In the following questions, you will be asked to choose which person would better represent you and people like you, based on the information provided about each person’s background, experiences, and situation. Please base your choice only on the attributes shown. There is no right or wrong answer - we are interested in your personal judgment."
         },
         {
             "short_name": "Climate Change Policy Citizens' Assembly",
-            "description": "Now imagine a specialized citizens' assembly is being formed to specifically address climate change policies in your region. This assembly will deliberate on issues such as renewable energy adoption, carbon emission reduction targets, environmental regulations, sustainable transportation, and climate adaptation strategies. The assembly's recommendations will directly influence local and regional climate policy.\n\nAgain, you have been selected but cannot participate. You can help choose who should represent your perspective on climate change policy. You will answer several questions about potential representatives."
+            "description": "Now imagine a citizens’ assembly formed to address <b>climate change policies</b> in your region. The goal is to ensure that people who do not directly participate are nevertheless represented by someone with a similar background and lived experiences.</br>\n\n In the following questions, you will be asked to choose which person would better represent you and people like you, based on the information provided about each person’s background, experiences, and situation. Please base your choice only on the attributes shown. There is no right or wrong answer - we are interested in your personal judgment."
         }
     ]
 
