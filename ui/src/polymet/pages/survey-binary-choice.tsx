@@ -118,10 +118,21 @@ export function SurveyBinaryChoice() {
   const totalQuestions = topic.pairwise_questions.length;
 
   // Calculate progress using the visible demographic count
-  const previousSessionsQuestions = surveyData.topics.slice(0, sessionIndex).reduce((acc, t) => acc + getTopicQuestionsCount(t), 0);
-  
-  const currentStep = visibleDemographicCount + previousSessionsQuestions + currentQuestionIndex + 1;
+  const previousSessionsQuestions = surveyData.topics
+    .slice(0, sessionIndex)
+    .reduce((acc, t) => acc + getTopicQuestionsCount(t), 0);
+
+  const previousPairwiseQuestionsCount = surveyData.topics
+    .slice(0, sessionIndex)
+    .reduce((acc, t) => acc + (t.pairwise_questions?.length || 0), 0);
+
+  const currentStep =
+    visibleDemographicCount + previousSessionsQuestions + currentQuestionIndex + 1;
   const totalSteps = getTotalQuestionsCount(surveyData, userCountry);
+
+  const getCandidateName = (index: number) => {
+    return `Candidate ${String.fromCharCode(65 + index)}`;
+  };
 
   const handleSelection = (candidateId: string) => {
     setSelectedChoice(candidateId);
@@ -185,6 +196,9 @@ export function SurveyBinaryChoice() {
               isSelected={selectedChoice === currentQuestion.candidate1.id}
               backgroundColor="#CDDAE680"
               onClick={() => handleSelection(currentQuestion.candidate1.id)}
+              displayName={getCandidateName(
+                (previousPairwiseQuestionsCount + currentQuestionIndex) * 2
+              )}
             />
 
             <BinaryChoiceCard
@@ -194,6 +208,9 @@ export function SurveyBinaryChoice() {
               isSelected={selectedChoice === currentQuestion.candidate2.id}
               backgroundColor="#E6D8CC80"
               onClick={() => handleSelection(currentQuestion.candidate2.id)}
+              displayName={getCandidateName(
+                (previousPairwiseQuestionsCount + currentQuestionIndex) * 2 + 1
+              )}
             />
           </div>
 

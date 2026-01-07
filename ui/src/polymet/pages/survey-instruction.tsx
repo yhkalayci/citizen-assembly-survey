@@ -143,29 +143,34 @@ export function SurveyInstruction() {
             <div className="bg-muted/50 border border-border rounded-lg p-4">
               <h3 className="font-semibold mb-2">What to Expect</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">1.</span>
-                  <span>Choose between two candidates (5 questions)</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">2.</span>
-                  <span>
-                    Rate individual candidates on a 5-point scale (5 questions)
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">3.</span>
-                  <span>
-                    Rank 5 candidates by dragging and dropping (3 questions)
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">4.</span>
-                  <span>
-                    Select the 5 most important demographic attributes (1
-                    question)
-                  </span>
-                </li>
+                {[
+                  {
+                    count: topic.pairwise_questions?.length || 0,
+                    text: "Choose between two candidates",
+                  },
+                  {
+                    count: topic.rating_questions?.length || 0,
+                    text: "Rate individual candidates on a 5-point scale",
+                  },
+                  {
+                    count: topic.ranking_questions?.length || 0,
+                    text: "Rank 5 candidates by dragging and dropping",
+                  },
+                  {
+                    count: topic.attribute_selection_questions?.length || 0,
+                    text: "Select the 5 most important demographic attributes",
+                  },
+                ]
+                  .filter((item) => item.count > 0)
+                  .map((item, index) => (
+                    <li key={index} className="flex items-start gap-2">
+                      <span className="text-primary mt-1">{index + 1}.</span>
+                      <span>
+                        {item.text} ({item.count} question
+                        {item.count !== 1 ? "s" : ""})
+                      </span>
+                    </li>
+                  ))}
               </ul>
             </div>
 
