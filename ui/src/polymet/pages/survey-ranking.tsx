@@ -256,13 +256,13 @@ export function SurveyRanking() {
             <div className="space-y-4">
               <div className="flex items-start gap-2">
                 <h2 className="text-2xl font-semibold flex-1">
-                  Based only on the information shown, please rank the people below by how well they would represent you and people like you in this citizens’ assembly. A rank of 1 means the person represents you best, and a rank of 5 means the person represents you least.
+                  Please rank the people below by how well they would represent you and people like you in this citizens’ assembly.
                 </h2>
                 <TextToSpeechButton text="Based only on the information shown, please rank the people below by how well they would represent you and people like you in this citizens’ assembly. A rank of 1 means the person represents you best, and a rank of 5 means the person represents you least." className="mt-1" />
               </div>
               <div className="bg-muted/50 border border-border rounded-lg p-4">
-                <p className="text-sm text-muted-foreground">
-                  Please rank the 5 candidates, with the most important at the top.
+                <p className="text text-muted-foreground">
+                  A rank of 1 means the person represents you best, and a rank of 5 means the person represents you least.
                 </p>
               </div>
             </div>
@@ -271,7 +271,7 @@ export function SurveyRanking() {
               attributes={filteredAttributes}
               userCountry = {userCountry}
               question="Which of the following candidates' point of view might be most important for the work of the Citizens' Assembly?"
-              instructions="Please rank the 5 candidates, with the most important at the top."
+              instructions="A rank of 1 means the person represents you best, and a rank of 5 means the person represents you least."
               initialRanking={responses.rankings?.[currentQuestion.id]}
               onRankingChange={handleRankingChange}
               showHeader={false}

@@ -108,6 +108,13 @@ export function SurveyWelcome() {
               </ul>
             </div>
 
+            <div className="bg-primary/5 rounded-lg p-4 text-sm text-muted-foreground flex gap-3 items-start mt-6">
+              <span className="text-xl shrink-0">🎁</span>
+              <p>
+                Complete the survey for a chance to win a $50 Amazon voucher. Ten winners will be selected via a prize draw.
+              </p>
+            </div>
+
             <div className="flex justify-center pt-4">
               <Button size="lg" className="px-8" onClick={handleStartSurvey} disabled={isLoading}>
                 {isLoading ? "Starting..." : "Start Survey"}

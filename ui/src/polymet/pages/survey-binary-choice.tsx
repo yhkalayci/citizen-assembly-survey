@@ -189,7 +189,7 @@ return (
             </p>
             <div className="flex items-start gap-2">
               <h2 className="text-2xl font-bold flex-1">
-                Based only on the information shown for the two people below, which person do you believe would better represent you and people like you in this citizens’ assembly?
+                Which person do you believe would better represent you and people like you in this citizens’ assembly?
               </h2>
               <TextToSpeechButton text="..." className="mt-1" />
             </div>
