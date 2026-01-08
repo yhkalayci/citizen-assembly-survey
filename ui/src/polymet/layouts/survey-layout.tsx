@@ -10,7 +10,7 @@ export function SurveyLayout({ children }: SurveyLayoutProps) {
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-50">
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
-            <h1 className="text-lg font-semibold">Citizen Assembly Survey</h1>
+            <h1 className="text-lg font-semibold">Citizens' Assembly Survey</h1>
             <div className="text-sm text-muted-foreground">
               Academic Research
             </div>
@@ -23,7 +23,7 @@ export function SurveyLayout({ children }: SurveyLayoutProps) {
       <footer className="border-t border-border mt-12">
         <div className="container mx-auto px-6 py-6">
           <div className="text-center text-sm text-muted-foreground">
-            <p>© 2024 Citizen Assembly Representation Research</p>
+            <p>© 2024 Citizens' Assembly Representation Research</p>
             <p className="mt-1">
               All responses are confidential and used for academic purposes only
             </p>

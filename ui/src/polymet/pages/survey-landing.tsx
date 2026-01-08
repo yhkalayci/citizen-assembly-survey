@@ -196,7 +196,7 @@ export function SurveyLanding() {
                 <p className="text-muted-foreground leading-relaxed">
                   All responses are completely anonymous.
                 </p>
-                <div className="pt-4 space-y-3">
+                {/* <div className="pt-4 space-y-3">
                   <div className="flex items-start gap-3">
                     <CheckCircle2Icon className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
 
@@ -236,7 +236,7 @@ export function SurveyLanding() {
                       </p>
                     </div>
                   </div>
-                </div>
+                </div> */}
               </div>
             </div>
           </div>
@@ -358,7 +358,7 @@ export function SurveyLanding() {
         </div> */}
 
         {/* Question Types */}
-        <div className="mb-20">
+        {/* <div className="mb-20">
           <div className="text-center mb-12">
             <div className="inline-flex items-center gap-3 mb-4">
               <ClipboardListIcon className="w-8 h-8 text-primary" />
@@ -369,10 +369,10 @@ export function SurveyLanding() {
               The survey uses multiple assessment methods to understand your
               representation preferences
             </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-            {/* Assessment Methods */}
+          </div> */}
+          {/* Assessment Methods */}
+          {/* <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            
             <div className="bg-card border border-border rounded-2xl p-8 space-y-6">
               <div className="space-y-4">
                 <h3 className="text-2xl font-semibold text-primary">
@@ -422,20 +422,20 @@ export function SurveyLanding() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </div> */}
 
               {/* Figure: Question Types */}
-              <div className="mt-6 rounded-xl overflow-hidden border border-border">
+              {/* <div className="mt-6 rounded-xl overflow-hidden border border-border">
                 <img
                   src="https://assets.polymet.ai/charming-plum-424707"
                   alt="Visual examples of assessment methods: Pairwise Comparison, Rating Scale, and Ranking"
                   className="w-full h-auto object-contain"
                 />
               </div>
-            </div>
+            </div> */}
 
             {/* Demographics & Topics */}
-            <div className="space-y-8">
+            {/* <div className="space-y-8">
               <div className="bg-card border border-border rounded-2xl p-8 space-y-4">
                 <h3 className="text-2xl font-semibold text-primary">
                   Demographic Questions
@@ -491,10 +491,10 @@ export function SurveyLanding() {
                     </p>
                   </div>
                 </div>
-              </div>
+              </div> 
             </div>
-          </div>
-        </div>
+          </div> 
+        </div> */}
 
         {/* Survey Info */}
         <div className="bg-gradient-to-br from-primary/10 via-primary/5 to-transparent border-2 border-primary/20 rounded-3xl p-10 mb-16">
@@ -503,7 +503,7 @@ export function SurveyLanding() {
               <div className="w-20 h-20 mx-auto mb-4 rounded-2xl bg-primary/10 flex items-center justify-center">
                 <span className="text-3xl">⏱️</span>
               </div>
-              <div className="text-4xl font-bold text-primary mb-2">15 min</div>
+              <div className="text-4xl font-bold text-primary mb-2">10 min</div>
               <div className="text-sm font-medium text-muted-foreground">
                 Estimated Time
               </div>
@@ -550,10 +550,10 @@ export function SurveyLanding() {
         {/* CTA */}
         <div className="text-center bg-card border border-border rounded-3xl p-12">
           <h3 className="text-2xl font-bold mb-4">Ready to Begin?</h3>
-          <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
+          {/*<p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
             Your participation helps advance our understanding of democratic
             representation in citizens' assemblies
-          </p>
+          </p>*/}
           <Link to="/welcome">
             <Button
               size="lg"

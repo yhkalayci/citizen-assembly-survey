@@ -11,6 +11,16 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { MailIcon, CheckCircle2Icon, SendIcon } from "lucide-react";
 import { submitContactMessage } from "@/lib/api";
 
@@ -20,30 +30,20 @@ export function Contact() {
     title: "",
     body: "",
   });
+  
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  
+  // Controls the visibility of the Yes/No dialog
+  const [showEmailWarning, setShowEmailWarning] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    // 1. Check if email is empty
-    if (!formData.email.trim()) {
-      const confirmMessage = 
-        "You are about to submit your message without providing an email address. " + 
-        "Providing an email is optional, but without one we will not be able to contact you. " +
-        "Do you wish to proceed without entering your email?";
-      
-      // 2. Show browser confirmation (Yes/No)
-      const proceed = window.confirm(confirmMessage);
-      
-      // 3. If user clicks "Cancel" (No), stop the submission
-      if (!proceed) {
-        return;
-      }
-    }
-
+  /**
+   * Actual API call logic. 
+   * This is called directly if email exists, 
+   * or called from the "Yes" button in the dialog.
+   */
+  const performSubmission = async () => {
     setIsSubmitting(true);
-
     try {
       await submitContactMessage({
         email: formData.email.trim() || undefined,
@@ -53,14 +53,30 @@ export function Contact() {
 
       setIsSubmitted(true);
 
+      // Reset form and success state after 5 seconds
       setTimeout(() => {
         setIsSubmitted(false);
         setFormData({ email: "", title: "", body: "" });
       }, 5000);
     } catch (error) {
-      console.error(error);
+      console.error("Submission error:", error);
     } finally {
       setIsSubmitting(false);
+      setShowEmailWarning(false);
+    }
+  };
+
+  /**
+   * Handle the initial form submission click.
+   * If email is missing, show the Yes/No dialog.
+   */
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!formData.email.trim()) {
+      setShowEmailWarning(true);
+    } else {
+      performSubmission();
     }
   };
 
@@ -76,6 +92,26 @@ export function Contact() {
   return (
     <div className="min-h-screen bg-background">
       <SiteNavigation />
+
+      {/* CUSTOM YES/NO ALERT DIALOG */}
+      <AlertDialog open={showEmailWarning} onOpenChange={setShowEmailWarning}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Submit without an email?</AlertDialogTitle>
+            <AlertDialogDescription>
+              You are about to submit your message without providing an email address.  Providing an email is optional, but without one we will not be able to contact you. Do you wish to proceed without entering your email?
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            {/* NO OPTION */}
+            <AlertDialogCancel>No, let me add it</AlertDialogCancel>
+            {/* YES OPTION */}
+            <AlertDialogAction onClick={performSubmission}>
+              Yes, send anyway
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <div className="container mx-auto px-4 py-12 max-w-4xl">
         <div className="mb-12 text-center">
@@ -100,7 +136,7 @@ export function Contact() {
           <CardContent>
             {!isSubmitted ? (
               <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Email Field - MODIFIED: Removed asterisk and 'required' attribute */}
+                {/* Email Field - Optional */}
                 <div className="space-y-2">
                   <Label htmlFor="email">
                     Email Address <span className="text-muted-foreground font-normal">(Optional)</span>
@@ -148,8 +184,7 @@ export function Contact() {
                     rows={8}
                     className="w-full resize-none"
                   />
-
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm text-muted-foreground text-right">
                     {formData.body.length} characters
                   </p>
                 </div>

@@ -14,6 +14,9 @@ export function SurveyInstruction() {
   const { surveyData, isLoading } = useSurvey();
   const currentSessionId = parseInt(sessionId || "1");
   const sessionIndex = currentSessionId - 1;
+  console.log(sessionId);
+  console.log(currentSessionId);
+  console.log(sessionIndex);
 
   // Determine loading/error state
   const isDataMissing = !surveyData || !surveyData.topics;

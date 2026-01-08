@@ -49,6 +49,7 @@ export function SurveyRanking() {
         const isUKAttr = name.includes("uk") || name.includes("united kingdom");
         const isAUAttr = name.includes("australia") || name.includes("au");
         const isOtherQuestion = name.includes("other")
+        const isCountryOfResidence = name.includes("country of residence")
   
         if (isUKAttr) return userCountry === "UK";
         if (isAUAttr) return userCountry === "Australia";
@@ -57,6 +58,10 @@ export function SurveyRanking() {
                userCountry !== "UK" && 
                userCountry !== "Australia";
         }
+
+        if (isCountryOfResidence){
+        return false;
+      }
         
         // Generic attributes (no country tag) are shown to everyone
         return true;

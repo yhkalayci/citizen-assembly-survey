@@ -22,7 +22,7 @@ def populate():
     # Topics
     topics_data = [
         {
-            "short_name": "General Citizen Assembly",
+            "short_name": "General Citizens' Assembly",
             "description": "Imagine a citizens’ assembly formed to deliberate to address <b>various local and regional issues</b>. The goal is to ensure that people who do not directly participate are nevertheless represented by someone with a similar background and lived experiences.</br>\n\n In the following questions, you will be asked to choose which person would better represent you and people like you, based on the information provided about each person’s background, experiences, and situation. Please base your choice only on the attributes shown. There is no right or wrong answer - we are interested in your personal judgment."
         },
         {
