@@ -52,6 +52,7 @@ export function SurveyBinaryChoice() {
       const isUKAttr = name.includes("uk") || name.includes("united kingdom");
       const isAUAttr = name.includes("australia") || name.includes("au");
       const isOtherQuestion = name.includes("other")
+      const isCountryOfResidence = name.includes("country of residence")
 
       if (isUKAttr) return userCountry === "UK";
       if (isAUAttr) return userCountry === "Australia";
@@ -59,6 +60,9 @@ export function SurveyBinaryChoice() {
       return userCountry !== null && 
              userCountry !== "UK" && 
              userCountry !== "Australia";
+      }
+      if (isCountryOfResidence){
+        return false;
       }
       
       // Generic attributes (no country tag) are shown to everyone
@@ -82,7 +86,7 @@ export function SurveyBinaryChoice() {
     };
   }, [surveyData, fixedPermutedAttributes]);
   // ---------------------------------------------------
-
+  const hasSelection = selectedChoice !== null;
   useEffect(() => {
     if (!currentQuestion) {
       setSelectedChoice(null);
@@ -168,7 +172,7 @@ export function SurveyBinaryChoice() {
     }
   };
 
-  return (
+return (
     <div className="space-y-6">
       <SurveyProgress currentStep={currentStep} totalSteps={totalSteps} />
 
@@ -184,43 +188,65 @@ export function SurveyBinaryChoice() {
               Question {currentQuestionIndex + 1} of {totalQuestions}
             </p>
             <div className="flex items-start gap-2">
-              {/* <h2 className="text-2xl font-bold flex-1">Which candidate do you think might be most appropriate to take your place in the citizens' assembly?</h2>
-              <TextToSpeechButton text="Which candidate do you think might be most appropriate to take your place in the citizens' assembly?" className="mt-1" /> */}
-              <h2 className="text-2xl font-bold flex-1">Based only on the information shown for the two people below, which person do you believe would better represent you and people like you in this citizens’ assembly?</h2>
-              <TextToSpeechButton text="Based only on the information shown for the two people below, which person do you believe would better represent you and people like you in this citizens’ assembly?" className="mt-1" />
+              <h2 className="text-2xl font-bold flex-1">
+                Based only on the information shown for the two people below, which person do you believe would better represent you and people like you in this citizens’ assembly?
+              </h2>
+              <TextToSpeechButton text="..." className="mt-1" />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <BinaryChoiceCard
-              candidate={currentQuestion.candidate1}
-              attributes={filteredAttributes} // Using filtered fields here
-              userCountry={userCountry}
-              isSelected={selectedChoice === currentQuestion.candidate1.id}
-              backgroundColor="#CDDAE6"
-              onClick={() => handleSelection(currentQuestion.candidate1.id)}
-              displayName={getCandidateName(
-                (previousPairwiseQuestionsCount + currentQuestionIndex) * 2
-              )}
-            />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+            {/* CANDIDATE 1 CONTAINER */}
+            <div 
+              className={`transition-all duration-500 ease-in-out transform ${
+                selectedChoice === currentQuestion.candidate1.id 
+                  ? "z-10 scale-[1.03] opacity-100 shadow-2xl ring-2 ring-primary rounded-xl" 
+                  : hasSelection 
+                    ? "opacity-40 grayscale-[0.6] scale-[0.97] blur-[0.5px]" 
+                    : "opacity-100"
+              }`}
+            >
+              <BinaryChoiceCard
+                candidate={currentQuestion.candidate1}
+                attributes={filteredAttributes}
+                userCountry={userCountry}
+                isSelected={selectedChoice === currentQuestion.candidate1.id}
+                backgroundColor="#CDDAE6"
+                onClick={() => handleSelection(currentQuestion.candidate1.id)}
+                displayName={getCandidateName(
+                  (previousPairwiseQuestionsCount + currentQuestionIndex) * 2
+                )}
+              />
+            </div>
 
-            <BinaryChoiceCard
-              candidate={currentQuestion.candidate2}
-              attributes={filteredAttributes} // Using filtered fields here
-              userCountry={userCountry}
-              isSelected={selectedChoice === currentQuestion.candidate2.id}
-              backgroundColor="#E6D8CC"
-              onClick={() => handleSelection(currentQuestion.candidate2.id)}
-              displayName={getCandidateName(
-                (previousPairwiseQuestionsCount + currentQuestionIndex) * 2 + 1
-              )}
-            />
+            {/* CANDIDATE 2 CONTAINER */}
+            <div 
+              className={`transition-all duration-500 ease-in-out transform ${
+                selectedChoice === currentQuestion.candidate2.id 
+                  ? "z-10 scale-[1.03] opacity-100 shadow-2xl ring-2 ring-primary rounded-xl" 
+                  : hasSelection 
+                    ? "opacity-40 grayscale-[0.6] scale-[0.97] blur-[0.5px]" 
+                    : "opacity-100"
+              }`}
+            >
+              <BinaryChoiceCard
+                candidate={currentQuestion.candidate2}
+                attributes={filteredAttributes}
+                userCountry={userCountry}
+                isSelected={selectedChoice === currentQuestion.candidate2.id}
+                backgroundColor="#E6D8CC"
+                onClick={() => handleSelection(currentQuestion.candidate2.id)}
+                displayName={getCandidateName(
+                  (previousPairwiseQuestionsCount + currentQuestionIndex) * 2 + 1
+                )}
+              />
+            </div>
           </div>
 
           <div className="space-y-3 pt-4">
             {!selectedChoice && (
-              <p className="text-sm text-muted-foreground text-center">
-                Please select one candidate to continue
+              <p className="text-sm text-primary font-medium text-center animate-pulse">
+                Please select one person to continue
               </p>
             )}
             <div className="flex items-center justify-between">
@@ -228,7 +254,12 @@ export function SurveyBinaryChoice() {
                 <ChevronLeftIcon className="w-4 h-4 mr-2" />
                 Back
               </Button>
-              <Button size="lg" disabled={!selectedChoice} onClick={handleNext}>
+              <Button 
+                size="lg" 
+                disabled={!selectedChoice} 
+                onClick={handleNext}
+                className="transition-all duration-300 px-10"
+              >
                 Next
                 <ChevronRightIcon className="w-4 h-4 ml-2" />
               </Button>

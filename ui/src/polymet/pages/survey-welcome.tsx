@@ -11,7 +11,7 @@ export function SurveyWelcome() {
 
   // Static metadata for welcome page (could also be fetched if needed)
   const title = "Citizens' Assemblies Representation Survey";
-  const estimatedTime = "15 minutes";
+  const estimatedTime = "10 minutes";
   const totalQuestions = "Variable"; // or fetch count
   // const description = "This survey examines how citizens prefer to be represented in citizen assembly panels based on demographic characteristics.";
   const description = "This survey examines how citizens prefer to be represented in citizens’ assembly panels based on demographic characteristics. All responses are anonymous and will not be published or used for research; they are intended solely to guide the initial stages of a research project and to inform the design of future ethics modules and course materials.";

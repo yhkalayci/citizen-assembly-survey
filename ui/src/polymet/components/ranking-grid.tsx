@@ -159,7 +159,7 @@ export function RankingGrid({
               ${dragOverIndex === index && draggedIndex !== index ? "border-t-2 border-primary pt-2" : ""}
             `}
           >
-            <div className="text-xl font-bold w-6 text-center text-muted-foreground select-none">
+            <div className="text-3xl font-black w-8 text-center text-black select-none">
               {index + 1}
             </div>
             <div
