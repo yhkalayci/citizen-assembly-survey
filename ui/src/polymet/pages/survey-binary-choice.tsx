@@ -179,6 +179,7 @@ return (
       <ScenarioSummary 
         title={topic.short_name} 
         summary={stripHtml(topic.description || "").substring(0, 100) + "..."} 
+        fullDescription={topic.description || ""}
       />
 
       <SurveyCard className="p-8">

@@ -9,7 +9,7 @@ import {
   DownloadIcon,
   FileJsonIcon,
 } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import {
   collectSurveyResponses,
   submitSurveyData,
@@ -21,15 +21,18 @@ import { enterLottery } from "@/lib/api";
 
 export function SurveyComplete() {
   const navigate = useNavigate();
-  const { surveyData, isLoading, isCompleted, browserId } = useSurvey();
-  const [submitted, setSubmitted] = useState(isCompleted);
+  const location = useLocation();
+  const { surveyData, isLoading, isCompleted, browserId, setCompleted } = useSurvey();
+  const [submitted, setSubmitted] = useState(isCompleted || location.state?.justSubmitted);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Lottery state
   const [lotteryEmail, setLotteryEmail] = useState("");
   const [lotteryCountry, setLotteryCountry] = useState("");
   const [isLotterySubmitting, setIsLotterySubmitting] = useState(false);
-  const [lotterySubmitted, setLotterySubmitted] = useState(false);
+  const [lotterySubmitted, setLotterySubmitted] = useState(() => {
+    return localStorage.getItem("lottery_joined") === "true";
+  });
 
   const submission = useMemo(() => {
     if (isCompleted) return null;
@@ -64,6 +67,7 @@ export function SurveyComplete() {
       // Clear local storage after successful submission
       clearSurveyData();
       setSubmitted(true);
+      setCompleted(true);
     } catch (error) {
       console.error("Submission error:", error);
       alert(
@@ -86,6 +90,7 @@ export function SurveyComplete() {
     setIsLotterySubmitting(true);
     try {
         await enterLottery(lotteryEmail, lotteryCountry, browserId);
+        localStorage.setItem("lottery_joined", "true");
         setLotterySubmitted(true);
     } catch (error) {
         console.error("Lottery submission error:", error);
@@ -284,7 +289,7 @@ export function SurveyComplete() {
                 </p>
               </div>
 
-              <div className="bg-muted/50 border border-border rounded-lg p-6 max-w-xl mx-auto">
+              {/* <div className="bg-muted/50 border border-border rounded-lg p-6 max-w-xl mx-auto">
                 <h3 className="font-semibold mb-2">What Happens Next?</h3>
                 <p className="text-sm text-muted-foreground">
                   Your responses will be analyzed as part of our academic
@@ -292,7 +297,7 @@ export function SurveyComplete() {
                   assemblies. All data is anonymized and will be used solely for
                   research purposes.
                 </p>
-              </div>
+              </div> */}
 
               {/* Lottery Section */}
               <div className="bg-primary/5 border border-primary/20 rounded-lg p-6 max-w-xl mx-auto text-left">

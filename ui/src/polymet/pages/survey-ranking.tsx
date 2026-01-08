@@ -9,6 +9,22 @@ import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
 import { useSurvey } from "@/context/survey-context";
 import { getTotalQuestionsCount, getTopicQuestionsCount } from "@/lib/survey-utils";
 import { stripHtml } from "@/lib/utils";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { CheckCircle2Icon } from "lucide-react";
+import {
+  collectSurveyResponses,
+  submitSurveyData,
+  clearSurveyData,
+} from "@/polymet/data/submission-utils";
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 
@@ -22,6 +38,9 @@ export function SurveyRanking() {
   const currentSessionId = parseInt(sessionId || "1");
   const currentQuestionIndex = parseInt(questionIndex || "0");
   const sessionIndex = currentSessionId - 1;
+
+  const [showCompleteWarning, setShowCompleteWarning] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const { filteredAttributes, userCountry, visibleDemographicCount } = useMemo(() => {
       if (!surveyData || !fixedPermutedAttributes) {
@@ -165,9 +184,47 @@ export function SurveyRanking() {
     }));
   };
 
+  const isLastStep = useMemo(() => {
+    if (!topic || !surveyData || !surveyData.topics) return false;
+    
+    const isLastQuestionInTopic = currentQuestionIndex === (topic.ranking_questions?.length || 0) - 1;
+    const hasAttributeSelection = (topic.attribute_selection_questions?.length || 0) > 0;
+    const nextSession = surveyData.topics[currentSessionId - 1 + 1];
+
+    return isLastQuestionInTopic && !hasAttributeSelection && !nextSession;
+  }, [topic, currentQuestionIndex, surveyData, currentSessionId]);
+
+  const performSubmission = async () => {
+    if (!surveyData) return;
+    setIsSubmitting(true);
+    
+    try {
+      const submission = collectSurveyResponses(surveyData);
+      if (submission) {
+        await submitSurveyData(submission);
+        clearSurveyData();
+        navigate("/complete", { state: { justSubmitted: true } });
+      } else {
+         console.error("Failed to collect submission data");
+         navigate("/complete");
+      }
+    } catch (error) {
+      console.error("Submission error:", error);
+      alert("There was an error submitting your survey. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+      setShowCompleteWarning(false);
+    }
+  };
+
   const handleNext = () => {
     if (!hasRanking) return;
-    navigate(getNextRoute());
+    
+    if (isLastStep) {
+      setShowCompleteWarning(true);
+    } else {
+      navigate(getNextRoute());
+    }
   };
 
   const handleBack = () => {
@@ -244,11 +301,32 @@ export function SurveyRanking() {
   return (
     <div className="min-h-screen p-6">
       <div className="w-full max-w-6xl mx-auto space-y-6">
+        <AlertDialog open={showCompleteWarning} onOpenChange={setShowCompleteWarning}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Complete Survey?</AlertDialogTitle>
+              <AlertDialogDescription>
+                You are about to complete the survey you can not edit anymore.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Review</AlertDialogCancel>
+              <AlertDialogAction onClick={(e) => {
+                e.preventDefault();
+                performSubmission();
+              }}>
+                {isSubmitting ? "Completing..." : "Complete"}
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+
         <SurveyProgress currentStep={currentStep} totalSteps={totalSteps} />
 
         <ScenarioSummary
           title={topic.short_name}
           summary={stripHtml(topic.description || "").substring(0, 100) + "..."}
+          fullDescription={topic.description || ""}
         />
 
         <SurveyCard className="p-8">
@@ -292,7 +370,14 @@ export function SurveyRanking() {
                   size="lg"
                   onClick={handleNext}
                 >
-                  Next
+                  {isLastStep ? (
+                    <>
+                      Complete
+                      <CheckCircle2Icon className="w-4 h-4 ml-2" />
+                    </>
+                  ) : (
+                    "Next"
+                  )}
                 </Button>
               </div>
             </div>

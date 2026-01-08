@@ -16,6 +16,7 @@ interface SurveyContextType {
   isCompleted: boolean;
   startSurvey: () => Promise<void>;
   saveDemographics: (demographicInfo: any) => Promise<void>;
+  setCompleted: (value: boolean) => void;
 }
 
 const SurveyContext = createContext<SurveyContextType | undefined>(undefined);
@@ -102,6 +103,10 @@ export function SurveyProvider({ children }: { children: ReactNode }) {
       if (shouldUseLocal && storedDataStr) {
           // Use local data (resume)
           setSurveyData(JSON.parse(storedDataStr));
+          // Ensure completion state is synced if we're using local data
+          if (localStorage.getItem(COMPLETION_KEY) === "true") {
+            setIsCompleted(true);
+          }
       } else {
           // Use backend data (start fresh or resume from backend state)
           // Completely remove local storage data as requested, preserving only browser ID
@@ -168,6 +173,7 @@ export function SurveyProvider({ children }: { children: ReactNode }) {
     startSurvey,
     saveDemographics,
     fixedPermutedAttributes,
+    setCompleted: setIsCompleted,
   }), [
     surveyData,
     browserId,

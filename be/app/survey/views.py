@@ -360,6 +360,9 @@ class LotteryParticipationView(APIView):
         except Surveyer.DoesNotExist:
              return Response({"error": "Surveyer not found"}, status=status.HTTP_404_NOT_FOUND)
 
+        if LotteryParticipant.objects.filter(surveyer=surveyer).exists():
+            return Response({"status": "success"}, status=status.HTTP_200_OK)
+
         serializer = LotteryParticipantSerializer(data=request.data)
         if serializer.is_valid():
             serializer.save(surveyer=surveyer)
