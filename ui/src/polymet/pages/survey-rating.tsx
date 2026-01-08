@@ -72,9 +72,25 @@ export function SurveyRating() {
       );
       const countryId = countryQ?.id;
       const userCountry = countryId ? demographics[countryId] : null;
+
+      // Get valid attributes for this topic
+      let validTopicAttributes: string[] = [];
+      if (topic) {
+          const sampleCandidate = topic.pairwise_questions?.[0]?.candidate1 
+                               || topic.rating_questions?.[0]?.candidate
+                               || topic.ranking_questions?.[0]?.candidates?.[0];
+          if (sampleCandidate) {
+              validTopicAttributes = Object.keys(sampleCandidate);
+          }
+      }
   
       // 2. Filter attributes (Fields) based on country tags in attr.name
       const filtered = fixedPermutedAttributes.filter(attr => {
+        // Check if attribute belongs to the current topic's candidates
+        if (validTopicAttributes.length > 0 && !validTopicAttributes.includes(attr)) {
+            return false;
+        }
+
         const name = attr.toLowerCase();
         const isUKAttr = name.includes("uk") || name.includes("united kingdom");
         const isAUAttr = name.includes("australia") || name.includes("au");
@@ -107,7 +123,7 @@ export function SurveyRating() {
         userCountry: userCountry,
         visibleDemographicCount: visibleDemographics.length 
       };
-    }, [surveyData, fixedPermutedAttributes]);
+    }, [surveyData, fixedPermutedAttributes, topic]);
   
   useEffect(() => {
     if (!currentQuestion) {

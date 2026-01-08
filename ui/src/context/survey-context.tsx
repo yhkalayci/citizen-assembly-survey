@@ -29,14 +29,28 @@ export function SurveyProvider({ children }: { children: ReactNode }) {
   const [isCompleted, setIsCompleted] = useState(false);
 
   const masterAttributes = useMemo(() => {
-    const firstTopic = surveyData?.topics?.[0];
-    const firstQuestion = firstTopic?.pairwise_questions?.[0];
+    if (!surveyData?.topics) return [];
     
-    // Safely extract the keys from the candidate object (excluding 'id')
-    if (firstQuestion && firstQuestion.candidate1) {
-      return Object.keys(firstQuestion.candidate1).filter(k => k !== 'id');
-    }
-    return [];
+    const allKeys = new Set<string>();
+    
+    surveyData.topics.forEach(topic => {
+        // Pairwise
+        topic.pairwise_questions?.forEach(q => {
+             if (q.candidate1) Object.keys(q.candidate1).forEach(k => k !== 'id' && allKeys.add(k));
+        });
+        // Rating
+        topic.rating_questions?.forEach(q => {
+             if (q.candidate) Object.keys(q.candidate).forEach(k => k !== 'id' && allKeys.add(k));
+        });
+        // Ranking
+        topic.ranking_questions?.forEach(q => {
+             q.candidates?.forEach(c => {
+                 Object.keys(c).forEach(k => k !== 'id' && allKeys.add(k));
+             });
+        });
+    });
+    
+    return Array.from(allKeys);
   }, [surveyData]); 
 
   // 2. --- GENERATE FIXED PERMUTATION (USING THE HOOK) ---

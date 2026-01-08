@@ -113,6 +113,12 @@ def populate():
             "name": "Political-UK",
             "question": "Generally speaking, which of the following political parties do you feel most closely aligns with your views?",
             "options":["Conservative", "Green", "Labour", "Liberal Democrat", "Plaid Cymru", "Reform", "Scottish National Party", "Other/ None of the above"]
+        },
+        {
+            "name": "Climate Concern Level",
+            "question": "How concerned, if at all, are you about climate change, sometimes referred to as ‘global warming’?",
+            "options": ["Very Concerned", "Fairly Concerned", "Not Very Concerned", "Not at all"],
+            "topic": topics.get("Climate Change Policy Citizens' Assembly")
         }
     ]
 
@@ -120,33 +126,10 @@ def populate():
         attr = Attributes.objects.create(
             name=a_data["name"],
             question=a_data["question"],
-            options=a_data["options"]
+            options=a_data["options"],
+            topic=a_data.get("topic")
         )
         print(f"Created attribute: {attr.name}")
-
-    # Attribute Selection Options (20 items)
-    attr_selection_options = [
-        "Age",
-        "Gender",
-        "Living Area (Urban/Rural)",
-        "Education Level",
-        "Income Level",
-        "Employment Status",
-        "Marital Status",
-        "Parental Status",
-        "Race/Ethnicity",
-        "Religion",
-        "Political Affiliation",
-        "Home Ownership",
-        "Length of Residency",
-        "Military Service",
-        "Disability Status",
-        "Primary Language",
-        "Immigration Status",
-        "Occupation Type",
-        "Community Involvement",
-        "Environmental Concerns",
-    ]
 
     for topic_name, topic in topics.items():
         # Create Attribute Selection Question (1 time)
@@ -187,3 +170,6 @@ def populate():
         print(f"Configured ranking questions (3x) for {topic.short_name}")
 
     print("Data population complete.")
+
+if __name__ == '__main__':
+    populate()

@@ -41,6 +41,7 @@ export function SurveyRanking() {
 
   const [showCompleteWarning, setShowCompleteWarning] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const topic = surveyData?.topics?.[sessionIndex];
 
   const { filteredAttributes, userCountry, visibleDemographicCount } = useMemo(() => {
       if (!surveyData || !fixedPermutedAttributes) {
@@ -61,9 +62,25 @@ export function SurveyRanking() {
       );
       const countryId = countryQ?.id;
       const userCountry = countryId ? demographics[countryId] : null;
+
+      // Get valid attributes for this topic
+      let validTopicAttributes: string[] = [];
+      if (topic) {
+          const sampleCandidate = topic.pairwise_questions?.[0]?.candidate1 
+                               || topic.rating_questions?.[0]?.candidate
+                               || topic.ranking_questions?.[0]?.candidates?.[0];
+          if (sampleCandidate) {
+              validTopicAttributes = Object.keys(sampleCandidate);
+          }
+      }
   
       // 2. Filter attributes (Fields) based on country tags in attr.name
       const filtered = fixedPermutedAttributes.filter(attr => {
+        // Check if attribute belongs to the current topic's candidates
+        if (validTopicAttributes.length > 0 && !validTopicAttributes.includes(attr)) {
+            return false;
+        }
+
         const name = attr.toLowerCase();
         const isUKAttr = name.includes("uk") || name.includes("united kingdom");
         const isAUAttr = name.includes("australia") || name.includes("au");
@@ -101,7 +118,7 @@ export function SurveyRanking() {
         userCountry: userCountry,
         visibleDemographicCount: visibleDemographics.length 
       };
-    }, [surveyData, fixedPermutedAttributes]);
+    }, [surveyData, fixedPermutedAttributes, topic]);
 
   const [responses, setResponses] = useState<any>(() => {
     const saved = localStorage.getItem(ANSWERS_KEY);
@@ -126,7 +143,6 @@ export function SurveyRanking() {
     []
   );
     
-  const topic = surveyData?.topics?.[sessionIndex];
   const currentQuestion = topic?.ranking_questions?.[currentQuestionIndex];
   const candidates = currentQuestion?.candidates || [];
   

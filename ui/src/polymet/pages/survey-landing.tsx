@@ -15,6 +15,13 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 import { SiteNavigation } from "@/polymet/components/site-navigation";
 import heroImg from "@/assets/heroimg.png";
 
@@ -75,7 +82,8 @@ export function SurveyLanding() {
           </div>
 
           <div className="bg-card border border-border rounded-2xl p-8">
-            <div className="grid grid-cols-5 gap-8 items-center">
+            {/* Desktop View */}
+            <div className="hidden md:grid grid-cols-5 gap-8 items-center">
               {/* Empty Space */}
               <div></div>
 
@@ -102,6 +110,34 @@ export function SurveyLanding() {
 
               {/* Empty Space */}
               <div></div>
+            </div>
+
+            {/* Mobile View */}
+            <div className="md:hidden flex justify-center items-center py-4">
+              <Carousel className="w-full max-w-[240px]">
+                <CarouselContent>
+                  <CarouselItem>
+                    <div className="flex items-center justify-center p-4">
+                      <img
+                        src="https://assets.polymet.ai/miniature-coffee-818336"
+                        alt="USC - University of Southern California"
+                        className="h-[100px] w-auto object-contain"
+                      />
+                    </div>
+                  </CarouselItem>
+                  <CarouselItem>
+                    <div className="flex items-center justify-center p-4">
+                      <img
+                        src="https://assets.polymet.ai/scornful-pink-998888"
+                        alt="Sortition Foundation"
+                        className="h-[110px] w-auto object-contain"
+                      />
+                    </div>
+                  </CarouselItem>
+                </CarouselContent>
+                <CarouselPrevious />
+                <CarouselNext />
+              </Carousel>
             </div>
           </div>
         </div>

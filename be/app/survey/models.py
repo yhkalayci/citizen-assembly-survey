@@ -23,6 +23,7 @@ class Attributes(models.Model):
     name = models.CharField(max_length=255)
     description = models.TextField(null=True, blank=True)
     question = models.CharField(max_length=1024)
+    topic = models.ForeignKey(Topic, on_delete=models.SET_NULL, null=True, blank=True)
     options = models.JSONField() # list of possible values
 
     def __str__(self):
