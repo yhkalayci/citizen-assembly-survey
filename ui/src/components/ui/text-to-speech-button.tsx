@@ -23,14 +23,53 @@ export function TextToSpeechButton({
   useEffect(() => {
     const loadVoices = () => {
       const voices = window.speechSynthesis.getVoices();
-      
-      // Try to find a high-quality English voice
-      // Priority: Google -> Premium/Enhanced/Natural -> Default English
-      const bestVoice = 
-        voices.find(v => v.name.includes("Google") && v.lang.startsWith("en")) ||
-        voices.find(v => (v.name.includes("Premium") || v.name.includes("Enhanced") || v.name.includes("Natural")) && v.lang.startsWith("en")) ||
-        voices.find(v => v.lang.startsWith("en-US")) ||
-        voices.find(v => v.lang.startsWith("en"));
+      if (voices.length === 0) return;
+
+      // Helper to find voice by criteria
+      const findVoice = (predicate: (v: SpeechSynthesisVoice) => boolean) =>
+        voices.find(predicate);
+
+      const isEnglish = (v: SpeechSynthesisVoice) => v.lang.startsWith("en");
+      const isUSEnglish = (v: SpeechSynthesisVoice) => v.lang.startsWith("en-US");
+
+      // Browser-specific best voices (in priority order)
+      const voicePriorities = [
+        // Safari (macOS/iOS) - Apple Neural/Premium voices
+        (v: SpeechSynthesisVoice) => v.name === "Samantha" && isEnglish(v),
+        (v: SpeechSynthesisVoice) => v.name === "Alex" && isEnglish(v),
+        (v: SpeechSynthesisVoice) => v.name === "Karen" && isEnglish(v),
+        (v: SpeechSynthesisVoice) => v.name === "Daniel" && isEnglish(v),
+        (v: SpeechSynthesisVoice) => v.name === "Moira" && isEnglish(v),
+        (v: SpeechSynthesisVoice) => v.name === "Tessa" && isEnglish(v),
+
+        // Chrome - Google voices
+        (v: SpeechSynthesisVoice) => v.name.includes("Google US English"),
+        (v: SpeechSynthesisVoice) => v.name.includes("Google UK English"),
+        (v: SpeechSynthesisVoice) => v.name.includes("Google") && isEnglish(v),
+
+        // Windows (Edge/Firefox) - Microsoft voices
+        (v: SpeechSynthesisVoice) => v.name.includes("Microsoft Zira") && isEnglish(v),
+        (v: SpeechSynthesisVoice) => v.name.includes("Microsoft David") && isEnglish(v),
+        (v: SpeechSynthesisVoice) => v.name.includes("Microsoft") && isEnglish(v),
+
+        // Generic premium/enhanced voices
+        (v: SpeechSynthesisVoice) =>
+          (v.name.includes("Premium") ||
+            v.name.includes("Enhanced") ||
+            v.name.includes("Natural")) &&
+          isEnglish(v),
+
+        // Fallback to any US English, then any English
+        (v: SpeechSynthesisVoice) => isUSEnglish(v),
+        (v: SpeechSynthesisVoice) => isEnglish(v),
+      ];
+
+      // Find the first matching voice from priority list
+      let bestVoice: SpeechSynthesisVoice | undefined;
+      for (const predicate of voicePriorities) {
+        bestVoice = findVoice(predicate);
+        if (bestVoice) break;
+      }
 
       if (bestVoice) {
         setPreferredVoice(bestVoice);
@@ -38,11 +77,11 @@ export function TextToSpeechButton({
     };
 
     loadVoices();
-    
-    // Chrome loads voices asynchronously
+
+    // Voices load asynchronously in Chrome/Firefox
+    // Safari may have them immediately, but this handles all cases
     window.speechSynthesis.onvoiceschanged = loadVoices;
 
-    // Cleanup on unmount
     return () => {
       window.speechSynthesis.onvoiceschanged = null;
       if (isSpeaking) {

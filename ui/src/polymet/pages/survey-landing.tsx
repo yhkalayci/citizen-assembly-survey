@@ -120,18 +120,15 @@ export function SurveyLanding() {
                   </h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Citizens' assemblies are deliberative democratic processes where
-                  a group of randomly selected citizens come together to learn
-                  about, discuss, and make recommendations on specific policy
-                  issues.
+                  Citizens’ assemblies are a way for everyday people to take part directly in important public decisions.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  Unlike traditional representative democracy, citizens'
-                  assemblies aim to create a microcosm of the broader
-                  population, ensuring diverse perspectives are heard in
-                  policy-making processes.
+                  In a citizens’ assembly, a group of people is chosen at random from the community. They are not politicians or experts. They are people like us - shopkeepers, teachers, carers, tradespeople, doctors, students, friends, and family members - who come together to tackle a shared problem.
                 </p>
-                <div className="pt-4 space-y-3">
+                <p className="text-muted-foreground leading-relaxed">
+                  The idea is simple: if decisions affect everyone, then every perspective should be represented. This means that even people who do not take part directly can still be represented by someone with a similar background and lived experiences.
+                </p>
+                {/* <div className="pt-4 space-y-3">
                   <div className="flex items-start gap-3">
                     <CheckCircle2Icon className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
 
@@ -168,7 +165,7 @@ export function SurveyLanding() {
                       </p>
                     </div>
                   </div>
-                </div>
+                </div> */}
               </div>
             </div>
 
@@ -181,17 +178,18 @@ export function SurveyLanding() {
                   <h2 className="text-3xl font-bold">Survey Objective</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  This study aims to understand how people perceive representativeness in 
-                  citizens’ assemblies and how different demographic features shape these 
-                  perceptions. By examining how individuals assess potential representatives 
-                  based on limited information, we seek to gain insight into which characteristics 
-                  people consider most relevant for feeling represented.
+                  The goal of this study is to understand how people think about representation 
+                  in citizens’ assemblies. In particular, we seek to gain insight into which aspects 
+                  of a person’s background—such as age, gender, or other demographic characteristics—people 
+                  find most important for feeling well represented in a citizens’ assembly.
+
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  To do this, we will first ask a few questions about your demographic background. 
-                  You will then be presented with 16 questions in which you will be asked to choose 
-                  which person would better represent you and people like you, based on the 
-                  information provided about their background, experiences, and situation.
+                  To do this, we will first ask a few questions about your background. 
+                  You will then see 16 questions where you will be asked to choose which person would 
+                  better represent you and people like you, based only on the information shown about 
+                  each person’s background, experiences, and situation.
+
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
                   All responses are completely anonymous.
