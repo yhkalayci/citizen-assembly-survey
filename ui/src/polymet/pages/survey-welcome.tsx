@@ -12,10 +12,8 @@ export function SurveyWelcome() {
   // Static metadata for welcome page (could also be fetched if needed)
   const title = "Citizens' Assemblies Representation Survey";
   const estimatedTime = "10 minutes";
-  const totalQuestions = "23"; // or fetch count
-  // const description = "This survey examines how citizens prefer to be represented in citizen assembly panels based on demographic characteristics.";
-  // const description = "This survey examines how citizens prefer to be represented in citizens’ assembly panels based on demographic characteristics. All responses are anonymous and will not be published or used for research; they are intended solely to guide the initial stages of a research project and to inform the design of future ethics modules and course materials.";
-  const description = "The goal of this study is to understand how people think about representation in citizens’ assemblies. In particular, we seek to gain insight into which aspects of a person’s background—such as age, gender, or other demographic characteristics—people find most important for feeling well represented in a citizens’ assembly.</br>To do this, we will first ask a few questions about your background. You will then see 16 questions where you will be asked to choose which person would better represent you and people like you, based only on the information shown about each person’s background, experiences, and situation.</br>All responses are completely anonymous."
+  const totalQuestions = "22"; // or fetch count
+  const descriptionText = "The goal of this study is to understand how people think about representation in citizens’ assemblies. In particular, we seek to gain insight into which aspects of a person’s background people find most important for feeling well represented in a citizens’ assembly. We will first ask a few questions about your background. You will then be asked to choose which person would better represent you and people like you, based only on the information shown about each person’s background, experiences, and situation, for two different citizens’ assemblies: The first assembly will address various issues. The second assembly will focus specifically on climate change. All responses are completely anonymous.";
 
   const handleStartSurvey = async () => {
     await startSurvey();
@@ -28,12 +26,29 @@ export function SurveyWelcome() {
         <div className="text-center space-y-3">
           <div className="flex items-center justify-center gap-2">
             <h1 className="text-4xl font-bold tracking-tight">{title}</h1>
-            <TextToSpeechButton text={`${title}. ${description.replace(/<\/?[^>]+(>|$)/g, "")}`} />
+            <TextToSpeechButton text={`${title}. ${descriptionText}`} />
           </div>
-          <p 
-            className="text-lg text-muted-foreground max-w-2xl mx-auto text-left"
-            dangerouslySetInnerHTML={{ __html: description }}
-          />
+          <div className="text-lg text-muted-foreground max-w-2xl mx-auto text-left space-y-4">
+            <p>
+              The goal of this study is to understand how people think about representation in citizens’ assemblies. In particular, we seek to gain insight into which aspects of a person’s background people find most important for feeling well represented in a citizens’ assembly.
+            </p>
+            <p>
+              We will first ask a few questions about your background. You will then be asked to choose which person would better represent you and people like you, based only on the information shown about each person’s background, experiences, and situation, for two different citizens’ assemblies:
+            </p>
+            <ol className="list-decimal ml-6 space-y-2">
+              <li>
+                The first assembly will address{" "}
+                <span className="text-[#7f1425]">various issues</span>.
+              </li>
+              <li>
+                The second assembly will focus specifically on{" "}
+                <span className="text-[#7f1425]">climate change</span>.
+              </li>
+            </ol>
+            <p>
+              All responses are completely anonymous.
+            </p>
+          </div>
         </div>
 
         <SurveyCard className="p-8">
@@ -76,7 +91,7 @@ export function SurveyWelcome() {
               </div> */}
             </div>
 
-            <div className="border-t border-border pt-6">
+            {/* <div className="border-t border-border pt-6">
               <h3 className="font-semibold mb-3">What to Expect</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li className="flex items-start gap-2">
@@ -98,15 +113,8 @@ export function SurveyWelcome() {
                     Your responses will be saved automatically as you progress
                   </span>
                 </li>
-                {/* <li className="flex items-start gap-2">
-                  <span className="text-primary mt-1">•</span>
-                  <span>
-                    All data is stored locally and used only for research
-                    purposes
-                  </span>
-                </li> */}
               </ul>
-            </div>
+            </div> */}
 
             <div className="bg-primary/5 rounded-lg p-4 text-sm text-muted-foreground flex gap-3 items-start mt-6">
               <span className="text-xl shrink-0">🎁</span>
