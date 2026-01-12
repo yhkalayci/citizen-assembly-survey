@@ -46,7 +46,7 @@ export function SurveyLanding() {
               Citizens' Assemblies Representation Survey
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground">
-              Help us understand how people perceive representativeness in citizens’ assemblies based on demographic features.
+              Help us understand how people think about representation in citizens’ assemblies.
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <Link to="/welcome">
