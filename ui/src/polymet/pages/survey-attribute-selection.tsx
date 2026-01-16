@@ -227,11 +227,11 @@ export function SurveyAttributeSelection() {
           <AlertDialogHeader>
             <AlertDialogTitle>Complete Survey?</AlertDialogTitle>
             <AlertDialogDescription>
-              You are about to complete the survey you can not edit anymore.
+              You are about to complete the survey, you can not edit anymore.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Review</AlertDialogCancel>
+            <AlertDialogCancel>Go Back</AlertDialogCancel>
             <AlertDialogAction onClick={(e) => {
               e.preventDefault();
               performSubmission();
@@ -291,7 +291,7 @@ export function SurveyAttributeSelection() {
               >
                 {isLastStep ? (
                   <>
-                    Complete
+                    Finish Survey
                     <CheckCircle2Icon className="w-4 h-4 ml-2" />
                   </>
                 ) : (

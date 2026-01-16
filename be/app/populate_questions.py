@@ -57,7 +57,7 @@ def populate():
         {
             "name": "Age Group",
             "question": "What is your age group?",
-            "options": ["18-29", "30-44", "45-59", "60-74", "75+"]
+            "options": ["16-29", "30-44", "45-60", "60+"]
         },
         {
             "name": "Gender",
@@ -76,18 +76,18 @@ def populate():
         },
         {
             "name": "Ethnicity-UK",
-            "question": "With which ethnic identity do you most strongly align?",
+            "question": "Which of the following best describes your ethnic background?",
             "options": ["Asian", "Black", "Mixed or Multiple Race", "White", "Other"]
         },
         {
             "name": "Ethnicity-Australia",
-            "question": "With which ethnic identity do you most strongly align?",
+            "question": "Which of the following best describes your ethnic background?",
             "options": ["Asian", "Black", "Indigenous Australian", "Mixed or Multiple Race", "White", "Other"]
         },
         {
             "name": "Ethnicity-Other",
-            "question": "With which ethnic identity do you most strongly align?",
-            "options": ["Asian", "Hispanic or Latino", "Mixed or Multiple Race", "Native American", "White", "Other"]
+            "question": "Which of the following best describes your ethnic background?",
+            "options": ["Asian", "Black", "Mixed or Multiple Race", "White", "Other"]
         },
         {
             "name": "Residence-Other",
@@ -106,19 +106,24 @@ def populate():
             "options": ["ACT","New South Wales", "Northern Territory", "Queensland", "South Australia", "Tasmania", "Victoria", "Western Australia"]
         },
         {
+            "name": "Area of Living",
+            "question": "Which of the following best describes the area you live in?",
+            "options": ["Urban - city or dense metropolitan area", "Suburban - town or residential area near a city", "Rural -  village, countryside, or sparsely populated area"]
+        },
+        {
             "name": "Education-Other",
-            "question": "What is your highest level of education?",
-            "options": ["No qualifications", "High school", "Some college", "Bachelor's degree", "Postgraduate degree"]
+            "question": "What is the highest level of education you have completed?",
+            "options": ["No qualifications", "Less than High School", "High School Graduate (including GED)", "Some college or associate degree", "Bachelor's degree", "Postgraduate degree"]
         },
         {
             "name": "Education-UK",
-            "question": "What is your highest level of education?",
-            "options": ["No qualifications", "High school qualifications up to GCSE level", "Further education qualifications including A-levels", "Bachelor's degree", "Postgraduate degree", "Apprenticeship qualification or other"]
+            "question": "What is the highest level of education you have completed?",
+            "options": ["No qualifications", "GCSEs or equivalent", "A-levels or equivalent", "Apprenticeship qualification", "Bachelor's degree", "Postgraduate degree"]
 
         },
         {
             "name": "Education-Australia",
-            "question": "What is your highest level of education?",
+            "question": "What is the highest level of education you have completed?",
             "options": ["No qualifications", "High school qualifications up to Year 11", "Year 12 qualification", "Diploma/ Advanced Diploma/ Certificate 3 or 4", "Bachelor's degree", "Postgraduate degree"]
         },
         {
@@ -128,12 +133,12 @@ def populate():
         },
         {
             "name": "Political-Australia",
-            "question": "How would you describe your political views?",
-            "options":["Very Conservative", "Conservative", "Moderate", "Liberal", "Very Liberal"]
+            "question": "Generally speaking, which of the following political parties do you feel most closely aligns with your views?",
+            "options":["Australian Labor Party", "Liberal Party of Australia", "National Party of Australia", "Australian Greens", "Pauline Hanson's One Nation", "Centre Alliance", "Katter's Australian Party", "An independent", "Other/ None of the above"]
         },
         {
-            "name": "Political-Other",
-            "question": "How would you describe your political views?",
+            "name": "Political Spectrum",
+            "question": "In general, how would you describe your political views?",
             "options":["Very Conservative", "Conservative", "Moderate", "Liberal", "Very Liberal"]
         },
         {
@@ -168,7 +173,7 @@ def populate():
         Questions.objects.create(
             type='pairwise',
             topic=topic,
-            text="Which candidate do you think might be most appropriate to take your place in the citizens' assembly?",
+            text="Which person do you feel would better represent you, as someone who shares a similar background,  experiences,  and concerns?",
             count=5
         )
         print(f"Configured pairwise questions (5x) for {topic.short_name}")
@@ -186,7 +191,7 @@ def populate():
         Questions.objects.create(
             type='ranking',
             topic=topic,
-            text="Which of the following candidates' point of view might be most important for the work of the Citizens' Assembly? Please rank the 5 candidates, with the most important at the top",
+            text="Please rank the people below by how well they would represent you, based on similar background,  experiences,  and concerns.",
             count=2
         )
         print(f"Configured ranking questions (3x) for {topic.short_name}")

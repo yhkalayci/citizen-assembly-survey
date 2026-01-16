@@ -65,12 +65,19 @@ export function SurveyBinaryChoice() {
       if (validTopicAttributes.length > 0 && !validTopicAttributes.includes(attr)) {
           return false;
       }
+      
 
       const name = attr.toLowerCase();
       const isUKAttr = name.includes("uk") || name.includes("united kingdom");
       const isAUAttr = name.includes("australia") || name.includes("au");
       const isOtherQuestion = name.includes("other")
       const isCountryOfResidence = name.includes("country of residence")
+
+      if (name.includes("political spectrum")) {
+        if (userCountry === "UK" || userCountry === "Australia") {
+            return false;
+        }
+      }
 
       if (isUKAttr) return userCountry === "UK";
       if (isAUAttr) return userCountry === "Australia";
@@ -82,6 +89,7 @@ export function SurveyBinaryChoice() {
       if (isCountryOfResidence){
         return false;
       }
+      
       
       // Generic attributes (no country tag) are shown to everyone
       return true;
@@ -208,9 +216,9 @@ return (
             </p>
             <div className="flex items-start gap-2">
               <h2 className="text-2xl font-bold flex-1">
-                Which person do you believe would better represent you and people like you in this citizens’ assembly?
+                Which person do you feel would better represent you, as someone who shares a similar background, experiences and concerns?
               </h2>
-              <TextToSpeechButton text="..." className="mt-1" />
+              <TextToSpeechButton text="Which person do you feel would better represent you, as someone who shares a similar background, experiences and concerns?" className="mt-1" />
             </div>
           </div>
 
@@ -230,7 +238,7 @@ return (
                 attributes={filteredAttributes}
                 userCountry={userCountry}
                 isSelected={selectedChoice === currentQuestion.candidate1.id}
-                backgroundColor="#CDDAE6"
+                backgroundColor="#ADA9A3"
                 onClick={() => handleSelection(currentQuestion.candidate1.id)}
                 displayName={getCandidateName(
                   (previousPairwiseQuestionsCount + currentQuestionIndex) * 2

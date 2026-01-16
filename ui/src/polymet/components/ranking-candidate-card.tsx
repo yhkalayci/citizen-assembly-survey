@@ -65,7 +65,7 @@ export function RankingCandidateCard({
                   {attr.split('-')[0].trim()}
                 </div>
                 <div className="font-medium text-xs lg:text-sm break-words">
-                  {displayValue}
+                  {displayValue.split('-')[0].trim()}
                 </div>
               </div>
             );

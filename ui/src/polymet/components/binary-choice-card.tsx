@@ -70,7 +70,7 @@ export function BinaryChoiceCard({
       >
         <span className="text-muted-foreground">{attr.split('-')[0].trim()}:</span>
         <span className="font-medium">
-          {displayValue} {/* 3. Use the new variable here */}
+          {displayValue.split('-')[0].trim()} {/* 3. Use the new variable here */}
         </span>
       </div>
     );
