@@ -16,6 +16,7 @@ interface SurveyContextType {
   isCompleted: boolean;
   startSurvey: () => Promise<void>;
   saveDemographics: (demographicInfo: any) => Promise<void>;
+  setCompleted: (value: boolean) => void;
 }
 
 const SurveyContext = createContext<SurveyContextType | undefined>(undefined);
@@ -28,14 +29,28 @@ export function SurveyProvider({ children }: { children: ReactNode }) {
   const [isCompleted, setIsCompleted] = useState(false);
 
   const masterAttributes = useMemo(() => {
-    const firstTopic = surveyData?.topics?.[0];
-    const firstQuestion = firstTopic?.pairwise_questions?.[0];
+    if (!surveyData?.topics) return [];
     
-    // Safely extract the keys from the candidate object (excluding 'id')
-    if (firstQuestion && firstQuestion.candidate1) {
-      return Object.keys(firstQuestion.candidate1).filter(k => k !== 'id');
-    }
-    return [];
+    const allKeys = new Set<string>();
+    
+    surveyData.topics.forEach(topic => {
+        // Pairwise
+        topic.pairwise_questions?.forEach(q => {
+             if (q.candidate1) Object.keys(q.candidate1).forEach(k => k !== 'id' && allKeys.add(k));
+        });
+        // Rating
+        topic.rating_questions?.forEach(q => {
+             if (q.candidate) Object.keys(q.candidate).forEach(k => k !== 'id' && allKeys.add(k));
+        });
+        // Ranking
+        topic.ranking_questions?.forEach(q => {
+             q.candidates?.forEach(c => {
+                 Object.keys(c).forEach(k => k !== 'id' && allKeys.add(k));
+             });
+        });
+    });
+    
+    return Array.from(allKeys);
   }, [surveyData]); 
 
   // 2. --- GENERATE FIXED PERMUTATION (USING THE HOOK) ---
@@ -102,6 +117,10 @@ export function SurveyProvider({ children }: { children: ReactNode }) {
       if (shouldUseLocal && storedDataStr) {
           // Use local data (resume)
           setSurveyData(JSON.parse(storedDataStr));
+          // Ensure completion state is synced if we're using local data
+          if (localStorage.getItem(COMPLETION_KEY) === "true") {
+            setIsCompleted(true);
+          }
       } else {
           // Use backend data (start fresh or resume from backend state)
           // Completely remove local storage data as requested, preserving only browser ID
@@ -168,6 +187,7 @@ export function SurveyProvider({ children }: { children: ReactNode }) {
     startSurvey,
     saveDemographics,
     fixedPermutedAttributes,
+    setCompleted: setIsCompleted,
   }), [
     surveyData,
     browserId,

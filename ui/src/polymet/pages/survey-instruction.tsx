@@ -136,7 +136,7 @@ export function SurveyInstruction() {
               dangerouslySetInnerHTML={{ __html: topic.description || "" }}
             />
 
-            <div className="bg-muted/50 border border-border rounded-lg p-4">
+            {/* <div className="bg-muted/50 border border-border rounded-lg p-4">
               <h3 className="font-semibold mb-2">What to Expect</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 {[
@@ -168,7 +168,7 @@ export function SurveyInstruction() {
                     </li>
                   ))}
               </ul>
-            </div>
+            </div> */}
 
             <div className="flex justify-between pt-4">
               <Link to={getPreviousRoute()}>

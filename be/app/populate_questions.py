@@ -20,16 +20,28 @@ def populate():
     print("Populating data...")
 
     # Topics
+
     topics_data = [
         {
             "short_name": "General Citizens' Assembly",
-            "description": "Imagine a citizens’ assembly formed to deliberate to address <b>various local and regional issues</b>. The goal is to ensure that people who do not directly participate are nevertheless represented by someone with a similar background and lived experiences.</br>\n\n In the following questions, you will be asked to choose which person would better represent you and people like you, based on the information provided about each person’s background, experiences, and situation. Please base your choice only on the attributes shown. There is no right or wrong answer - we are interested in your personal judgment."
+            "description": 'A citizens’ assembly will be formed to suggest solutions to <span style="color: #7f1425">various issues</span>. In the following questions, you will be asked to choose which person you think would better represent you and people like you, based only on the information shown about their background, experiences, and situation.'
         },
         {
             "short_name": "Climate Change Policy Citizens' Assembly",
-            "description": "Now imagine a citizens’ assembly formed to address <b>climate change policies</b> in your region. The goal is to ensure that people who do not directly participate are nevertheless represented by someone with a similar background and lived experiences.</br>\n\n In the following questions, you will be asked to choose which person would better represent you and people like you, based on the information provided about each person’s background, experiences, and situation. Please base your choice only on the attributes shown. There is no right or wrong answer - we are interested in your personal judgment."
+            "description": 'A second citizens’ assembly will be formed to focus specifically on <span style="color: #7f1425">climate change issues</span>. You will be asked similar questions as before. Please keep in mind that this assembly focuses on climate change.'
         }
     ]
+
+    # topics_data = [
+    #     {
+    #         "short_name": "General Citizens' Assembly",
+    #         "description": 'A citizens’ assembly will be formed to suggest solutions to <span className="text-[#7f1425]">various issues</span>. In the following questions, you will be asked to choose which person you think would better represent you and people like you, based only on the information shown about their background, experiences, and situation.'
+    #     },
+    #     {
+    #         "short_name": "Climate Change Policy Citizens' Assembly",
+    #         "description": "A second citizens’ assembly will be formed to focus specifically on climate change issues. You will be asked similar questions as before. Please keep in mind that this assembly focuses on climate change."
+    #     }
+    # ]
 
     topics = {}
     for t_data in topics_data:
@@ -113,6 +125,22 @@ def populate():
             "name": "Political-UK",
             "question": "Generally speaking, which of the following political parties do you feel most closely aligns with your views?",
             "options":["Conservative", "Green", "Labour", "Liberal Democrat", "Plaid Cymru", "Reform", "Scottish National Party", "Other/ None of the above"]
+        },
+        {
+            "name": "Political-Australia",
+            "question": "How would you describe your political views?",
+            "options":["Very Conservative", "Conservative", "Moderate", "Liberal", "Very Liberal"]
+        },
+        {
+            "name": "Political-Other",
+            "question": "How would you describe your political views?",
+            "options":["Very Conservative", "Conservative", "Moderate", "Liberal", "Very Liberal"]
+        },
+        {
+            "name": "Climate Concern Level",
+            "question": "How concerned, if at all, are you about climate change, sometimes referred to as ‘global warming’?",
+            "options": ["Very Concerned", "Fairly Concerned", "Not Very Concerned", "Not at all"],
+            "topic": topics.get("Climate Change Policy Citizens' Assembly")
         }
     ]
 
@@ -120,33 +148,10 @@ def populate():
         attr = Attributes.objects.create(
             name=a_data["name"],
             question=a_data["question"],
-            options=a_data["options"]
+            options=a_data["options"],
+            topic=a_data.get("topic")
         )
         print(f"Created attribute: {attr.name}")
-
-    # Attribute Selection Options (20 items)
-    attr_selection_options = [
-        "Age",
-        "Gender",
-        "Living Area (Urban/Rural)",
-        "Education Level",
-        "Income Level",
-        "Employment Status",
-        "Marital Status",
-        "Parental Status",
-        "Race/Ethnicity",
-        "Religion",
-        "Political Affiliation",
-        "Home Ownership",
-        "Length of Residency",
-        "Military Service",
-        "Disability Status",
-        "Primary Language",
-        "Immigration Status",
-        "Occupation Type",
-        "Community Involvement",
-        "Environmental Concerns",
-    ]
 
     for topic_name, topic in topics.items():
         # Create Attribute Selection Question (1 time)
@@ -182,8 +187,11 @@ def populate():
             type='ranking',
             topic=topic,
             text="Which of the following candidates' point of view might be most important for the work of the Citizens' Assembly? Please rank the 5 candidates, with the most important at the top",
-            count=3
+            count=2
         )
         print(f"Configured ranking questions (3x) for {topic.short_name}")
 
     print("Data population complete.")
+
+if __name__ == '__main__':
+    populate()

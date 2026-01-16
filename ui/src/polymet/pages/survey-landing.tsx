@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import {
@@ -8,6 +9,7 @@ import {
   CheckCircle2Icon,
   DownloadIcon,
   HelpCircleIcon,
+  PlayIcon,
 } from "lucide-react";
 import {
   Accordion,
@@ -15,10 +17,19 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 import { SiteNavigation } from "@/polymet/components/site-navigation";
 import heroImg from "@/assets/heroimg.png";
 
 export function SurveyLanding() {
+  const [isPlaying, setIsPlaying] = useState(false);
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-background via-background to-muted/30">
       <SiteNavigation />
@@ -35,8 +46,7 @@ export function SurveyLanding() {
               Citizens' Assemblies Representation Survey
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground">
-              Help us understand how people perceive representativeness in citizens’
-              assemblies based on demographic features.
+              Help us understand how people think about representation in citizens’ assemblies.
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <Link to="/welcome">
@@ -53,12 +63,32 @@ export function SurveyLanding() {
 
           {/* Hero Image - Wider and Slightly Longer */}
           <div className="relative lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 lg:w-[55%] mt-8 lg:mt-0">
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-primary/20 via-accent/15 to-primary/10">
-              <img
-                src={heroImg}
-                alt="Diverse group of participants of a citizens' assembly"
-                className="w-full h-auto object-contain"
-              />
+            <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-gradient-to-br from-primary/20 via-accent/15 to-primary/10 aspect-video">
+              {!isPlaying ? (
+                <div 
+                  className="relative w-full h-full group cursor-pointer" 
+                  onClick={() => setIsPlaying(true)}
+                >
+                  <img
+                    src={heroImg}
+                    alt="Diverse group of participants of a citizens' assembly"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-black/20 transition-colors">
+                    <div className="w-20 h-20 bg-background/90 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                      <PlayIcon className="w-8 h-8 text-primary fill-primary ml-1" />
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <iframe
+                  src="https://www.youtube.com/embed/G3njl6vfC1k?autoplay=1"
+                  title="YouTube video player"
+                  className="w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                ></iframe>
+              )}
             </div>
             {/* Decorative elements */}
             <div className="absolute -top-4 -right-4 w-24 h-24 bg-primary/10 rounded-full blur-2xl"></div>
@@ -75,7 +105,8 @@ export function SurveyLanding() {
           </div>
 
           <div className="bg-card border border-border rounded-2xl p-8">
-            <div className="grid grid-cols-5 gap-8 items-center">
+            {/* Desktop View */}
+            <div className="hidden md:grid grid-cols-5 gap-8 items-center">
               {/* Empty Space */}
               <div></div>
 
@@ -103,6 +134,34 @@ export function SurveyLanding() {
               {/* Empty Space */}
               <div></div>
             </div>
+
+            {/* Mobile View */}
+            <div className="md:hidden flex justify-center items-center py-4">
+              <Carousel className="w-full max-w-[240px]">
+                <CarouselContent>
+                  <CarouselItem>
+                    <div className="flex items-center justify-center p-4">
+                      <img
+                        src="https://assets.polymet.ai/miniature-coffee-818336"
+                        alt="USC - University of Southern California"
+                        className="h-[100px] w-auto object-contain"
+                      />
+                    </div>
+                  </CarouselItem>
+                  <CarouselItem>
+                    <div className="flex items-center justify-center p-4">
+                      <img
+                        src="https://assets.polymet.ai/scornful-pink-998888"
+                        alt="Sortition Foundation"
+                        className="h-[110px] w-auto object-contain"
+                      />
+                    </div>
+                  </CarouselItem>
+                </CarouselContent>
+                <CarouselPrevious />
+                <CarouselNext />
+              </Carousel>
+            </div>
           </div>
         </div>
 
@@ -120,18 +179,15 @@ export function SurveyLanding() {
                   </h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  Citizens' assemblies are deliberative democratic processes where
-                  a group of randomly selected citizens come together to learn
-                  about, discuss, and make recommendations on specific policy
-                  issues.
+                  Citizens’ assemblies are a way for everyday people to take part directly in important public decisions.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  Unlike traditional representative democracy, citizens'
-                  assemblies aim to create a microcosm of the broader
-                  population, ensuring diverse perspectives are heard in
-                  policy-making processes.
+                  In a citizens’ assembly, a group of people is chosen at random from the community. They are not politicians or experts. They are people like us - shopkeepers, teachers, carers, tradespeople, doctors, students, friends, and family members - who come together to tackle a shared problem.
                 </p>
-                <div className="pt-4 space-y-3">
+                <p className="text-muted-foreground leading-relaxed">
+                  The idea is simple: if decisions affect everyone, then every perspective should be represented. This means that even people who do not take part directly can still be represented by someone with a similar background and lived experiences.
+                </p>
+                {/* <div className="pt-4 space-y-3">
                   <div className="flex items-start gap-3">
                     <CheckCircle2Icon className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
 
@@ -168,7 +224,7 @@ export function SurveyLanding() {
                       </p>
                     </div>
                   </div>
-                </div>
+                </div> */}
               </div>
             </div>
 
@@ -181,62 +237,24 @@ export function SurveyLanding() {
                   <h2 className="text-3xl font-bold">Survey Objective</h2>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
-                  This study aims to understand how people perceive representativeness in 
-                  citizens’ assemblies and how different demographic features shape these 
-                  perceptions. By examining how individuals assess potential representatives 
-                  based on limited information, we seek to gain insight into which characteristics 
-                  people consider most relevant for feeling represented.
+                  The goal of this study is to understand how people think about representation in citizens’ assemblies. In particular, we seek to gain insight into which aspects of a person’s background people find most important for feeling well represented in a citizens’ assembly.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  To do this, we will first ask a few questions about your demographic background. 
-                  You will then be presented with 16 questions in which you will be asked to choose 
-                  which person would better represent you and people like you, based on the 
-                  information provided about their background, experiences, and situation.
+                  We will first ask a few questions about your background. You will then be asked to choose which person would better represent you and people like you, based only on the information shown about each person’s background, experiences, and situation, for two different citizens’ assemblies:
                 </p>
+                <ol className="list-decimal list-inside text-muted-foreground leading-relaxed space-y-1 ml-1">
+                  <li>
+                    The first assembly will address{" "}
+                    <span className="text-[#7f1425]">various issues</span>.
+                  </li>
+                  <li>
+                    The second assembly will focus specifically on{" "}
+                    <span className="text-[#7f1425]">climate change</span>.
+                  </li>
+                </ol>
                 <p className="text-muted-foreground leading-relaxed">
                   All responses are completely anonymous.
                 </p>
-                {/* <div className="pt-4 space-y-3">
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2Icon className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
-
-                    <div>
-                      <h4 className="font-semibold mb-1">
-                        Representation Preferences
-                      </h4>
-                      <p className="text-base text-muted-foreground">
-                        Understand which demographic attributes people value in
-                        representatives
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2Icon className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
-
-                    <div>
-                      <h4 className="font-semibold mb-1">
-                        Context Sensitivity
-                      </h4>
-                      <p className="text-base text-muted-foreground">
-                        Explore how preferences change across different policy
-                        topics
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2Icon className="w-5 h-5 text-primary mt-1 flex-shrink-0" />
-
-                    <div>
-                      <h4 className="font-semibold mb-1">
-                        Improving Democracy
-                      </h4>
-                      <p className="text-base text-muted-foreground">
-                        Inform the design of more inclusive and representative
-                        assemblies
-                      </p>
-                    </div>
-                  </div>
-                </div> */}
               </div>
             </div>
           </div>
@@ -512,7 +530,7 @@ export function SurveyLanding() {
               <div className="w-20 h-20 mx-auto mb-4 rounded-2xl bg-primary/10 flex items-center justify-center">
                 <span className="text-3xl">📋</span>
               </div>
-              <div className="text-4xl font-bold text-primary mb-2">23</div>
+              <div className="text-4xl font-bold text-primary mb-2">22</div>
               <div className="text-sm font-medium text-muted-foreground">
                 Total Questions
               </div>

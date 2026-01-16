@@ -9,6 +9,22 @@ import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
 import { useSurvey } from "@/context/survey-context";
 import { getTotalQuestionsCount, getTopicQuestionsCount } from "@/lib/survey-utils";
 import { stripHtml } from "@/lib/utils";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { CheckCircle2Icon } from "lucide-react";
+import {
+  collectSurveyResponses,
+  submitSurveyData,
+  clearSurveyData,
+} from "@/polymet/data/submission-utils";
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 
@@ -22,6 +38,10 @@ export function SurveyRanking() {
   const currentSessionId = parseInt(sessionId || "1");
   const currentQuestionIndex = parseInt(questionIndex || "0");
   const sessionIndex = currentSessionId - 1;
+
+  const [showCompleteWarning, setShowCompleteWarning] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const topic = surveyData?.topics?.[sessionIndex];
 
   const { filteredAttributes, userCountry, visibleDemographicCount } = useMemo(() => {
       if (!surveyData || !fixedPermutedAttributes) {
@@ -42,9 +62,25 @@ export function SurveyRanking() {
       );
       const countryId = countryQ?.id;
       const userCountry = countryId ? demographics[countryId] : null;
+
+      // Get valid attributes for this topic
+      let validTopicAttributes: string[] = [];
+      if (topic) {
+          const sampleCandidate = topic.pairwise_questions?.[0]?.candidate1 
+                               || topic.rating_questions?.[0]?.candidate
+                               || topic.ranking_questions?.[0]?.candidates?.[0];
+          if (sampleCandidate) {
+              validTopicAttributes = Object.keys(sampleCandidate);
+          }
+      }
   
       // 2. Filter attributes (Fields) based on country tags in attr.name
       const filtered = fixedPermutedAttributes.filter(attr => {
+        // Check if attribute belongs to the current topic's candidates
+        if (validTopicAttributes.length > 0 && !validTopicAttributes.includes(attr)) {
+            return false;
+        }
+
         const name = attr.toLowerCase();
         const isUKAttr = name.includes("uk") || name.includes("united kingdom");
         const isAUAttr = name.includes("australia") || name.includes("au");
@@ -82,7 +118,7 @@ export function SurveyRanking() {
         userCountry: userCountry,
         visibleDemographicCount: visibleDemographics.length 
       };
-    }, [surveyData, fixedPermutedAttributes]);
+    }, [surveyData, fixedPermutedAttributes, topic]);
 
   const [responses, setResponses] = useState<any>(() => {
     const saved = localStorage.getItem(ANSWERS_KEY);
@@ -107,7 +143,6 @@ export function SurveyRanking() {
     []
   );
     
-  const topic = surveyData?.topics?.[sessionIndex];
   const currentQuestion = topic?.ranking_questions?.[currentQuestionIndex];
   const candidates = currentQuestion?.candidates || [];
   
@@ -165,9 +200,47 @@ export function SurveyRanking() {
     }));
   };
 
+  const isLastStep = useMemo(() => {
+    if (!topic || !surveyData || !surveyData.topics) return false;
+    
+    const isLastQuestionInTopic = currentQuestionIndex === (topic.ranking_questions?.length || 0) - 1;
+    const hasAttributeSelection = (topic.attribute_selection_questions?.length || 0) > 0;
+    const nextSession = surveyData.topics[currentSessionId - 1 + 1];
+
+    return isLastQuestionInTopic && !hasAttributeSelection && !nextSession;
+  }, [topic, currentQuestionIndex, surveyData, currentSessionId]);
+
+  const performSubmission = async () => {
+    if (!surveyData) return;
+    setIsSubmitting(true);
+    
+    try {
+      const submission = collectSurveyResponses(surveyData);
+      if (submission) {
+        await submitSurveyData(submission);
+        clearSurveyData();
+        navigate("/complete", { state: { justSubmitted: true } });
+      } else {
+         console.error("Failed to collect submission data");
+         navigate("/complete");
+      }
+    } catch (error) {
+      console.error("Submission error:", error);
+      alert("There was an error submitting your survey. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+      setShowCompleteWarning(false);
+    }
+  };
+
   const handleNext = () => {
     if (!hasRanking) return;
-    navigate(getNextRoute());
+    
+    if (isLastStep) {
+      setShowCompleteWarning(true);
+    } else {
+      navigate(getNextRoute());
+    }
   };
 
   const handleBack = () => {
@@ -244,11 +317,32 @@ export function SurveyRanking() {
   return (
     <div className="min-h-screen p-6">
       <div className="w-full max-w-6xl mx-auto space-y-6">
+        <AlertDialog open={showCompleteWarning} onOpenChange={setShowCompleteWarning}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Complete Survey?</AlertDialogTitle>
+              <AlertDialogDescription>
+                You are about to complete the survey you can not edit anymore.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Review</AlertDialogCancel>
+              <AlertDialogAction onClick={(e) => {
+                e.preventDefault();
+                performSubmission();
+              }}>
+                {isSubmitting ? "Completing..." : "Complete"}
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+
         <SurveyProgress currentStep={currentStep} totalSteps={totalSteps} />
 
         <ScenarioSummary
           title={topic.short_name}
           summary={stripHtml(topic.description || "").substring(0, 100) + "..."}
+          fullDescription={topic.description || ""}
         />
 
         <SurveyCard className="p-8">
@@ -256,13 +350,13 @@ export function SurveyRanking() {
             <div className="space-y-4">
               <div className="flex items-start gap-2">
                 <h2 className="text-2xl font-semibold flex-1">
-                  Based only on the information shown, please rank the people below by how well they would represent you and people like you in this citizens’ assembly. A rank of 1 means the person represents you best, and a rank of 5 means the person represents you least.
+                  Please rank the people below by how well they would represent you and people like you in this citizens’ assembly.
                 </h2>
                 <TextToSpeechButton text="Based only on the information shown, please rank the people below by how well they would represent you and people like you in this citizens’ assembly. A rank of 1 means the person represents you best, and a rank of 5 means the person represents you least." className="mt-1" />
               </div>
               <div className="bg-muted/50 border border-border rounded-lg p-4">
-                <p className="text-sm text-muted-foreground">
-                  Please rank the 5 candidates, with the most important at the top.
+                <p className="text text-muted-foreground">
+                  A rank of 1 means the person represents you best, and a rank of 5 means the person represents you least.
                 </p>
               </div>
             </div>
@@ -271,7 +365,7 @@ export function SurveyRanking() {
               attributes={filteredAttributes}
               userCountry = {userCountry}
               question="Which of the following candidates' point of view might be most important for the work of the Citizens' Assembly?"
-              instructions="Please rank the 5 candidates, with the most important at the top."
+              instructions="A rank of 1 means the person represents you best, and a rank of 5 means the person represents you least."
               initialRanking={responses.rankings?.[currentQuestion.id]}
               onRankingChange={handleRankingChange}
               showHeader={false}
@@ -292,7 +386,14 @@ export function SurveyRanking() {
                   size="lg"
                   onClick={handleNext}
                 >
-                  Next
+                  {isLastStep ? (
+                    <>
+                      Complete
+                      <CheckCircle2Icon className="w-4 h-4 ml-2" />
+                    </>
+                  ) : (
+                    "Next"
+                  )}
                 </Button>
               </div>
             </div>

@@ -54,8 +54,8 @@ def create_survey(surveyer):
         AttributeSelections.objects.filter(surveyer=surveyer).exists()):
         return
 
-    topics = Topic.objects.all()
-    attributes = Attributes.objects.all()
+    topics = Topic.objects.all().order_by('id')
+    attributes = Attributes.objects.all().order_by('id')
     
     # Fetch participant answers
     try:
@@ -65,6 +65,8 @@ def create_survey(surveyer):
         participant_answers = None
     
     for topic in topics:
+        # Filter attributes: Global attributes (topic is None) OR attributes specific to this topic
+        topic_attributes = [a for a in attributes if a.topic is None or a.topic == topic]
         questions = Questions.objects.filter(topic=topic)
         
         for question in questions:
@@ -72,8 +74,8 @@ def create_survey(surveyer):
             
             if question.type == 'pairwise':
                 for _ in range(count):
-                    candidate1 = generate_random_candidate(attributes, participant_answers)
-                    candidate2 = generate_random_candidate(attributes, participant_answers)
+                    candidate1 = generate_random_candidate(topic_attributes, participant_answers)
+                    candidate2 = generate_random_candidate(topic_attributes, participant_answers)
                     PairwiseComparison.objects.create(
                         surveyer=surveyer,
                         topic=topic,
@@ -83,7 +85,7 @@ def create_survey(surveyer):
             
             elif question.type == 'rating':
                 for _ in range(count):
-                    candidate = generate_random_candidate(attributes, participant_answers)
+                    candidate = generate_random_candidate(topic_attributes, participant_answers)
                     CandidateRating.objects.create(
                         surveyer=surveyer,
                         topic=topic,
@@ -93,7 +95,7 @@ def create_survey(surveyer):
             
             elif question.type == 'ranking':
                 for _ in range(count):
-                    candidates = [generate_random_candidate(attributes, participant_answers) for _ in range(5)]
+                    candidates = [generate_random_candidate(topic_attributes, participant_answers) for _ in range(5)]
                     CandidateRanking.objects.create(
                         surveyer=surveyer,
                         topic=topic,
@@ -117,15 +119,17 @@ def construct_survey_data(surveyer):
                 'question': attr.question,
                 'options': attr.options,
                 'id': attr.id,
-                'name': attr.name
-            } for attr in Attributes.objects.all()
+                'name': attr.name,
+                'topic_id': attr.topic.id if attr.topic else None
+            } for attr in Attributes.objects.all().order_by('id')
         ],
         "topics": []
     }
     
-    topics = Topic.objects.all()
+    topics = Topic.objects.all().order_by('id')
     for topic in topics:
         topic_data = {
+            'id': topic.id,
             'short_name': topic.short_name,
             'description': topic.description,
             'pairwise_questions': [],
@@ -203,8 +207,9 @@ class StartSurveyView(APIView):
                     'question': attr.question,
                     'options': attr.options,
                     'id': attr.id,
-                    'name': attr.name
-                } for attr in Attributes.objects.all()
+                    'name': attr.name,
+                    'topic_id': attr.topic.id if attr.topic else None
+                } for attr in Attributes.objects.all().order_by('id')
             ],
             "topics": []
         }
@@ -359,6 +364,9 @@ class LotteryParticipationView(APIView):
                 return Response({"error": "Survey not completed. Please complete the survey first."}, status=status.HTTP_400_BAD_REQUEST)
         except Surveyer.DoesNotExist:
              return Response({"error": "Surveyer not found"}, status=status.HTTP_404_NOT_FOUND)
+
+        if LotteryParticipant.objects.filter(surveyer=surveyer).exists():
+            return Response({"status": "success"}, status=status.HTTP_200_OK)
 
         serializer = LotteryParticipantSerializer(data=request.data)
         if serializer.is_valid():
