@@ -45,7 +45,7 @@ def populate():
         {
             "name": "Age Group",
             "question": "What is your age group?",
-            "options": ["18-29", "30-44", "45-59", "60-74", "75+"]
+            "options": ["16-29", "30-44", "45-60", "60+"]
         },
         {
             "name": "Gender",
@@ -64,18 +64,18 @@ def populate():
         },
         {
             "name": "Ethnicity-UK",
-            "question": "With which ethnic identity do you most strongly align?",
+            "question": "Which of the following best describes your ethnic background?",
             "options": ["Asian", "Black", "Mixed or Multiple Race", "White", "Other"]
         },
         {
             "name": "Ethnicity-Australia",
-            "question": "With which ethnic identity do you most strongly align?",
+            "question": "Which of the following best describes your ethnic background?",
             "options": ["Asian", "Black", "Indigenous Australian", "Mixed or Multiple Race", "White", "Other"]
         },
         {
             "name": "Ethnicity-Other",
-            "question": "With which ethnic identity do you most strongly align?",
-            "options": ["Asian", "Hispanic or Latino", "Mixed or Multiple Race", "Native American", "White", "Other"]
+            "question": "Which of the following best describes your ethnic background?",
+            "options": ["Asian", "Black", "Mixed or Multiple Race", "White", "Other"]
         },
         {
             "name": "Residence-Other",
@@ -94,25 +94,35 @@ def populate():
             "options": ["ACT","New South Wales", "Northern Territory", "Queensland", "South Australia", "Tasmania", "Victoria", "Western Australia"]
         },
         {
+            "name": "Area of Living",
+            "question": "Which of the following best describes the area you live in?",
+            "options": ["Urban - city or dense metropolitan area", "Suburban - town or residential area near a city", "Rural -  village, countryside, or sparsely populated area"]
+        },
+        {
             "name": "Education-Other",
-            "question": "What is your highest level of education?",
-            "options": ["No qualifications", "High school", "Some college", "Bachelor's degree", "Postgraduate degree"]
+            "question": "What is the highest level of education you have completed?",
+            "options": ["No qualifications", "Less than High School", "High School Graduate (including GED)", "Some college or associate degree", "Bachelor's degree", "Postgraduate degree"]
         },
         {
             "name": "Education-UK",
-            "question": "What is your highest level of education?",
-            "options": ["No qualifications", "High school qualifications up to GCSE level", "Further education qualifications including A-levels", "Bachelor's degree", "Postgraduate degree", "Apprenticeship qualification or other"]
+            "question": "What is the highest level of education you have completed?",
+            "options": ["No qualifications", "GCSEs or equivalent", "A-levels or equivalent", "Apprenticeship qualification", "Bachelor's degree", "Postgraduate degree"]
 
         },
         {
             "name": "Education-Australia",
-            "question": "What is your highest level of education?",
+            "question": "What is the highest level of education you have completed?",
             "options": ["No qualifications", "High school qualifications up to Year 11", "Year 12 qualification", "Diploma/ Advanced Diploma/ Certificate 3 or 4", "Bachelor's degree", "Postgraduate degree"]
         },
         {
             "name": "Political-UK",
             "question": "Generally speaking, which of the following political parties do you feel most closely aligns with your views?",
             "options":["Conservative", "Green", "Labour", "Liberal Democrat", "Plaid Cymru", "Reform", "Scottish National Party", "Other/ None of the above"]
+        },
+        {
+            "name": "Political-Australia",
+            "question": "Generally speaking, which of the following political parties do you feel most closely aligns with your views?",
+            "options":["Australian Labor Party", "Liberal Party of Australia", "National Party of Australia", "Australian Greens", "Pauline Hanson's One Nation", "Centre Alliance", "Katter's Australian Party", "An independent", "Other/ None of the above"]
         }
     ]
 
