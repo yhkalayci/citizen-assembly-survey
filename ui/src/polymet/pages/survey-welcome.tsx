@@ -1,5 +1,15 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { SurveyCard } from "@/polymet/components/survey-card";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { ClockIcon, FileTextIcon, UsersIcon } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useSurvey } from "@/context/survey-context";
@@ -7,13 +17,14 @@ import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
 
 export function SurveyWelcome() {
   const { startSurvey, isLoading, error } = useSurvey();
+  const [isTermsAccepted, setIsTermsAccepted] = useState(false);
   const navigate = useNavigate();
 
   // Static metadata for welcome page (could also be fetched if needed)
   const title = "Citizens' Assemblies Representation Survey";
   const estimatedTime = "10 minutes";
   const totalQuestions = "22"; // or fetch count
-  const descriptionText = "The goal of this study is to understand how people think about representation in citizens’ assemblies. In particular, we seek to gain insight into which aspects of a person’s background people find most important for feeling well represented in a citizens’ assembly. We will first ask a few questions about your background. You will then be asked to choose which person would better represent you and people like you, based only on the information shown about each person’s background, experiences, and situation, for two different citizens’ assemblies: The first assembly will address various issues. The second assembly will focus specifically on climate change. All responses are completely anonymous.";
+  const descriptionText = "The goal of this study is to understand how people think about representation in citizens’ assemblies. In particular, we seek to gain insight into which aspects of a person’s background people find most important for feeling well represented in a citizens’ assembly. We will first ask a few questions about your background. You will then be asked to choose which person would better represent you and people like you, based only on the information shown about each person’s background, experiences, and situation, for two different citizens’ assemblies: The first assembly will address various issues. The second assembly will focus specifically on climate change. Your participation is completely voluntary, and all responses are completely anonymous.";
 
   const handleStartSurvey = async () => {
     await startSurvey();
@@ -46,7 +57,7 @@ export function SurveyWelcome() {
               </li>
             </ol>
             <p>
-              All responses are completely anonymous.
+              Your participation is completely voluntary, and all responses are completely anonymous.
             </p>
           </div>
         </div>
@@ -123,8 +134,47 @@ export function SurveyWelcome() {
               </p>
             </div>
 
+            <div className="flex items-center space-x-2 justify-center pt-6">
+              <Checkbox
+                id="terms"
+                checked={isTermsAccepted}
+                onCheckedChange={(checked) => setIsTermsAccepted(checked as boolean)}
+              />
+              <label
+                htmlFor="terms"
+                className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+              >
+                Before starting the survey, please accept the{" "}
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <span className="underline cursor-pointer text-primary hover:text-primary/80">
+                      terms and conditions
+                    </span>
+                  </DialogTrigger>
+                  <DialogContent>
+                    <DialogHeader>
+                      <DialogTitle>Terms and Conditions</DialogTitle>
+                      <DialogDescription className="pt-4 text-left space-y-4">
+                        <p>
+                          If you decide to participate in this study, you will be asked to complete an online survey for approximately 10 minutes.
+                        </p>
+                        <p>
+                          The results may be included in a research publication. Participants will not be identified in the results. We will take reasonable measures to protect the security of all your personal information. All data will be de-identified prior to any publication or presentations. We may share your data, de-identified with other researchers in the future.
+                        </p>
+                      </DialogDescription>
+                    </DialogHeader>
+                  </DialogContent>
+                </Dialog>
+              </label>
+            </div>
+
             <div className="flex justify-center pt-4">
-              <Button size="lg" className="px-8" onClick={handleStartSurvey} disabled={isLoading}>
+              <Button
+                size="lg"
+                className="px-8"
+                onClick={handleStartSurvey}
+                disabled={isLoading || !isTermsAccepted}
+              >
                 {isLoading ? "Starting..." : "Start Survey"}
               </Button>
             </div>

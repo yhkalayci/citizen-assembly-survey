@@ -10,6 +10,7 @@ import {
   DownloadIcon,
   HelpCircleIcon,
   PlayIcon,
+  Gift as GiftIcon,
 } from "lucide-react";
 import {
   Accordion,
@@ -93,6 +94,30 @@ export function SurveyLanding() {
             {/* Decorative elements */}
             <div className="absolute -top-4 -right-4 w-24 h-24 bg-primary/10 rounded-full blur-2xl"></div>
             <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-primary/5 rounded-full blur-3xl"></div>
+          </div>
+        </div>
+
+        {/* Prize Draw Section */}
+        <div className="mb-20 flex justify-center">
+          <div className="bg-gradient-to-br from-amber-50 to-yellow-50 border border-amber-200 rounded-2xl p-8 shadow-sm relative overflow-hidden w-fit">
+            {/* Decorative element */}
+            <div className="absolute top-0 right-0 -mt-8 -mr-8 w-32 h-32 bg-amber-100/50 rounded-full blur-3xl"></div>
+
+            <div className="relative z-10 flex flex-col md:flex-row items-center gap-6 justify-center">
+              <div className="h-16 w-16 bg-amber-100 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-inner">
+                <GiftIcon className="w-8 h-8 text-amber-600" />
+              </div>
+              <div className="text-center md:text-left">
+                <h3 className="text-xl font-bold text-amber-900 mb-2">
+                  Win a $50 Amazon Voucher
+                </h3>
+                <p className="text-lg text-amber-800/90 leading-relaxed max-w-xl">
+                  Complete the survey for a chance to win a{" "}
+                  <span className="font-semibold">50 USD Amazon voucher</span>.
+                  Ten winners will be selected via a prize draw.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
