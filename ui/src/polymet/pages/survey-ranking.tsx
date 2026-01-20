@@ -322,7 +322,7 @@ export function SurveyRanking() {
             <AlertDialogHeader>
               <AlertDialogTitle>Complete Survey?</AlertDialogTitle>
               <AlertDialogDescription>
-                You are about to complete the survey you can not edit anymore.
+                You are about to complete the survey, you can not edit anymore.
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
