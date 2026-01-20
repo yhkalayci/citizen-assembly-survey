@@ -238,7 +238,7 @@ return (
                 attributes={filteredAttributes}
                 userCountry={userCountry}
                 isSelected={selectedChoice === currentQuestion.candidate1.id}
-                backgroundColor="#ADA9A3"
+                backgroundColor="#DCCCE6"
                 onClick={() => handleSelection(currentQuestion.candidate1.id)}
                 displayName={getCandidateName(
                   (previousPairwiseQuestionsCount + currentQuestionIndex) * 2

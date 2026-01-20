@@ -90,6 +90,21 @@ export function SurveyInstruction() {
       return `/instruction/${prevSessionId}`;
     }
   };
+  
+  // Helper function to color specific words in the title
+  const renderTopicTitle = (title: string) => {
+    const highlights = ["General", "Climate change"];
+    const regex = new RegExp(`(${highlights.join('|')})`, 'gi');
+    
+    return title.split(regex).map((part, index) => {
+      const isHighlight = highlights.some(h => h.toLowerCase() === part.toLowerCase());
+      return isHighlight ? (
+        <span key={index} className="text-[#7f1425]">{part}</span>
+      ) : (
+        <span key={index}>{part}</span>
+      );
+    });
+  };
 
   if (showLoading) {
     return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
@@ -125,7 +140,7 @@ export function SurveyInstruction() {
           <div className="space-y-6">
             <div className="space-y-3">
               <div className="flex items-start justify-between gap-4">
-                <h1 className="text-3xl font-bold">{topic.short_name}</h1>
+                <h1 className="text-3xl font-bold">{renderTopicTitle(topic.short_name)}</h1>
                 <TextToSpeechButton text={stripHtml(topic.description || "")} />
               </div>
               <div className="h-1 w-20 bg-primary rounded-full" />
