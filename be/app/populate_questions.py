@@ -65,7 +65,7 @@ def populate():
             "options": ["Male", "Female", "Other"]
         },
         {
-            "name": "Disability",
+            "name": "Disability status",
             "question": "Do you have a long-term health condition or disability?",
             "options": ["Yes", "No", "Prefer not to say"]
         },
@@ -90,49 +90,49 @@ def populate():
             "options": ["Asian", "Black", "Mixed or Multiple Race", "White", "Other"]
         },
         {
-            "name": "Residence-UK",
+            "name": "Region of residence-UK",
             "question": "Where do you live?",
             "options": ["London", "South East", "South West", "West Midlands", "East Midlands", "East of England", "Yorkshire and the Humber","North West", "North East", "Wales", "Scotland", "Northern Ireland"]
 
         },
         {
-            "name": "Residence-Australia",
+            "name": "Region of residence-Australia",
             "question": "Where do you live?",
             "options": ["ACT","New South Wales", "Northern Territory", "Queensland", "South Australia", "Tasmania", "Victoria", "Western Australia"]
         },
         {
-            "name": "Area of Living",
+            "name": "Area type",
             "question": "Which of the following best describes the area you live in?",
             "options": ["Urban - city or dense metropolitan area", "Suburban - town or residential area near a city", "Rural -  village, countryside, or sparsely populated area"]
         },
         {
-            "name": "Education-Other",
+            "name": "Education level-Other",
             "question": "What is the highest level of education you have completed?",
             "options": ["No qualifications", "Less than High School", "High School Graduate (including GED)", "Some college or associate degree", "Bachelor's degree", "Postgraduate degree"]
         },
         {
-            "name": "Education-UK",
+            "name": "Education level-UK",
             "question": "What is the highest level of education you have completed?",
             "options": ["No qualifications", "GCSEs or equivalent", "A-levels or equivalent", "Apprenticeship qualification", "Bachelor's degree", "Postgraduate degree"]
 
         },
         {
-            "name": "Education-Australia",
+            "name": "Education level-Australia",
             "question": "What is the highest level of education you have completed?",
             "options": ["No qualifications", "High school qualifications up to Year 11", "Year 12 qualification", "Diploma/ Advanced Diploma/ Certificate 3 or 4", "Bachelor's degree", "Postgraduate degree"]
         },
         {
-            "name": "Political-UK",
+            "name": "Political alignment-UK",
             "question": "Generally speaking, which of the following political parties do you feel most closely aligns with your views?",
             "options":["Conservative", "Green", "Labour", "Liberal Democrat", "Plaid Cymru", "Reform", "Scottish National Party", "Other/ None of the above"]
         },
         {
-            "name": "Political-Australia",
+            "name": "Political alignment-Australia",
             "question": "Generally speaking, which of the following political parties do you feel most closely aligns with your views?",
             "options":["Australian Labor Party", "Liberal Party of Australia", "National Party of Australia", "Australian Greens", "Pauline Hanson's One Nation", "Centre Alliance", "Katter's Australian Party", "An independent", "Other/ None of the above"]
         },
         {
-            "name": "Political Spectrum-Other",
+            "name": "Political alignment-Other",
             "question": "In general, how would you describe your political views?",
             "options":["Very Conservative", "Conservative", "Moderate", "Liberal", "Very Liberal"]
         },
