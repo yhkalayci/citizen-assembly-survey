@@ -225,9 +225,9 @@ return (
       <SurveyCard className="p-8">
         <div className="space-y-6">
           <div className="space-y-2">
-            <p className="text-sm text-muted-foreground">
+            {/* <p className="text-sm text-muted-foreground">
               Question {currentQuestionIndex + 1} of {totalQuestions}
-            </p>
+            </p> */}
             <div className="flex items-start gap-2">
               <h2 className="text-2xl font-bold flex-1">
                 Which person do you feel would better represent you, as someone who shares a similar background, experiences and concerns?

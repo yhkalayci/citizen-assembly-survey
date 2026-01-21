@@ -305,11 +305,11 @@ export function SurveyComplete() {
                     <form onSubmit={handleLotterySubmit} className="space-y-4">
                         <div className="space-y-2 text-center sm:text-left">
                             <h3 className="font-semibold text-lg flex items-center justify-center sm:justify-start gap-2">
-                                <span className="text-2xl">🎁</span> Enter Gift Lottery
+                                <span className="text-2xl">🎁</span> Win a $50 Amazon Voucher
                             </h3>
                             <p className="text-sm text-muted-foreground">
-                                As a token of appreciation, you can enter our gift lottery. 
-                                Please provide your email and country of residence.
+                                As a token of appreciation, you can enter our prize draw for a chance to win a <span className="font-semibold">50 USD Amazon voucher</span>. 
+                                Ten winners will be selected. Please provide your email and country of residence to join the lottery.
                             </p>
                         </div>
                         

@@ -23,7 +23,7 @@ export function SurveyWelcome() {
   // Static metadata for welcome page (could also be fetched if needed)
   const title = "Citizens' Assemblies Representation Survey";
   const estimatedTime = "10 minutes";
-  const totalQuestions = "22"; // or fetch count
+  const totalQuestions = "24"; // or fetch count
   const descriptionText = "The goal of this study is to understand how people think about representation in citizens’ assemblies. In particular, we seek to gain insight into which aspects of a person’s background people find most important for feeling well represented in a citizens’ assembly. We will first ask a few questions about your background. You will then be asked questions about which person you feel would better represent you, as someone who shares a similar background, experiences, and concerns, for two different citizens’ assemblies: The first assembly will address various issues. The second assembly will focus specifically on climate change. All responses are completely anonymous.";
 
   const handleStartSurvey = async () => {

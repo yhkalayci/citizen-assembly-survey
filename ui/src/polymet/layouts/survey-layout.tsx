@@ -23,7 +23,7 @@ export function SurveyLayout({ children }: SurveyLayoutProps) {
       <footer className="border-t border-border mt-12">
         <div className="container mx-auto px-6 py-6">
           <div className="text-center text-sm text-muted-foreground">
-            <p>© 2024 Citizens' Assembly Representation Research</p>
+            <p>© 2026 Citizens' Assembly Representation Research</p>
             <p className="mt-1">
               All responses are confidential and used for academic purposes only
             </p>

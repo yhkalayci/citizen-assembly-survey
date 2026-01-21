@@ -71,6 +71,7 @@ export function Team() {
   // Acknowledgements
   const acknowledgements: string[] = [
     "Ryan Li - Undergraduate Research Assistant, USC",
+    "David Kempe - Professor, USC",
   ];
 
   return (
