@@ -265,7 +265,7 @@ export function SurveyLanding() {
                   The goal of this study is to understand how people think about representation in citizens’ assemblies. In particular, we seek to gain insight into which aspects of a person’s background people find most important for feeling well represented in a citizens’ assembly.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  We will first ask a few questions about your background. You will then be asked to choose which person would better represent you and people like you, based only on the information shown about each person’s background, experiences, and situation, for two different citizens’ assemblies:
+                  We will first ask a few questions about your background. You will then be asked questions about which person you feel would better represent you, as someone who shares a similar background, experiences, and concerns, for two different citizens’ assemblies:
                 </p>
                 <ol className="list-decimal list-inside text-muted-foreground leading-relaxed space-y-1 ml-1">
                   <li>
@@ -539,56 +539,55 @@ export function SurveyLanding() {
           </div> 
         </div> */}
 
-        {/* Survey Info */}
-        <div className="bg-gradient-to-br from-primary/10 via-primary/5 to-transparent border-2 border-primary/20 rounded-3xl p-10 mb-16">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-            <div className="text-center">
-              <div className="w-20 h-20 mx-auto mb-4 rounded-2xl bg-primary/10 flex items-center justify-center">
-                <span className="text-3xl">⏱️</span>
-              </div>
-              <div className="text-4xl font-bold text-primary mb-2">10 min</div>
-              <div className="text-sm font-medium text-muted-foreground">
-                Estimated Time
-              </div>
-            </div>
-            <div className="text-center">
-              <div className="w-20 h-20 mx-auto mb-4 rounded-2xl bg-primary/10 flex items-center justify-center">
-                <span className="text-3xl">📋</span>
-              </div>
-              <div className="text-4xl font-bold text-primary mb-2">22</div>
-              <div className="text-sm font-medium text-muted-foreground">
-                Total Questions
-              </div>
-            </div>
-            <div className="text-center">
-              <div className="w-20 h-20 mx-auto mb-4 rounded-2xl bg-primary/10 flex items-center justify-center">
-                <span className="text-3xl">🔒</span>
-              </div>
-              <div className="text-4xl font-bold text-primary mb-2">100%</div>
-              <div className="text-sm font-medium text-muted-foreground">
-                Anonymous
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-base">
-            <div className="flex items-start gap-3 p-4 bg-background/50 rounded-xl">
-              <CheckCircle2Icon className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-
-              <p>Responses saved automatically as you progress</p>
-            </div>
-            <div className="flex items-start gap-3 p-4 bg-background/50 rounded-xl">
-              <CheckCircle2Icon className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-
-              <p>Data stored locally and used only for research</p>
-            </div>
-            <div className="flex items-start gap-3 p-4 bg-background/50 rounded-xl">
-              <CheckCircle2Icon className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-
-              <p>Part of academic research on representation</p>
-            </div>
-          </div>
+  <div className="bg-gradient-to-br from-primary/10 via-primary/5 to-transparent border-2 border-primary/20 rounded-3xl p-10 mb-16">
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16">
+    
+    {/* COLUMN 1: Time + Saved Info */}
+    <div className="flex flex-col h-full">
+      {/* Top Part: Icon & Stat */}
+      <div className="text-center mb-8">
+        <div className="w-20 h-20 mx-auto mb-4 rounded-2xl bg-primary/10 flex items-center justify-center">
+          <span className="text-3xl">⏱️</span>
         </div>
+        <div className="text-4xl font-bold text-primary mb-2">10 min</div>
+        <div className="text-sm font-medium text-muted-foreground">
+          Estimated Time
+        </div>
+      </div>
+      
+      {/* Bottom Part: Text Box (Centered content) */}
+      <div className="mt-auto flex items-center justify-center p-4 bg-background/50 rounded-xl text-center">
+        <CheckCircle2Icon className="w-5 h-5 text-primary flex-shrink-0 mr-3" />
+        <p className="text-sm md:text-base font-medium text-muted-foreground">
+          Responses saved automatically as you progress
+        </p>
+      </div>
+    </div>
+
+    {/* COLUMN 2: Anonymous + Storage Info */}
+    <div className="flex flex-col h-full">
+      {/* Top Part: Icon & Stat */}
+      <div className="text-center mb-8">
+        <div className="w-20 h-20 mx-auto mb-4 rounded-2xl bg-primary/10 flex items-center justify-center">
+          <span className="text-3xl">🔒</span>
+        </div>
+        <div className="text-4xl font-bold text-primary mb-2">100%</div>
+        <div className="text-sm font-medium text-muted-foreground">
+          Anonymous
+        </div>
+      </div>
+
+      {/* Bottom Part: Text Box (Centered content) */}
+      <div className="mt-auto flex items-center justify-center p-4 bg-background/50 rounded-xl text-center">
+        <CheckCircle2Icon className="w-5 h-5 text-primary flex-shrink-0 mr-3" />
+        <p className="text-sm md:text-base font-medium text-muted-foreground">
+          Data stored locally and used only for research
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
 
         {/* CTA */}
         <div className="text-center bg-card border border-border rounded-3xl p-12">

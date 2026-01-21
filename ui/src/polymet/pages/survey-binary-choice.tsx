@@ -78,6 +78,19 @@ export function SurveyBinaryChoice() {
             return false;
         }
       }
+        if (name.includes("climate concern")) {
+          if(topic?.short_name.includes("Climate")) {
+            return true;
+          }
+          return false;
+        }
+
+        if (name.includes("political")){
+          if(topic?.short_name.includes("Climate")){
+            return false;
+          }
+        }
+      
 
       if (isUKAttr) return userCountry === "UK";
       if (isAUAttr) return userCountry === "Australia";
@@ -86,6 +99,7 @@ export function SurveyBinaryChoice() {
              userCountry !== "UK" && 
              userCountry !== "Australia";
       }
+      
       if (isCountryOfResidence){
         return false;
       }
@@ -238,7 +252,7 @@ return (
                 attributes={filteredAttributes}
                 userCountry={userCountry}
                 isSelected={selectedChoice === currentQuestion.candidate1.id}
-                backgroundColor="#ADA9A3"
+                backgroundColor="#DCCCE6"
                 onClick={() => handleSelection(currentQuestion.candidate1.id)}
                 displayName={getCandidateName(
                   (previousPairwiseQuestionsCount + currentQuestionIndex) * 2

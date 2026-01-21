@@ -23,12 +23,12 @@ def populate():
 
     topics_data = [
         {
-            "short_name": "General Citizens' Assembly",
-            "description": 'A citizens’ assembly will be formed to suggest solutions to <span style="color: #7f1425">various issues</span>. In the following questions, you will be asked to choose which person you think would better represent you and people like you, based only on the information shown about their background, experiences, and situation.'
+            "short_name": 'General Citizens\' Assembly',
+            "description": 'Imagine that a citizens\' assembly is being organised to recommend solutions to  <span style="color: #7f1425"> a variety of issues</span>. In the following questions, you will be asked to choose which person you think would better represent you, as someone who shares a similar background, experiences and concerns.'
         },
         {
-            "short_name": "Climate Change Policy Citizens' Assembly",
-            "description": 'A second citizens’ assembly will be formed to focus specifically on <span style="color: #7f1425">climate change issues</span>. You will be asked similar questions as before. Please keep in mind that this assembly focuses on climate change.'
+            "short_name": 'Citizens\' Assembly on Climate Change',
+            "description": 'Imagine that a citizens\' assembly is being organised to focus specifically on <span style="color: #7f1425"> climate change issues</span>. Again, you will be asked to choose which person you think would better represent you, as someone who shares a similar background, experiences, and concerns. <span style="color: #7f1425"> Please keep in mind that this assembly is focused on climate change.</span>'
         }
     ]
 
@@ -90,11 +90,6 @@ def populate():
             "options": ["Asian", "Black", "Mixed or Multiple Race", "White", "Other"]
         },
         {
-            "name": "Residence-Other",
-            "question": "What type of area do you live in?",
-            "options": ["Urban (Large city)", "Suburban", "Small town", "Rural", "Remote rural"]
-        },
-        {
             "name": "Residence-UK",
             "question": "Where do you live?",
             "options": ["London", "South East", "South West", "West Midlands", "East Midlands", "East of England", "Yorkshire and the Humber","North West", "North East", "Wales", "Scotland", "Northern Ireland"]
@@ -137,7 +132,7 @@ def populate():
             "options":["Australian Labor Party", "Liberal Party of Australia", "National Party of Australia", "Australian Greens", "Pauline Hanson's One Nation", "Centre Alliance", "Katter's Australian Party", "An independent", "Other/ None of the above"]
         },
         {
-            "name": "Political Spectrum",
+            "name": "Political Spectrum-Other",
             "question": "In general, how would you describe your political views?",
             "options":["Very Conservative", "Conservative", "Moderate", "Liberal", "Very Liberal"]
         },
