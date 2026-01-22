@@ -148,7 +148,7 @@ export function RankingGrid({
         </div>
       )}
 
-      <div className="space-y-3">
+      <div className="space-y-3 md:max-w-[60%] md:mx-auto">
         {rankedCandidates.map((candidate, index) => (
           <div
             key={candidate.id}
