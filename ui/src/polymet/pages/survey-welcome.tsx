@@ -135,38 +135,57 @@ export function SurveyWelcome() {
             </div>
 
             <div className="flex items-center space-x-2 justify-center pt-6">
-              <Checkbox
-                id="terms"
-                checked={isTermsAccepted}
-                onCheckedChange={(checked) => setIsTermsAccepted(checked as boolean)}
-              />
-              <label
-                htmlFor="terms"
-                className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+  <Checkbox
+    id="terms"
+    checked={isTermsAccepted}
+    onCheckedChange={(checked) => setIsTermsAccepted(checked as boolean)}
+  />
+  <label
+    htmlFor="terms"
+    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+  >
+    Before starting the survey, please accept the{" "}
+    <Dialog>
+      <DialogTrigger asChild>
+        <span className="underline cursor-pointer text-primary hover:text-primary/80">
+          terms and conditions
+        </span>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Terms and Conditions</DialogTitle>
+          <DialogDescription className="pt-4 text-left space-y-4">
+            <p>
+              If you decide to participate in this study, you will be asked to
+              complete an online survey for approximately 10 minutes.
+            </p>
+            <p>
+              The results may be included in a research publication. Participants
+              will not be identified in the results. We will take reasonable
+              measures to protect the security of all your personal information.
+              All data will be de-identified prior to any publication or
+              presentations. We may share your data, de-identified with other
+              researchers in the future.
+            </p>
+
+            {/* --- "Read more" Button Added Here --- */}
+            <div className="pt-2">
+              <a
+                href="../public/Information-Sheet-7.23.24-2.pdf" //
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2"
               >
-                Before starting the survey, please accept the{" "}
-                <Dialog>
-                  <DialogTrigger asChild>
-                    <span className="underline cursor-pointer text-primary hover:text-primary/80">
-                      terms and conditions
-                    </span>
-                  </DialogTrigger>
-                  <DialogContent>
-                    <DialogHeader>
-                      <DialogTitle>Terms and Conditions</DialogTitle>
-                      <DialogDescription className="pt-4 text-left space-y-4">
-                        <p>
-                          If you decide to participate in this study, you will be asked to complete an online survey for approximately 10 minutes.
-                        </p>
-                        <p>
-                          The results may be included in a research publication. Participants will not be identified in the results. We will take reasonable measures to protect the security of all your personal information. All data will be de-identified prior to any publication or presentations. We may share your data, de-identified with other researchers in the future.
-                        </p>
-                      </DialogDescription>
-                    </DialogHeader>
-                  </DialogContent>
-                </Dialog>
-              </label>
+                Read more
+              </a>
             </div>
+            
+          </DialogDescription>
+        </DialogHeader>
+      </DialogContent>
+    </Dialog>
+  </label>
+</div>
 
             <div className="flex justify-center pt-4">
               <Button
