@@ -53,43 +53,21 @@ export function RankingCandidateCard({
         </div>
 
         {/* Attributes grid - responsive layout */}
-        <div className="flex-1 min-w-0">
-          {/* Desktop: Grid layout with candidate name */}
-          <div className="hidden md:grid md:grid-cols-6 gap-3 lg:gap-4 items-center">
-            {/* Removed candidate name */}
-            {attributes.map((attr) => {
-              const displayValue = isCountryAttribute(attr) ? userCountry : candidate[attr];
-              const finalDisplayValue = attr === "Area type" ? displayValue.split('-')[0].trim() : displayValue;
-              return (
-              <div key={attr} className="text-sm min-w-0">
-                <div className="text-muted-foreground text-xs mb-1 truncate">
-                  {attr.split('-')[0].trim()}
-                </div>
-                <div className="font-medium text-xs lg:text-sm break-words">
-                  {finalDisplayValue}
-                </div>
-              </div>
-            );
-          })}
-          </div>
-
-          {/* Mobile: Stacked layout without candidate name */}
-          <div className="md:hidden flex flex-col gap-2 text-xs">
-            {attributes.map((attr) => {
-              const displayValue = isCountryAttribute(attr) ? userCountry : candidate[attr];
-              const finalDisplayValue = attr === "Area type" ? displayValue.split('-')[0].trim() : displayValue;
-              return (
-              <div key={attr} className="flex justify-between items-center w-full min-w-0">
-                <div className="text-muted-foreground text-[10px] truncate mr-2">
+        <div className="flex-1 min-w-0 flex flex-col gap-2 md:gap-3">
+          {attributes.map((attr) => {
+            const displayValue = isCountryAttribute(attr) ? userCountry : candidate[attr];
+            const finalDisplayValue = attr === "Area type" ? displayValue.split('-')[0].trim() : displayValue;
+            return (
+              <div key={attr} className="flex justify-between items-center w-full min-w-0 text-xs md:text-sm">
+                <div className="text-muted-foreground truncate mr-2">
                   {attr.split('-')[0].trim()}
                 </div>
                 <div className="font-medium break-words leading-tight text-right">
                   {finalDisplayValue}
                 </div>
               </div>
-              );
-            })}
-          </div>
+            );
+          })}
         </div>
 
         {/* Action buttons */}
