@@ -148,18 +148,18 @@ export function RankingGrid({
         </div>
       )}
 
-      <div className="space-y-3 md:max-w-[60%] md:mx-auto">
+      <div className="space-y-2 w-full md:mx-auto">
         {rankedCandidates.map((candidate, index) => (
           <div
             key={candidate.id}
             onDragOver={(e) => handleDragOver(e, index)}
             onDragLeave={handleDragLeave}
             className={`
-              flex items-center gap-4 transition-all
+              flex items-center gap-2 transition-all
               ${dragOverIndex === index && draggedIndex !== index ? "border-t-2 border-primary pt-2" : ""}
             `}
           >
-            <div className="text-3xl font-black w-8 text-center text-black select-none">
+            <div className="text-xl font-black w-8 text-center text-black select-none">
               {index + 1}
             </div>
             <div
