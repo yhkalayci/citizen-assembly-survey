@@ -55,7 +55,7 @@ def populate():
     # Attributes (Demographic Questions)
     attributes_data = [
         {
-            "name": "Age Group",
+            "name": "Age group",
             "question": "What is your age group?",
             "options": ["16-29", "30-44", "45-60", "60+"]
         },

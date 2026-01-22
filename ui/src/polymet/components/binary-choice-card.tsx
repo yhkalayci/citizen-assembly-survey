@@ -61,6 +61,7 @@ export function BinaryChoiceCard({
   {attributes.map((attr) => {
     // 1. Logic goes inside curly braces {}
     const displayValue = isCountryAttribute(attr) ? userCountry : candidate[attr];
+    const finalDisplayValue = attr === "Area type" ? displayValue.split('-')[0].trim() : displayValue;
 
     // 2. You must now explicitly call 'return' for the JSX
     return (
@@ -70,7 +71,7 @@ export function BinaryChoiceCard({
       >
         <span className="text-muted-foreground">{attr.split('-')[0].trim()}:</span>
         <span className="font-medium">
-          {displayValue} {/* 3. Use the new variable here */}
+          {finalDisplayValue} {/* 3. Use the new variable here */}
         </span>
       </div>
     );

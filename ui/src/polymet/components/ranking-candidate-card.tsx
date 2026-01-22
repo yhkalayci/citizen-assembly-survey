@@ -59,13 +59,14 @@ export function RankingCandidateCard({
             {/* Removed candidate name */}
             {attributes.map((attr) => {
               const displayValue = isCountryAttribute(attr) ? userCountry : candidate[attr];
+              const finalDisplayValue = attr === "Area type" ? displayValue.split('-')[0].trim() : displayValue;
               return (
               <div key={attr} className="text-sm min-w-0">
                 <div className="text-muted-foreground text-xs mb-1 truncate">
                   {attr.split('-')[0].trim()}
                 </div>
                 <div className="font-medium text-xs lg:text-sm break-words">
-                  {displayValue}
+                  {finalDisplayValue}
                 </div>
               </div>
             );
@@ -73,16 +74,17 @@ export function RankingCandidateCard({
           </div>
 
           {/* Mobile: Stacked layout without candidate name */}
-          <div className="md:hidden grid grid-cols-2 gap-2 text-xs">
+          <div className="md:hidden flex flex-col gap-2 text-xs">
             {attributes.map((attr) => {
               const displayValue = isCountryAttribute(attr) ? userCountry : candidate[attr];
+              const finalDisplayValue = attr === "Area type" ? displayValue.split('-')[0].trim() : displayValue;
               return (
-              <div key={attr} className="min-w-0">
-                <div className="text-muted-foreground text-[10px] mb-0.5 truncate">
+              <div key={attr} className="flex justify-between items-center w-full min-w-0">
+                <div className="text-muted-foreground text-[10px] truncate mr-2">
                   {attr.split('-')[0].trim()}
                 </div>
-                <div className="font-medium break-words leading-tight">
-                  {displayValue}
+                <div className="font-medium break-words leading-tight text-right">
+                  {finalDisplayValue}
                 </div>
               </div>
               );
