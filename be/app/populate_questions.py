@@ -103,7 +103,7 @@ def populate():
         {
             "name": "Area type",
             "question": "Which of the following best describes the area you live in?",
-            "options": ["Urban - city or dense metropolitan area", "Suburban - town or residential area near a city", "Rural -  village, countryside, or sparsely populated area", "Other"]
+            "options": ["Urban - city or dense metropolitan area", "Suburban - town or residential area near a city", "Rural -  village, countryside, or sparsely populated area"]
         },
         {
             "name": "Education level-Other",
