@@ -5,6 +5,7 @@ import { SurveyProgress } from "@/polymet/components/survey-progress";
 import { Button } from "@/components/ui/button";
 import { useSurvey } from "@/context/survey-context";
 import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
+import { Input } from "@/components/ui/input";
 import { getVisibleDemographicQuestions, getTotalQuestionsCount } from "@/lib/survey-utils";
 import { useEffect } from "react";
 
@@ -52,6 +53,8 @@ export function SurveyBackground() {
   const currentIndex = parseInt(questionId || "1") - 1;
   const currentQuestion = visibleQuestions[currentIndex];
   const currentQuestionId = currentQuestion?.id;
+  const currentAnswer = currentQuestionId ? responses.demographic_info[currentQuestionId] ?? "" : "";
+  const hasOptions = !!(currentQuestion?.options && currentQuestion.options.length > 0);
 
   // 6. Handle "Question Not Found" and Fallback
   useEffect(() => {
@@ -79,7 +82,9 @@ export function SurveyBackground() {
   };
 
   const handleNext = async () => {
-    if (!currentQuestionId || !responses.demographic_info[currentQuestionId]) return;
+    if (!currentQuestionId) return;
+    const currentValue = responses.demographic_info[currentQuestionId];
+    if (!currentValue || (typeof currentValue === "string" && currentValue.trim().length === 0)) return;
     
     // Navigate based on the visibleQuestions array length
     if (currentIndex < visibleQuestions.length - 1) {
@@ -142,29 +147,35 @@ export function SurveyBackground() {
                 <TextToSpeechButton text={currentQuestion.question} />
               </div>
               <div className="space-y-3">
-                {currentQuestion.options.map((option) => (
-                  <label
-                    key={option}
-                    className="flex items-center gap-3 p-4 border border-border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors"
-                  >
-                    <input
-                      type="radio"
-                      name="background-question"
-                      value={option}
-                      checked={
-                        responses.demographic_info[currentQuestionId] === option
-                      }
-                      onChange={(e) => handleAnswer(e.target.value)}
-                      className="w-4 h-4"
-                    />
-                    <span className="text-foreground">{option}</span>
-                  </label>
-                ))}
+                {hasOptions ? (
+                  currentQuestion.options?.map((option) => (
+                    <label
+                      key={option}
+                      className="flex items-center gap-3 p-4 border border-border rounded-lg cursor-pointer hover:bg-muted/50 transition-colors"
+                    >
+                      <input
+                        type="radio"
+                        name="background-question"
+                        value={option}
+                        checked={currentAnswer === option}
+                        onChange={(e) => handleAnswer(e.target.value)}
+                        className="w-4 h-4"
+                      />
+                      <span className="text-foreground">{option}</span>
+                    </label>
+                  ))
+                ) : (
+                  <Input
+                    value={currentAnswer}
+                    onChange={(e) => handleAnswer(e.target.value)}
+                    placeholder="Enter your response"
+                  />
+                )}
               </div>
             </div>
             
             <div className="space-y-3">
-              {!responses.demographic_info[currentQuestionId] && (
+              {(!currentAnswer || currentAnswer.trim().length === 0) && (
                 <p className="text-sm text-muted-foreground text-center">
                   Please select an answer to continue
                 </p>
@@ -174,7 +185,7 @@ export function SurveyBackground() {
                   Back
                 </Button>
                 <Button
-                  disabled={!responses.demographic_info[currentQuestionId]}
+                  disabled={!currentAnswer || currentAnswer.trim().length === 0}
                   size="lg"
                   onClick={handleNext}
                 >

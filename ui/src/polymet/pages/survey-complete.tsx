@@ -357,9 +357,21 @@ export function SurveyComplete() {
               </div> */}
 
               <div className="pt-4">
-                <Link to="/">
-                  <Button variant="outline">Return to Home</Button>
-                </Link>
+                <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                  <Button asChild size="lg" className="px-8">
+                    <a
+                      // href="https://app.prolific.com/submissions/complete?cc=C1GAAVJI"
+                      href="https://app.prolific.com/submissions/complete?cc=C10IMHWA"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Return to Prolific and Complete Your Submission
+                    </a>
+                  </Button>
+                  <Link to="/">
+                    <Button variant="outline">Return to Home</Button>
+                  </Link>
+                </div>
               </div>
             </div>
           </SurveyCard>
