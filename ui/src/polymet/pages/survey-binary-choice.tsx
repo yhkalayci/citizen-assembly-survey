@@ -230,7 +230,7 @@ return (
             </p> */}
             <div className="flex items-start gap-2">
               <h2 className="text-2xl font-bold flex-1">
-                Which person do you feel would better represent you, as someone who shares a similar background, experiences and concerns?
+                Which person do you feel would better represent you, as someone who shares a similar background, experiences, and concerns?
               </h2>
               <TextToSpeechButton text="Which person do you feel would better represent you, as someone who shares a similar background, experiences and concerns?" className="mt-1" />
             </div>

@@ -171,7 +171,7 @@ export function SurveyWelcome() {
             {/* --- "Read more" Button Added Here --- */}
             <div className="pt-2">
               <a
-                href="../public/Information-Sheet-7.23.24-2.pdf" //
+                href="/Information-Sheet-7.23.24-2.pdf" //
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2"

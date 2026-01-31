@@ -371,9 +371,9 @@ export function SurveyRanking() {
             <div className="space-y-4">
               <div className="flex items-start gap-2">
                 <h2 className="text-2xl font-semibold flex-1">
-                 Please rank the people below by how well you feel they would represent you, based on similar background, experiences and concerns (1 = best, 5 = least).
+                 Please rank the people below by how well you feel they would represent you, based on similar background, experiences, and concerns (1 = represents you most, 5 = represents you least).
                 </h2>
-                <TextToSpeechButton text="Please rank the people below by how well you feel they would represent you, based on similar background, experiences and concerns (1 being the best, 5 being the least)" className="mt-1" />
+                <TextToSpeechButton text="Please rank the people below by how well you feel they would represent you, based on similar background, experiences, and concerns (1 means:represents you most, 5 means: represents you least)." className="mt-1" />
               </div>
               <div className="bg-muted/50 border border-border rounded-lg p-4">
                 <p className="text text-muted-foreground">

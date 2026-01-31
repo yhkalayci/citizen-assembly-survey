@@ -27,8 +27,10 @@ def generate_random_candidate(attributes, participant_answers=None):
                 t_i = participant_answers.get(str(attr.id)) or participant_answers.get(attr.id)
             
             options = attr.options
-            if attr.name == "Disability":
+            if attr.name.find("Disability") != -1:
                 options = [o for o in options if o != "Prefer not to say"]
+            if attr.name.find("Gender") == -1:
+                options = [o for o in options if o.find("Other") == -1]
             selected_value = None
             
             if t_i and t_i in options:

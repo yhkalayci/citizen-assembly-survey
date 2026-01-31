@@ -28,7 +28,7 @@ def populate():
         },
         {
             "short_name": 'Citizens\' Assembly on Climate Change',
-            "description": 'Imagine that a citizens\' assembly is being organised to focus specifically on <span style="color: #7f1425"> climate change issues</span>. Again, you will be asked to choose which person you think would better represent you, as someone who shares a similar background, experiences, and concerns. <span style="color: #7f1425"> Please keep in mind that this assembly is focused on climate change.</span>'
+            "description": 'Now, imagine that a citizens\' assembly is being organised to focus specifically on <span style="color: #7f1425"> climate change issues</span>. Again, you will be asked to choose which person you think would better represent you, as someone who shares a similar background, experiences, and concerns. <span style="color: #7f1425"> Please keep in mind that this assembly is focused on climate change.</span>'
         }
     ]
 
@@ -93,7 +93,7 @@ def populate():
         {
             "name": "Area type",
             "question": "Which of the following best describes the area you live in?",
-            "options": ["Urban - city or dense metropolitan area", "Suburban - town or residential area near a city", "Rural -  village, countryside, or sparsely populated area", "Other"]
+            "options": ["Urban - city or dense metropolitan area", "Suburban - town or residential area near a city", "Rural -  village, countryside, or sparsely populated area"]
         },
         {
             "name": "Education level-Other",
