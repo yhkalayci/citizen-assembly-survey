@@ -300,7 +300,7 @@ export function SurveyComplete() {
               </div> */}
 
               {/* Lottery Section */}
-              <div className="bg-primary/5 border border-primary/20 rounded-lg p-6 max-w-xl mx-auto text-left">
+              {/* <div className="bg-primary/5 border border-primary/20 rounded-lg p-6 max-w-xl mx-auto text-left">
                 {!lotterySubmitted ? (
                     <form onSubmit={handleLotterySubmit} className="space-y-4">
                         <div className="space-y-2 text-center sm:text-left">
@@ -354,7 +354,7 @@ export function SurveyComplete() {
                         </p>
                     </div>
                 )}
-              </div>
+              </div> */}
 
               <div className="pt-4">
                 <Link to="/">
