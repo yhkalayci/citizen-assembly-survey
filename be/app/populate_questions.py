@@ -72,19 +72,14 @@ def populate():
         {
             "name": "Country of Residence",
             "question": "In which country do you permanently live?",
-            "options": ["UK", "Australia", "Other"]
+            "options": ["UK", "Other"]
         },
         {
             "name": "Ethnicity-UK",
             "question": "Which of the following best describes your ethnic background?",
             "options": ["Asian", "Black", "Mixed or Multiple Race", "White", "Other"]
         },
-        {
-            "name": "Ethnicity-Australia",
-            "question": "Which of the following best describes your ethnic background?",
-            "options": ["Asian", "Black", "Indigenous Australian", "Mixed or Multiple Race", "White", "Other"]
-        },
-        {
+               {
             "name": "Ethnicity-Other",
             "question": "Which of the following best describes your ethnic background?",
             "options": ["Asian", "Black", "Mixed or Multiple Race", "White", "Other"]
@@ -94,11 +89,6 @@ def populate():
             "question": "Where do you live?",
             "options": ["London", "South East", "South West", "West Midlands", "East Midlands", "East of England", "Yorkshire and the Humber","North West", "North East", "Wales", "Scotland", "Northern Ireland"]
 
-        },
-        {
-            "name": "Region of residence-Australia",
-            "question": "Where do you live?",
-            "options": ["ACT","New South Wales", "Northern Territory", "Queensland", "South Australia", "Tasmania", "Victoria", "Western Australia"]
         },
         {
             "name": "Area type",
@@ -116,20 +106,10 @@ def populate():
             "options": ["No qualifications", "GCSEs or equivalent", "A-levels or equivalent", "Apprenticeship qualification", "Bachelor's degree", "Postgraduate degree"]
 
         },
-        {
-            "name": "Education level-Australia",
-            "question": "What is the highest level of education you have completed?",
-            "options": ["No qualifications", "High school qualifications up to Year 11", "Year 12 qualification", "Diploma/ Advanced Diploma/ Certificate 3 or 4", "Bachelor's degree", "Postgraduate degree"]
-        },
-        {
+        { 
             "name": "Political alignment-UK",
             "question": "Generally speaking, which of the following political parties do you feel most closely aligns with your views?",
             "options":["Conservative", "Green", "Labour", "Liberal Democrat", "Plaid Cymru", "Reform", "Scottish National Party", "Other/ None of the above"]
-        },
-        {
-            "name": "Political alignment-Australia",
-            "question": "Generally speaking, which of the following political parties do you feel most closely aligns with your views?",
-            "options":["Australian Labor Party", "Liberal Party of Australia", "National Party of Australia", "Australian Greens", "Pauline Hanson's One Nation", "Centre Alliance", "Katter's Australian Party", "An independent", "Other/ None of the above"]
         },
         {
             "name": "Political alignment-Other",
