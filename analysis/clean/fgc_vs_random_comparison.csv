@@ -1,0 +1,761 @@
+level,feature,label,population_ratio,fgc_median,rand_median
+1,Age group,16-29,0.1724137931034483,0.9852216748768474,0.9852216748768474
+1,Age group,30-44,0.2655172413793103,1.0620689655172413,1.0620689655172413
+1,Age group,45-60,0.3258620689655172,1.0026525198938991,1.0862068965517242
+1,Age group,60+,0.23620689655172414,0.9448275862068966,0.9973180076628352
+1,Area type,Rural,0.18620689655172415,1.064039408866995,0.9310344827586207
+1,Area type,Suburban,0.5655172413793104,1.0282131661442007,0.9835082458770615
+1,Area type,Urban,0.2482758620689655,0.993103448275862,0.993103448275862
+1,Disability status,No,0.7396551724137931,0.9862068965517241,0.9862068965517241
+1,Disability status,Prefer not to say,0.021551724137931036,0.8620689655172414,0.8620689655172414
+1,Disability status,Yes,0.23879310344827587,1.0613026819923372,0.9551724137931035
+1,Education level,A-levels or equivalent,0.2189655172413793,0.9731800766283525,0.9731800766283525
+1,Education level,Apprenticeship qualification,0.05172413793103448,1.0344827586206895,1.0344827586206895
+1,Education level,Bachelor's degree,0.4103448275862069,1.0258620689655171,1.0258620689655171
+1,Education level,GCSEs or equivalent,0.11551724137931034,1.1551724137931034,0.9241379310344827
+1,Education level,No qualifications,0.006896551724137931,inf,inf
+1,Education level,Postgraduate degree,0.19655172413793104,0.9827586206896551,0.9827586206896551
+1,Ethnicity,Asian,0.0603448275862069,1.206896551724138,1.206896551724138
+1,Ethnicity,Black,0.04827586206896552,0.9655172413793103,0.9655172413793103
+1,Ethnicity,Mixed or Multiple Race,0.02413793103448276,0.9655172413793103,0.9655172413793103
+1,Ethnicity,Other,0.009482758620689655,inf,inf
+1,Ethnicity,White,0.8577586206896551,1.0091277890466532,1.0091277890466532
+1,Gender,Female,0.5241379310344828,0.9983579638752053,0.9983579638752053
+1,Gender,Male,0.4706896551724138,0.9909255898366607,0.9909255898366607
+1,Gender,Other,0.005172413793103448,inf,inf
+1,Political alignment,Conservative,0.15258620689655172,1.017241379310345,1.017241379310345
+1,Political alignment,Green,0.13620689655172413,1.089655172413793,1.089655172413793
+1,Political alignment,Labour,0.3103448275862069,1.0344827586206897,0.9549071618037135
+1,Political alignment,Liberal Democrat,0.10431034482758621,1.043103448275862,1.043103448275862
+1,Political alignment,Other/ None of the above,0.1146551724137931,1.1465517241379308,0.9172413793103448
+1,Political alignment,Plaid Cymru,0.008620689655172414,inf,inf
+1,Political alignment,Reform,0.1482758620689655,0.9885057471264368,0.9885057471264368
+1,Political alignment,Scottish National Party,0.025,1.0,1.0
+1,Region of residence,East Midlands,0.08793103448275862,0.8793103448275861,1.1724137931034482
+1,Region of residence,East of England,0.07241379310344828,0.9655172413793105,1.4482758620689655
+1,Region of residence,London,0.12844827586206897,1.0275862068965518,1.0275862068965518
+1,Region of residence,North East,0.04827586206896552,0.9655172413793103,0.9655172413793103
+1,Region of residence,North West,0.11810344827586207,1.1810344827586206,0.9448275862068966
+1,Region of residence,Northern Ireland,0.019827586206896553,0.7931034482758621,0.7931034482758621
+1,Region of residence,Scotland,0.07672413793103448,1.0229885057471264,1.0229885057471264
+1,Region of residence,South East,0.12844827586206897,1.0275862068965518,1.0275862068965518
+1,Region of residence,South West,0.09482758620689655,1.264367816091954,1.264367816091954
+1,Region of residence,Wales,0.04396551724137931,1.7586206896551722,0.8793103448275861
+1,Region of residence,West Midlands,0.08879310344827586,0.8879310344827586,1.1839080459770115
+1,Region of residence,Yorkshire and the Humber,0.09224137931034483,0.9224137931034483,1.0761494252873565
+2,Age group x Area type,16-29 | Rural,0.017241379310344827,0.689655172413793,inf
+2,Age group x Area type,16-29 | Suburban,0.08362068965517241,1.1149425287356323,0.8362068965517241
+2,Age group x Area type,16-29 | Urban,0.07155172413793104,0.9540229885057472,0.9540229885057472
+2,Age group x Area type,30-44 | Rural,0.03793103448275862,1.5172413793103448,1.5172413793103448
+2,Age group x Area type,30-44 | Suburban,0.15172413793103448,1.0114942528735633,1.0114942528735633
+2,Age group x Area type,30-44 | Urban,0.07586206896551724,1.0114942528735633,1.0114942528735633
+2,Age group x Area type,45-60 | Rural,0.06206896551724138,0.8275862068965517,0.8275862068965517
+2,Age group x Area type,45-60 | Suburban,0.1939655172413793,0.9698275862068965,1.1083743842364533
+2,Age group x Area type,45-60 | Urban,0.06982758620689655,0.9310344827586208,1.396551724137931
+2,Age group x Area type,60+ | Rural,0.06896551724137931,0.9195402298850575,0.9195402298850575
+2,Age group x Area type,60+ | Suburban,0.13620689655172413,1.089655172413793,1.089655172413793
+2,Age group x Area type,60+ | Urban,0.03103448275862069,1.2413793103448274,1.2413793103448274
+2,Age group x Disability status,16-29 | No,0.13706896551724138,1.0051724137931035,0.9137931034482759
+2,Age group x Disability status,16-29 | Prefer not to say,0.005172413793103448,inf,inf
+2,Age group x Disability status,16-29 | Yes,0.03017241379310345,1.206896551724138,1.206896551724138
+2,Age group x Disability status,30-44 | No,0.19655172413793104,1.0529556650246306,1.123152709359606
+2,Age group x Disability status,30-44 | Prefer not to say,0.008620689655172414,inf,inf
+2,Age group x Disability status,30-44 | Yes,0.0603448275862069,1.206896551724138,1.206896551724138
+2,Age group x Disability status,45-60 | No,0.24051724137931035,0.9620689655172414,0.9620689655172414
+2,Age group x Disability status,45-60 | Prefer not to say,0.0034482758620689655,inf,inf
+2,Age group x Disability status,45-60 | Yes,0.08189655172413793,1.0919540229885059,1.0919540229885059
+2,Age group x Disability status,60+ | No,0.16551724137931034,0.9458128078817735,0.9458128078817735
+2,Age group x Disability status,60+ | Prefer not to say,0.004310344827586207,inf,inf
+2,Age group x Disability status,60+ | Yes,0.06637931034482758,1.3275862068965516,0.8850574712643677
+2,Age group x Education level,16-29 | A-levels or equivalent,0.06293103448275862,0.839080459770115,0.839080459770115
+2,Age group x Education level,16-29 | Apprenticeship qualification,0.0017241379310344827,inf,inf
+2,Age group x Education level,16-29 | Bachelor's degree,0.07155172413793104,0.9540229885057472,0.9540229885057472
+2,Age group x Education level,16-29 | GCSEs or equivalent,0.01293103448275862,inf,inf
+2,Age group x Education level,16-29 | Postgraduate degree,0.02327586206896552,0.9310344827586207,0.9310344827586207
+2,Age group x Education level,30-44 | A-levels or equivalent,0.045689655172413794,0.9137931034482758,0.9137931034482758
+2,Age group x Education level,30-44 | Apprenticeship qualification,0.017241379310344827,inf,0.689655172413793
+2,Age group x Education level,30-44 | Bachelor's degree,0.11724137931034483,1.1724137931034482,1.1724137931034482
+2,Age group x Education level,30-44 | GCSEs or equivalent,0.01810344827586207,inf,0.7241379310344828
+2,Age group x Education level,30-44 | No qualifications,0.0008620689655172414,inf,inf
+2,Age group x Education level,30-44 | Postgraduate degree,0.06637931034482758,0.8850574712643677,1.3275862068965516
+2,Age group x Education level,45-60 | A-levels or equivalent,0.06724137931034482,1.1206896551724137,0.896551724137931
+2,Age group x Education level,45-60 | Apprenticeship qualification,0.016379310344827588,0.6551724137931034,0.6551724137931034
+2,Age group x Education level,45-60 | Bachelor's degree,0.13275862068965516,1.0620689655172413,1.0620689655172413
+2,Age group x Education level,45-60 | GCSEs or equivalent,0.04224137931034483,1.2672413793103448,0.8448275862068966
+2,Age group x Education level,45-60 | No qualifications,0.002586206896551724,inf,inf
+2,Age group x Education level,45-60 | Postgraduate degree,0.06465517241379311,1.293103448275862,0.8620689655172414
+2,Age group x Education level,60+ | A-levels or equivalent,0.04310344827586207,0.8620689655172414,0.8620689655172414
+2,Age group x Education level,60+ | Apprenticeship qualification,0.016379310344827588,0.6551724137931034,inf
+2,Age group x Education level,60+ | Bachelor's degree,0.08879310344827586,1.1839080459770115,1.1839080459770115
+2,Age group x Education level,60+ | GCSEs or equivalent,0.04224137931034483,1.6896551724137931,0.8448275862068966
+2,Age group x Education level,60+ | No qualifications,0.0034482758620689655,inf,inf
+2,Age group x Education level,60+ | Postgraduate degree,0.04224137931034483,0.8448275862068966,0.8448275862068966
+2,Age group x Ethnicity,16-29 | Asian,0.026724137931034484,1.0689655172413792,1.0689655172413792
+2,Age group x Ethnicity,16-29 | Black,0.013793103448275862,inf,inf
+2,Age group x Ethnicity,16-29 | Mixed or Multiple Race,0.007758620689655172,inf,inf
+2,Age group x Ethnicity,16-29 | Other,0.00603448275862069,inf,inf
+2,Age group x Ethnicity,16-29 | White,0.11810344827586207,0.9448275862068966,0.9448275862068966
+2,Age group x Ethnicity,30-44 | Asian,0.01896551724137931,0.7586206896551724,0.7586206896551724
+2,Age group x Ethnicity,30-44 | Black,0.021551724137931036,0.8620689655172414,0.8620689655172414
+2,Age group x Ethnicity,30-44 | Mixed or Multiple Race,0.009482758620689655,inf,inf
+2,Age group x Ethnicity,30-44 | Other,0.0008620689655172414,inf,inf
+2,Age group x Ethnicity,30-44 | White,0.21465517241379312,1.0732758620689655,1.0732758620689655
+2,Age group x Ethnicity,45-60 | Asian,0.01293103448275862,inf,inf
+2,Age group x Ethnicity,45-60 | Black,0.01206896551724138,inf,inf
+2,Age group x Ethnicity,45-60 | Mixed or Multiple Race,0.006896551724137931,inf,inf
+2,Age group x Ethnicity,45-60 | Other,0.002586206896551724,inf,inf
+2,Age group x Ethnicity,45-60 | White,0.2913793103448276,0.971264367816092,1.0595611285266457
+2,Age group x Ethnicity,60+ | Asian,0.0017241379310344827,inf,inf
+2,Age group x Ethnicity,60+ | Black,0.0008620689655172414,inf,inf
+2,Age group x Ethnicity,60+ | White,0.2336206896551724,0.9344827586206896,1.0383141762452106
+2,Age group x Gender,16-29 | Female,0.09224137931034483,0.9224137931034483,0.9224137931034483
+2,Age group x Gender,16-29 | Male,0.07758620689655173,1.0344827586206897,1.0344827586206897
+2,Age group x Gender,16-29 | Other,0.002586206896551724,inf,inf
+2,Age group x Gender,30-44 | Female,0.14051724137931035,0.9367816091954023,1.1241379310344828
+2,Age group x Gender,30-44 | Male,0.125,1.0,1.0
+2,Age group x Gender,45-60 | Female,0.16810344827586207,0.9605911330049262,1.120689655172414
+2,Age group x Gender,45-60 | Male,0.1560344827586207,1.0402298850574714,1.0402298850574714
+2,Age group x Gender,45-60 | Other,0.0017241379310344827,inf,inf
+2,Age group x Gender,60+ | Female,0.12327586206896551,0.9862068965517241,0.9862068965517241
+2,Age group x Gender,60+ | Male,0.11206896551724138,0.896551724137931,1.1206896551724137
+2,Age group x Gender,60+ | Other,0.0008620689655172414,inf,inf
+2,Age group x Political alignment,16-29 | Conservative,0.014655172413793103,inf,0.5862068965517241
+2,Age group x Political alignment,16-29 | Green,0.04310344827586207,0.8620689655172414,0.8620689655172414
+2,Age group x Political alignment,16-29 | Labour,0.056896551724137934,1.1379310344827587,1.1379310344827587
+2,Age group x Political alignment,16-29 | Liberal Democrat,0.017241379310344827,0.689655172413793,inf
+2,Age group x Political alignment,16-29 | Other/ None of the above,0.025,1.0,1.0
+2,Age group x Political alignment,16-29 | Plaid Cymru,0.0008620689655172414,inf,inf
+2,Age group x Political alignment,16-29 | Reform,0.013793103448275862,0.5517241379310345,inf
+2,Age group x Political alignment,16-29 | Scottish National Party,0.0008620689655172414,inf,inf
+2,Age group x Political alignment,30-44 | Conservative,0.028448275862068967,1.1379310344827587,1.1379310344827587
+2,Age group x Political alignment,30-44 | Green,0.03793103448275862,1.5172413793103448,1.5172413793103448
+2,Age group x Political alignment,30-44 | Labour,0.0939655172413793,0.939655172413793,0.939655172413793
+2,Age group x Political alignment,30-44 | Liberal Democrat,0.03189655172413793,1.2758620689655171,1.2758620689655171
+2,Age group x Political alignment,30-44 | Other/ None of the above,0.03706896551724138,1.482758620689655,1.482758620689655
+2,Age group x Political alignment,30-44 | Plaid Cymru,0.002586206896551724,inf,inf
+2,Age group x Political alignment,30-44 | Reform,0.025,1.0,1.0
+2,Age group x Political alignment,30-44 | Scottish National Party,0.008620689655172414,inf,inf
+2,Age group x Political alignment,45-60 | Conservative,0.06206896551724138,1.2413793103448274,1.2413793103448274
+2,Age group x Political alignment,45-60 | Green,0.034482758620689655,1.379310344827586,1.379310344827586
+2,Age group x Political alignment,45-60 | Labour,0.1,1.0,1.3333333333333335
+2,Age group x Political alignment,45-60 | Liberal Democrat,0.03017241379310345,1.206896551724138,1.206896551724138
+2,Age group x Political alignment,45-60 | Other/ None of the above,0.028448275862068967,1.1379310344827587,1.1379310344827587
+2,Age group x Political alignment,45-60 | Plaid Cymru,0.0034482758620689655,inf,inf
+2,Age group x Political alignment,45-60 | Reform,0.056896551724137934,1.1379310344827587,1.1379310344827587
+2,Age group x Political alignment,45-60 | Scottish National Party,0.010344827586206896,inf,inf
+2,Age group x Political alignment,60+ | Conservative,0.04741379310344827,0.9482758620689654,1.8965517241379308
+2,Age group x Political alignment,60+ | Green,0.020689655172413793,0.8275862068965517,0.8275862068965517
+2,Age group x Political alignment,60+ | Labour,0.059482758620689656,1.1896551724137931,1.1896551724137931
+2,Age group x Political alignment,60+ | Liberal Democrat,0.025,1.0,1.0
+2,Age group x Political alignment,60+ | Other/ None of the above,0.02413793103448276,0.9655172413793103,0.9655172413793103
+2,Age group x Political alignment,60+ | Plaid Cymru,0.0017241379310344827,inf,inf
+2,Age group x Political alignment,60+ | Reform,0.052586206896551725,1.0517241379310345,1.0517241379310345
+2,Age group x Political alignment,60+ | Scottish National Party,0.005172413793103448,inf,inf
+2,Age group x Region of residence,16-29 | East Midlands,0.010344827586206896,inf,inf
+2,Age group x Region of residence,16-29 | East of England,0.010344827586206896,inf,inf
+2,Age group x Region of residence,16-29 | London,0.03706896551724138,1.482758620689655,1.482758620689655
+2,Age group x Region of residence,16-29 | North East,0.00603448275862069,inf,inf
+2,Age group x Region of residence,16-29 | North West,0.027586206896551724,1.103448275862069,1.103448275862069
+2,Age group x Region of residence,16-29 | Northern Ireland,0.002586206896551724,inf,inf
+2,Age group x Region of residence,16-29 | Scotland,0.008620689655172414,inf,inf
+2,Age group x Region of residence,16-29 | South East,0.021551724137931036,0.8620689655172414,0.8620689655172414
+2,Age group x Region of residence,16-29 | South West,0.011206896551724138,inf,inf
+2,Age group x Region of residence,16-29 | Wales,0.00603448275862069,inf,inf
+2,Age group x Region of residence,16-29 | West Midlands,0.016379310344827588,0.6551724137931034,inf
+2,Age group x Region of residence,16-29 | Yorkshire and the Humber,0.014655172413793103,inf,inf
+2,Age group x Region of residence,30-44 | East Midlands,0.022413793103448276,0.8965517241379309,0.8965517241379309
+2,Age group x Region of residence,30-44 | East of England,0.019827586206896553,0.7931034482758621,0.7931034482758621
+2,Age group x Region of residence,30-44 | London,0.03793103448275862,1.5172413793103448,1.5172413793103448
+2,Age group x Region of residence,30-44 | North East,0.013793103448275862,inf,inf
+2,Age group x Region of residence,30-44 | North West,0.02327586206896552,0.9310344827586207,0.9310344827586207
+2,Age group x Region of residence,30-44 | Northern Ireland,0.004310344827586207,inf,inf
+2,Age group x Region of residence,30-44 | Scotland,0.020689655172413793,0.8275862068965517,0.8275862068965517
+2,Age group x Region of residence,30-44 | South East,0.03620689655172414,1.4482758620689655,1.4482758620689655
+2,Age group x Region of residence,30-44 | South West,0.02586206896551724,1.0344827586206895,1.0344827586206895
+2,Age group x Region of residence,30-44 | Wales,0.014655172413793103,inf,inf
+2,Age group x Region of residence,30-44 | West Midlands,0.025,1.0,1.0
+2,Age group x Region of residence,30-44 | Yorkshire and the Humber,0.021551724137931036,0.8620689655172414,0.8620689655172414
+2,Age group x Region of residence,45-60 | East Midlands,0.03103448275862069,1.2413793103448274,1.2413793103448274
+2,Age group x Region of residence,45-60 | East of England,0.021551724137931036,0.8620689655172414,0.8620689655172414
+2,Age group x Region of residence,45-60 | London,0.03879310344827586,0.7758620689655172,1.1637931034482758
+2,Age group x Region of residence,45-60 | North East,0.015517241379310345,inf,inf
+2,Age group x Region of residence,45-60 | North West,0.03793103448275862,1.5172413793103448,1.5172413793103448
+2,Age group x Region of residence,45-60 | Northern Ireland,0.00603448275862069,inf,inf
+2,Age group x Region of residence,45-60 | Scotland,0.028448275862068967,1.1379310344827587,1.1379310344827587
+2,Age group x Region of residence,45-60 | South East,0.03793103448275862,0.7586206896551724,1.5172413793103448
+2,Age group x Region of residence,45-60 | South West,0.029310344827586206,1.1724137931034482,1.1724137931034482
+2,Age group x Region of residence,45-60 | Wales,0.014655172413793103,inf,inf
+2,Age group x Region of residence,45-60 | West Midlands,0.03189655172413793,1.2758620689655171,1.2758620689655171
+2,Age group x Region of residence,45-60 | Yorkshire and the Humber,0.032758620689655175,1.3103448275862069,1.3103448275862069
+2,Age group x Region of residence,60+ | East Midlands,0.02413793103448276,0.9655172413793103,0.9655172413793103
+2,Age group x Region of residence,60+ | East of England,0.020689655172413793,0.8275862068965517,0.8275862068965517
+2,Age group x Region of residence,60+ | London,0.014655172413793103,inf,inf
+2,Age group x Region of residence,60+ | North East,0.01293103448275862,inf,inf
+2,Age group x Region of residence,60+ | North West,0.029310344827586206,1.1724137931034482,1.1724137931034482
+2,Age group x Region of residence,60+ | Northern Ireland,0.006896551724137931,inf,inf
+2,Age group x Region of residence,60+ | Scotland,0.01896551724137931,0.7586206896551724,0.7586206896551724
+2,Age group x Region of residence,60+ | South East,0.032758620689655175,1.3103448275862069,1.3103448275862069
+2,Age group x Region of residence,60+ | South West,0.028448275862068967,1.1379310344827587,1.1379310344827587
+2,Age group x Region of residence,60+ | Wales,0.008620689655172414,inf,inf
+2,Age group x Region of residence,60+ | West Midlands,0.015517241379310345,inf,inf
+2,Age group x Region of residence,60+ | Yorkshire and the Humber,0.02327586206896552,0.9310344827586207,0.9310344827586207
+2,Area type x Disability status,Rural | No,0.13448275862068965,0.896551724137931,1.0758620689655172
+2,Area type x Disability status,Rural | Prefer not to say,0.0034482758620689655,inf,inf
+2,Area type x Disability status,Rural | Yes,0.04827586206896552,0.9655172413793103,0.9655172413793103
+2,Area type x Disability status,Suburban | No,0.41120689655172415,0.9977814401622718,0.9675456389452334
+2,Area type x Disability status,Suburban | Prefer not to say,0.016379310344827588,inf,inf
+2,Area type x Disability status,Suburban | Yes,0.13793103448275862,1.103448275862069,1.103448275862069
+2,Area type x Disability status,Urban | No,0.1939655172413793,0.9698275862068965,0.9698275862068965
+2,Area type x Disability status,Urban | Prefer not to say,0.0017241379310344827,inf,inf
+2,Area type x Disability status,Urban | Yes,0.052586206896551725,1.0517241379310345,1.0517241379310345
+2,Area type x Education level,Rural | A-levels or equivalent,0.04396551724137931,0.8793103448275861,1.7586206896551722
+2,Area type x Education level,Rural | Apprenticeship qualification,0.017241379310344827,0.689655172413793,0.689655172413793
+2,Area type x Education level,Rural | Bachelor's degree,0.06293103448275862,0.839080459770115,1.2586206896551724
+2,Area type x Education level,Rural | GCSEs or equivalent,0.027586206896551724,1.103448275862069,1.103448275862069
+2,Area type x Education level,Rural | Postgraduate degree,0.034482758620689655,1.379310344827586,1.379310344827586
+2,Area type x Education level,Suburban | A-levels or equivalent,0.13017241379310346,1.0413793103448277,1.0413793103448277
+2,Area type x Education level,Suburban | Apprenticeship qualification,0.03017241379310345,1.206896551724138,1.206896551724138
+2,Area type x Education level,Suburban | Bachelor's degree,0.23620689655172414,1.049808429118774,1.049808429118774
+2,Area type x Education level,Suburban | GCSEs or equivalent,0.06551724137931035,1.3103448275862069,0.8735632183908048
+2,Area type x Education level,Suburban | No qualifications,0.005172413793103448,inf,inf
+2,Area type x Education level,Suburban | Postgraduate degree,0.09827586206896552,0.9827586206896551,0.9827586206896551
+2,Area type x Education level,Urban | A-levels or equivalent,0.04482758620689655,0.8965517241379309,0.8965517241379309
+2,Area type x Education level,Urban | Apprenticeship qualification,0.004310344827586207,inf,inf
+2,Area type x Education level,Urban | Bachelor's degree,0.11120689655172414,1.0008620689655172,1.1120689655172413
+2,Area type x Education level,Urban | GCSEs or equivalent,0.022413793103448276,0.8965517241379309,inf
+2,Area type x Education level,Urban | No qualifications,0.0017241379310344827,inf,inf
+2,Area type x Education level,Urban | Postgraduate degree,0.06379310344827586,1.2758620689655171,0.8505747126436782
+2,Area type x Ethnicity,Rural | Asian,0.0017241379310344827,inf,inf
+2,Area type x Ethnicity,Rural | Other,0.0008620689655172414,inf,inf
+2,Area type x Ethnicity,Rural | White,0.18362068965517242,1.0492610837438425,0.9181034482758621
+2,Area type x Ethnicity,Suburban | Asian,0.032758620689655175,1.3103448275862069,1.3103448275862069
+2,Area type x Ethnicity,Suburban | Black,0.022413793103448276,0.8965517241379309,0.8965517241379309
+2,Area type x Ethnicity,Suburban | Mixed or Multiple Race,0.01293103448275862,inf,0.5172413793103448
+2,Area type x Ethnicity,Suburban | Other,0.0017241379310344827,inf,inf
+2,Area type x Ethnicity,Suburban | White,0.4956896551724138,0.9913793103448276,0.9913793103448276
+2,Area type x Ethnicity,Urban | Asian,0.02586206896551724,1.0344827586206895,1.0344827586206895
+2,Area type x Ethnicity,Urban | Black,0.02586206896551724,1.0344827586206895,1.0344827586206895
+2,Area type x Ethnicity,Urban | Mixed or Multiple Race,0.011206896551724138,inf,inf
+2,Area type x Ethnicity,Urban | Other,0.006896551724137931,inf,inf
+2,Area type x Ethnicity,Urban | White,0.17844827586206896,1.019704433497537,1.104679802955665
+2,Area type x Gender,Rural | Female,0.09310344827586207,0.9310344827586207,0.9310344827586207
+2,Area type x Gender,Rural | Male,0.09310344827586207,0.9310344827586207,0.9310344827586207
+2,Area type x Gender,Suburban | Female,0.3112068965517241,1.0373563218390804,0.9575596816976126
+2,Area type x Gender,Suburban | Male,0.2508620689655172,1.0034482758620689,1.0034482758620689
+2,Area type x Gender,Suburban | Other,0.0034482758620689655,inf,inf
+2,Area type x Gender,Urban | Female,0.11982758620689656,0.9586206896551724,0.9586206896551724
+2,Area type x Gender,Urban | Male,0.1267241379310345,1.013793103448276,1.013793103448276
+2,Area type x Gender,Urban | Other,0.0017241379310344827,inf,inf
+2,Area type x Political alignment,Rural | Conservative,0.034482758620689655,1.379310344827586,1.379310344827586
+2,Area type x Political alignment,Rural | Green,0.021551724137931036,0.8620689655172414,0.8620689655172414
+2,Area type x Political alignment,Rural | Labour,0.04741379310344827,0.9482758620689654,0.9482758620689654
+2,Area type x Political alignment,Rural | Liberal Democrat,0.01896551724137931,0.7586206896551724,0.7586206896551724
+2,Area type x Political alignment,Rural | Other/ None of the above,0.02586206896551724,1.0344827586206895,1.0344827586206895
+2,Area type x Political alignment,Rural | Plaid Cymru,0.0017241379310344827,inf,inf
+2,Area type x Political alignment,Rural | Reform,0.03103448275862069,1.2413793103448274,1.2413793103448274
+2,Area type x Political alignment,Rural | Scottish National Party,0.005172413793103448,inf,inf
+2,Area type x Political alignment,Suburban | Conservative,0.08189655172413793,1.0919540229885059,1.0919540229885059
+2,Area type x Political alignment,Suburban | Green,0.07758620689655173,1.0344827586206897,1.0344827586206897
+2,Area type x Political alignment,Suburban | Labour,0.175,1.0,1.0
+2,Area type x Political alignment,Suburban | Liberal Democrat,0.06637931034482758,1.3275862068965516,0.8850574712643677
+2,Area type x Political alignment,Suburban | Other/ None of the above,0.06206896551724138,1.0344827586206895,0.8275862068965517
+2,Area type x Political alignment,Suburban | Plaid Cymru,0.005172413793103448,inf,inf
+2,Area type x Political alignment,Suburban | Reform,0.0853448275862069,1.1379310344827587,1.1379310344827587
+2,Area type x Political alignment,Suburban | Scottish National Party,0.01206896551724138,inf,inf
+2,Area type x Political alignment,Urban | Conservative,0.03620689655172414,1.4482758620689655,0.7241379310344828
+2,Area type x Political alignment,Urban | Green,0.03706896551724138,1.482758620689655,1.482758620689655
+2,Area type x Political alignment,Urban | Labour,0.08793103448275862,0.8793103448275861,0.8793103448275861
+2,Area type x Political alignment,Urban | Liberal Democrat,0.01896551724137931,0.7586206896551724,0.7586206896551724
+2,Area type x Political alignment,Urban | Other/ None of the above,0.026724137931034484,1.0689655172413792,1.0689655172413792
+2,Area type x Political alignment,Urban | Plaid Cymru,0.0017241379310344827,inf,inf
+2,Area type x Political alignment,Urban | Reform,0.03189655172413793,1.2758620689655171,1.2758620689655171
+2,Area type x Political alignment,Urban | Scottish National Party,0.007758620689655172,inf,inf
+2,Area type x Region of residence,Rural | East Midlands,0.03103448275862069,1.2413793103448274,1.2413793103448274
+2,Area type x Region of residence,Rural | East of England,0.02327586206896552,0.9310344827586207,0.9310344827586207
+2,Area type x Region of residence,Rural | London,0.0008620689655172414,inf,inf
+2,Area type x Region of residence,Rural | North East,0.006896551724137931,inf,inf
+2,Area type x Region of residence,Rural | North West,0.01293103448275862,inf,inf
+2,Area type x Region of residence,Rural | Northern Ireland,0.008620689655172414,inf,inf
+2,Area type x Region of residence,Rural | Scotland,0.016379310344827588,inf,inf
+2,Area type x Region of residence,Rural | South East,0.01896551724137931,inf,0.7586206896551724
+2,Area type x Region of residence,Rural | South West,0.025,1.0,1.0
+2,Area type x Region of residence,Rural | Wales,0.015517241379310345,inf,0.6206896551724137
+2,Area type x Region of residence,Rural | West Midlands,0.009482758620689655,inf,inf
+2,Area type x Region of residence,Rural | Yorkshire and the Humber,0.017241379310344827,0.689655172413793,inf
+2,Area type x Region of residence,Suburban | East Midlands,0.04655172413793104,0.9310344827586207,1.396551724137931
+2,Area type x Region of residence,Suburban | East of England,0.03879310344827586,0.7758620689655172,1.5517241379310345
+2,Area type x Region of residence,Suburban | London,0.0353448275862069,1.4137931034482758,1.0603448275862069
+2,Area type x Region of residence,Suburban | North East,0.03706896551724138,1.482758620689655,1.482758620689655
+2,Area type x Region of residence,Suburban | North West,0.0853448275862069,1.1379310344827587,1.1379310344827587
+2,Area type x Region of residence,Suburban | Northern Ireland,0.007758620689655172,inf,inf
+2,Area type x Region of residence,Suburban | Scotland,0.03620689655172414,1.4482758620689655,1.4482758620689655
+2,Area type x Region of residence,Suburban | South East,0.08706896551724137,1.0158045977011494,1.160919540229885
+2,Area type x Region of residence,Suburban | South West,0.056896551724137934,1.1379310344827587,1.1379310344827587
+2,Area type x Region of residence,Suburban | Wales,0.022413793103448276,0.8965517241379309,0.8965517241379309
+2,Area type x Region of residence,Suburban | West Midlands,0.05603448275862069,1.1206896551724137,1.1206896551724137
+2,Area type x Region of residence,Suburban | Yorkshire and the Humber,0.05603448275862069,1.1206896551724137,1.1206896551724137
+2,Area type x Region of residence,Urban | East Midlands,0.010344827586206896,inf,inf
+2,Area type x Region of residence,Urban | East of England,0.010344827586206896,inf,inf
+2,Area type x Region of residence,Urban | London,0.09224137931034483,0.9224137931034483,1.2298850574712645
+2,Area type x Region of residence,Urban | North East,0.004310344827586207,inf,inf
+2,Area type x Region of residence,Urban | North West,0.019827586206896553,0.7931034482758621,0.7931034482758621
+2,Area type x Region of residence,Urban | Northern Ireland,0.0034482758620689655,inf,inf
+2,Area type x Region of residence,Urban | Scotland,0.02413793103448276,0.9655172413793103,0.9655172413793103
+2,Area type x Region of residence,Urban | South East,0.022413793103448276,0.8965517241379309,0.8965517241379309
+2,Area type x Region of residence,Urban | South West,0.01293103448275862,inf,inf
+2,Area type x Region of residence,Urban | Wales,0.00603448275862069,inf,inf
+2,Area type x Region of residence,Urban | West Midlands,0.02327586206896552,0.9310344827586207,0.9310344827586207
+2,Area type x Region of residence,Urban | Yorkshire and the Humber,0.01896551724137931,inf,0.7586206896551724
+2,Disability status x Education level,No | A-levels or equivalent,0.16120689655172413,0.9979474548440066,1.0747126436781609
+2,Disability status x Education level,No | Apprenticeship qualification,0.041379310344827586,0.8275862068965517,0.8275862068965517
+2,Disability status x Education level,No | Bachelor's degree,0.30517241379310345,0.9389920424403183,1.017241379310345
+2,Disability status x Education level,No | GCSEs or equivalent,0.08189655172413793,1.0919540229885059,1.0919540229885059
+2,Disability status x Education level,No | No qualifications,0.0017241379310344827,inf,inf
+2,Disability status x Education level,No | Postgraduate degree,0.1482758620689655,0.9885057471264368,0.9885057471264368
+2,Disability status x Education level,Prefer not to say | A-levels or equivalent,0.00603448275862069,inf,inf
+2,Disability status x Education level,Prefer not to say | Apprenticeship qualification,0.0008620689655172414,inf,inf
+2,Disability status x Education level,Prefer not to say | Bachelor's degree,0.007758620689655172,inf,inf
+2,Disability status x Education level,Prefer not to say | GCSEs or equivalent,0.002586206896551724,inf,inf
+2,Disability status x Education level,Prefer not to say | No qualifications,0.0008620689655172414,inf,inf
+2,Disability status x Education level,Prefer not to say | Postgraduate degree,0.0034482758620689655,inf,inf
+2,Disability status x Education level,Yes | A-levels or equivalent,0.05172413793103448,1.0344827586206895,1.0344827586206895
+2,Disability status x Education level,Yes | Apprenticeship qualification,0.009482758620689655,inf,inf
+2,Disability status x Education level,Yes | Bachelor's degree,0.09741379310344828,0.9741379310344828,0.9741379310344828
+2,Disability status x Education level,Yes | GCSEs or equivalent,0.03103448275862069,1.2413793103448274,1.2413793103448274
+2,Disability status x Education level,Yes | No qualifications,0.004310344827586207,inf,inf
+2,Disability status x Education level,Yes | Postgraduate degree,0.04482758620689655,0.8965517241379309,1.7931034482758619
+2,Disability status x Ethnicity,No | Asian,0.05172413793103448,1.0344827586206895,1.0344827586206895
+2,Disability status x Ethnicity,No | Black,0.039655172413793106,1.5862068965517242,1.5862068965517242
+2,Disability status x Ethnicity,No | Mixed or Multiple Race,0.01810344827586207,0.7241379310344828,0.7241379310344828
+2,Disability status x Ethnicity,No | Other,0.007758620689655172,inf,inf
+2,Disability status x Ethnicity,No | White,0.6224137931034482,0.9575596816976126,0.9958620689655172
+2,Disability status x Ethnicity,Prefer not to say | Asian,0.002586206896551724,inf,inf
+2,Disability status x Ethnicity,Prefer not to say | Black,0.0017241379310344827,inf,inf
+2,Disability status x Ethnicity,Prefer not to say | White,0.017241379310344827,0.689655172413793,0.689655172413793
+2,Disability status x Ethnicity,Yes | Asian,0.00603448275862069,inf,inf
+2,Disability status x Ethnicity,Yes | Black,0.006896551724137931,inf,inf
+2,Disability status x Ethnicity,Yes | Mixed or Multiple Race,0.00603448275862069,inf,inf
+2,Disability status x Ethnicity,Yes | Other,0.0017241379310344827,inf,inf
+2,Disability status x Ethnicity,Yes | White,0.21810344827586206,1.0905172413793103,1.0299329501915708
+2,Disability status x Gender,No | Female,0.38275862068965516,1.0206896551724138,1.0206896551724138
+2,Disability status x Gender,No | Male,0.3568965517241379,0.9517241379310345,1.019704433497537
+2,Disability status x Gender,Prefer not to say | Female,0.008620689655172414,inf,inf
+2,Disability status x Gender,Prefer not to say | Male,0.01206896551724138,inf,inf
+2,Disability status x Gender,Prefer not to say | Other,0.0008620689655172414,inf,inf
+2,Disability status x Gender,Yes | Female,0.13275862068965516,1.0620689655172413,1.0620689655172413
+2,Disability status x Gender,Yes | Male,0.10172413793103448,1.0172413793103448,1.0172413793103448
+2,Disability status x Gender,Yes | Other,0.004310344827586207,inf,inf
+2,Disability status x Political alignment,No | Conservative,0.1206896551724138,0.9655172413793104,0.9655172413793104
+2,Disability status x Political alignment,No | Green,0.09568965517241379,0.9568965517241379,1.1163793103448276
+2,Disability status x Political alignment,No | Labour,0.2336206896551724,0.9344827586206896,1.0383141762452106
+2,Disability status x Political alignment,No | Liberal Democrat,0.07931034482758621,1.0574712643678161,1.0574712643678161
+2,Disability status x Political alignment,No | Other/ None of the above,0.07931034482758621,1.0574712643678161,1.0574712643678161
+2,Disability status x Political alignment,No | Plaid Cymru,0.00603448275862069,inf,inf
+2,Disability status x Political alignment,No | Reform,0.10689655172413794,1.0689655172413792,0.9620689655172414
+2,Disability status x Political alignment,No | Scottish National Party,0.01810344827586207,0.7241379310344828,inf
+2,Disability status x Political alignment,Prefer not to say | Conservative,0.0008620689655172414,inf,inf
+2,Disability status x Political alignment,Prefer not to say | Green,0.0017241379310344827,inf,inf
+2,Disability status x Political alignment,Prefer not to say | Labour,0.009482758620689655,inf,inf
+2,Disability status x Political alignment,Prefer not to say | Liberal Democrat,0.0008620689655172414,inf,inf
+2,Disability status x Political alignment,Prefer not to say | Other/ None of the above,0.006896551724137931,inf,inf
+2,Disability status x Political alignment,Prefer not to say | Reform,0.0017241379310344827,inf,inf
+2,Disability status x Political alignment,Yes | Conservative,0.03103448275862069,1.2413793103448274,1.2413793103448274
+2,Disability status x Political alignment,Yes | Green,0.03879310344827586,1.5517241379310345,1.5517241379310345
+2,Disability status x Political alignment,Yes | Labour,0.06724137931034482,1.3448275862068964,0.896551724137931
+2,Disability status x Political alignment,Yes | Liberal Democrat,0.02413793103448276,0.9655172413793103,0.9655172413793103
+2,Disability status x Political alignment,Yes | Other/ None of the above,0.028448275862068967,1.1379310344827587,1.1379310344827587
+2,Disability status x Political alignment,Yes | Plaid Cymru,0.002586206896551724,inf,inf
+2,Disability status x Political alignment,Yes | Reform,0.039655172413793106,1.5862068965517242,1.5862068965517242
+2,Disability status x Political alignment,Yes | Scottish National Party,0.006896551724137931,inf,inf
+2,Disability status x Region of residence,No | East Midlands,0.06896551724137931,0.9195402298850575,0.9195402298850575
+2,Disability status x Region of residence,No | East of England,0.052586206896551725,1.0517241379310345,1.0517241379310345
+2,Disability status x Region of residence,No | London,0.10775862068965517,1.0775862068965516,1.0775862068965516
+2,Disability status x Region of residence,No | North East,0.027586206896551724,1.103448275862069,1.103448275862069
+2,Disability status x Region of residence,No | North West,0.08017241379310344,1.0689655172413792,1.0689655172413792
+2,Disability status x Region of residence,No | Northern Ireland,0.014655172413793103,inf,inf
+2,Disability status x Region of residence,No | Scotland,0.054310344827586204,1.086206896551724,1.086206896551724
+2,Disability status x Region of residence,No | South East,0.0939655172413793,0.939655172413793,1.2528735632183907
+2,Disability status x Region of residence,No | South West,0.0706896551724138,0.942528735632184,0.942528735632184
+2,Disability status x Region of residence,No | Wales,0.029310344827586206,1.1724137931034482,1.1724137931034482
+2,Disability status x Region of residence,No | West Midlands,0.06982758620689655,0.9310344827586208,1.396551724137931
+2,Disability status x Region of residence,No | Yorkshire and the Humber,0.06982758620689655,0.9310344827586208,0.9310344827586208
+2,Disability status x Region of residence,Prefer not to say | East Midlands,0.002586206896551724,inf,inf
+2,Disability status x Region of residence,Prefer not to say | East of England,0.002586206896551724,inf,inf
+2,Disability status x Region of residence,Prefer not to say | North East,0.0008620689655172414,inf,inf
+2,Disability status x Region of residence,Prefer not to say | North West,0.005172413793103448,inf,inf
+2,Disability status x Region of residence,Prefer not to say | Scotland,0.0008620689655172414,inf,inf
+2,Disability status x Region of residence,Prefer not to say | South East,0.002586206896551724,inf,inf
+2,Disability status x Region of residence,Prefer not to say | South West,0.002586206896551724,inf,inf
+2,Disability status x Region of residence,Prefer not to say | West Midlands,0.0017241379310344827,inf,inf
+2,Disability status x Region of residence,Prefer not to say | Yorkshire and the Humber,0.002586206896551724,inf,inf
+2,Disability status x Region of residence,Yes | East Midlands,0.016379310344827588,0.6551724137931034,inf
+2,Disability status x Region of residence,Yes | East of England,0.017241379310344827,0.689655172413793,0.689655172413793
+2,Disability status x Region of residence,Yes | London,0.020689655172413793,0.8275862068965517,inf
+2,Disability status x Region of residence,Yes | North East,0.019827586206896553,inf,inf
+2,Disability status x Region of residence,Yes | North West,0.032758620689655175,1.3103448275862069,1.3103448275862069
+2,Disability status x Region of residence,Yes | Northern Ireland,0.005172413793103448,inf,inf
+2,Disability status x Region of residence,Yes | Scotland,0.021551724137931036,0.8620689655172414,0.8620689655172414
+2,Disability status x Region of residence,Yes | South East,0.03189655172413793,1.2758620689655171,1.2758620689655171
+2,Disability status x Region of residence,Yes | South West,0.021551724137931036,0.8620689655172414,0.8620689655172414
+2,Disability status x Region of residence,Yes | Wales,0.014655172413793103,inf,inf
+2,Disability status x Region of residence,Yes | West Midlands,0.017241379310344827,inf,inf
+2,Disability status x Region of residence,Yes | Yorkshire and the Humber,0.019827586206896553,inf,0.7931034482758621
+2,Education level x Ethnicity,A-levels or equivalent | Asian,0.01206896551724138,inf,inf
+2,Education level x Ethnicity,A-levels or equivalent | Black,0.005172413793103448,inf,inf
+2,Education level x Ethnicity,A-levels or equivalent | Mixed or Multiple Race,0.006896551724137931,inf,inf
+2,Education level x Ethnicity,A-levels or equivalent | Other,0.002586206896551724,inf,inf
+2,Education level x Ethnicity,A-levels or equivalent | White,0.19224137931034482,0.9612068965517241,1.0985221674876848
+2,Education level x Ethnicity,Apprenticeship qualification | Asian,0.0008620689655172414,inf,inf
+2,Education level x Ethnicity,Apprenticeship qualification | Black,0.002586206896551724,inf,inf
+2,Education level x Ethnicity,Apprenticeship qualification | White,0.04827586206896552,0.9655172413793103,0.9655172413793103
+2,Education level x Ethnicity,Bachelor's degree | Asian,0.02413793103448276,0.9655172413793103,0.9655172413793103
+2,Education level x Ethnicity,Bachelor's degree | Black,0.02413793103448276,0.9655172413793103,0.9655172413793103
+2,Education level x Ethnicity,Bachelor's degree | Mixed or Multiple Race,0.01206896551724138,inf,inf
+2,Education level x Ethnicity,Bachelor's degree | Other,0.004310344827586207,inf,inf
+2,Education level x Ethnicity,Bachelor's degree | White,0.3456896551724138,0.9876847290640395,1.063660477453581
+2,Education level x Ethnicity,GCSEs or equivalent | Asian,0.0034482758620689655,inf,inf
+2,Education level x Ethnicity,GCSEs or equivalent | Mixed or Multiple Race,0.0017241379310344827,inf,inf
+2,Education level x Ethnicity,GCSEs or equivalent | White,0.1103448275862069,1.103448275862069,0.8827586206896552
+2,Education level x Ethnicity,No qualifications | White,0.006896551724137931,inf,inf
+2,Education level x Ethnicity,Postgraduate degree | Asian,0.019827586206896553,0.7931034482758621,0.7931034482758621
+2,Education level x Ethnicity,Postgraduate degree | Black,0.016379310344827588,0.6551724137931034,inf
+2,Education level x Ethnicity,Postgraduate degree | Mixed or Multiple Race,0.0034482758620689655,inf,inf
+2,Education level x Ethnicity,Postgraduate degree | Other,0.002586206896551724,inf,inf
+2,Education level x Ethnicity,Postgraduate degree | White,0.1543103448275862,1.028735632183908,1.028735632183908
+2,Education level x Gender,A-levels or equivalent | Female,0.11120689655172414,1.1120689655172413,1.1120689655172413
+2,Education level x Gender,A-levels or equivalent | Male,0.1060344827586207,1.0603448275862069,1.0603448275862069
+2,Education level x Gender,A-levels or equivalent | Other,0.0017241379310344827,inf,inf
+2,Education level x Gender,Apprenticeship qualification | Female,0.022413793103448276,0.8965517241379309,0.8965517241379309
+2,Education level x Gender,Apprenticeship qualification | Male,0.029310344827586206,1.1724137931034482,1.1724137931034482
+2,Education level x Gender,Bachelor's degree | Female,0.22327586206896552,0.9923371647509578,1.1163793103448276
+2,Education level x Gender,Bachelor's degree | Male,0.18620689655172415,0.9310344827586207,1.064039408866995
+2,Education level x Gender,Bachelor's degree | Other,0.0008620689655172414,inf,inf
+2,Education level x Gender,GCSEs or equivalent | Female,0.06551724137931035,1.3103448275862069,0.8735632183908048
+2,Education level x Gender,GCSEs or equivalent | Male,0.04913793103448276,0.9827586206896551,0.9827586206896551
+2,Education level x Gender,GCSEs or equivalent | Other,0.0008620689655172414,inf,inf
+2,Education level x Gender,No qualifications | Female,0.002586206896551724,inf,inf
+2,Education level x Gender,No qualifications | Male,0.004310344827586207,inf,inf
+2,Education level x Gender,Postgraduate degree | Female,0.09913793103448276,0.9913793103448276,0.9913793103448276
+2,Education level x Gender,Postgraduate degree | Male,0.09568965517241379,0.9568965517241379,0.9568965517241379
+2,Education level x Gender,Postgraduate degree | Other,0.0017241379310344827,inf,inf
+2,Education level x Political alignment,A-levels or equivalent | Conservative,0.034482758620689655,1.379310344827586,1.379310344827586
+2,Education level x Political alignment,A-levels or equivalent | Green,0.0353448275862069,1.4137931034482758,1.4137931034482758
+2,Education level x Political alignment,A-levels or equivalent | Labour,0.05603448275862069,1.1206896551724137,1.1206896551724137
+2,Education level x Political alignment,A-levels or equivalent | Liberal Democrat,0.019827586206896553,0.7931034482758621,0.7931034482758621
+2,Education level x Political alignment,A-levels or equivalent | Other/ None of the above,0.028448275862068967,1.1379310344827587,1.1379310344827587
+2,Education level x Political alignment,A-levels or equivalent | Plaid Cymru,0.0034482758620689655,inf,inf
+2,Education level x Political alignment,A-levels or equivalent | Reform,0.03620689655172414,1.4482758620689655,1.4482758620689655
+2,Education level x Political alignment,A-levels or equivalent | Scottish National Party,0.005172413793103448,inf,inf
+2,Education level x Political alignment,Apprenticeship qualification | Conservative,0.008620689655172414,inf,inf
+2,Education level x Political alignment,Apprenticeship qualification | Green,0.005172413793103448,inf,inf
+2,Education level x Political alignment,Apprenticeship qualification | Labour,0.011206896551724138,inf,inf
+2,Education level x Political alignment,Apprenticeship qualification | Liberal Democrat,0.005172413793103448,inf,inf
+2,Education level x Political alignment,Apprenticeship qualification | Other/ None of the above,0.007758620689655172,inf,inf
+2,Education level x Political alignment,Apprenticeship qualification | Plaid Cymru,0.0017241379310344827,inf,inf
+2,Education level x Political alignment,Apprenticeship qualification | Reform,0.010344827586206896,inf,inf
+2,Education level x Political alignment,Apprenticeship qualification | Scottish National Party,0.0017241379310344827,inf,inf
+2,Education level x Political alignment,Bachelor's degree | Conservative,0.06465517241379311,1.0775862068965518,1.293103448275862
+2,Education level x Political alignment,Bachelor's degree | Green,0.05086206896551724,1.0172413793103448,1.0172413793103448
+2,Education level x Political alignment,Bachelor's degree | Labour,0.15258620689655172,1.017241379310345,1.017241379310345
+2,Education level x Political alignment,Bachelor's degree | Liberal Democrat,0.039655172413793106,0.7931034482758621,1.5862068965517242
+2,Education level x Political alignment,Bachelor's degree | Other/ None of the above,0.03620689655172414,1.4482758620689655,1.4482758620689655
+2,Education level x Political alignment,Bachelor's degree | Plaid Cymru,0.0017241379310344827,inf,inf
+2,Education level x Political alignment,Bachelor's degree | Reform,0.054310344827586204,1.086206896551724,1.086206896551724
+2,Education level x Political alignment,Bachelor's degree | Scottish National Party,0.010344827586206896,inf,inf
+2,Education level x Political alignment,GCSEs or equivalent | Conservative,0.01896551724137931,0.7586206896551724,0.7586206896551724
+2,Education level x Political alignment,GCSEs or equivalent | Green,0.009482758620689655,inf,inf
+2,Education level x Political alignment,GCSEs or equivalent | Labour,0.026724137931034484,1.0689655172413792,1.0689655172413792
+2,Education level x Political alignment,GCSEs or equivalent | Liberal Democrat,0.007758620689655172,inf,inf
+2,Education level x Political alignment,GCSEs or equivalent | Other/ None of the above,0.017241379310344827,inf,0.689655172413793
+2,Education level x Political alignment,GCSEs or equivalent | Reform,0.032758620689655175,1.3103448275862069,1.3103448275862069
+2,Education level x Political alignment,GCSEs or equivalent | Scottish National Party,0.002586206896551724,inf,inf
+2,Education level x Political alignment,No qualifications | Conservative,0.0017241379310344827,inf,inf
+2,Education level x Political alignment,No qualifications | Green,0.0017241379310344827,inf,inf
+2,Education level x Political alignment,No qualifications | Labour,0.0008620689655172414,inf,inf
+2,Education level x Political alignment,No qualifications | Other/ None of the above,0.0008620689655172414,inf,inf
+2,Education level x Political alignment,No qualifications | Reform,0.0017241379310344827,inf,inf
+2,Education level x Political alignment,Postgraduate degree | Conservative,0.02413793103448276,0.9655172413793103,0.9655172413793103
+2,Education level x Political alignment,Postgraduate degree | Green,0.03362068965517241,1.3448275862068964,1.3448275862068964
+2,Education level x Political alignment,Postgraduate degree | Labour,0.06293103448275862,1.2586206896551724,0.839080459770115
+2,Education level x Political alignment,Postgraduate degree | Liberal Democrat,0.03189655172413793,1.2758620689655171,1.2758620689655171
+2,Education level x Political alignment,Postgraduate degree | Other/ None of the above,0.02413793103448276,0.9655172413793103,0.9655172413793103
+2,Education level x Political alignment,Postgraduate degree | Plaid Cymru,0.0017241379310344827,inf,inf
+2,Education level x Political alignment,Postgraduate degree | Reform,0.01293103448275862,inf,inf
+2,Education level x Political alignment,Postgraduate degree | Scottish National Party,0.005172413793103448,inf,inf
+2,Education level x Region of residence,A-levels or equivalent | East Midlands,0.025,1.0,1.0
+2,Education level x Region of residence,A-levels or equivalent | East of England,0.016379310344827588,inf,0.6551724137931034
+2,Education level x Region of residence,A-levels or equivalent | London,0.02327586206896552,0.9310344827586207,0.9310344827586207
+2,Education level x Region of residence,A-levels or equivalent | North East,0.009482758620689655,inf,inf
+2,Education level x Region of residence,A-levels or equivalent | North West,0.025,1.0,1.0
+2,Education level x Region of residence,A-levels or equivalent | Northern Ireland,0.0034482758620689655,inf,inf
+2,Education level x Region of residence,A-levels or equivalent | Scotland,0.010344827586206896,inf,inf
+2,Education level x Region of residence,A-levels or equivalent | South East,0.028448275862068967,1.1379310344827587,1.1379310344827587
+2,Education level x Region of residence,A-levels or equivalent | South West,0.019827586206896553,0.7931034482758621,0.7931034482758621
+2,Education level x Region of residence,A-levels or equivalent | Wales,0.013793103448275862,inf,inf
+2,Education level x Region of residence,A-levels or equivalent | West Midlands,0.01810344827586207,0.7241379310344828,inf
+2,Education level x Region of residence,A-levels or equivalent | Yorkshire and the Humber,0.02586206896551724,1.0344827586206895,1.0344827586206895
+2,Education level x Region of residence,Apprenticeship qualification | East Midlands,0.005172413793103448,inf,inf
+2,Education level x Region of residence,Apprenticeship qualification | East of England,0.007758620689655172,inf,inf
+2,Education level x Region of residence,Apprenticeship qualification | London,0.004310344827586207,inf,inf
+2,Education level x Region of residence,Apprenticeship qualification | North East,0.005172413793103448,inf,inf
+2,Education level x Region of residence,Apprenticeship qualification | North West,0.0034482758620689655,inf,inf
+2,Education level x Region of residence,Apprenticeship qualification | Northern Ireland,0.0008620689655172414,inf,inf
+2,Education level x Region of residence,Apprenticeship qualification | Scotland,0.0034482758620689655,inf,inf
+2,Education level x Region of residence,Apprenticeship qualification | South East,0.009482758620689655,inf,inf
+2,Education level x Region of residence,Apprenticeship qualification | South West,0.0034482758620689655,inf,inf
+2,Education level x Region of residence,Apprenticeship qualification | Wales,0.00603448275862069,inf,inf
+2,Education level x Region of residence,Apprenticeship qualification | West Midlands,0.0008620689655172414,inf,inf
+2,Education level x Region of residence,Apprenticeship qualification | Yorkshire and the Humber,0.0017241379310344827,inf,inf
+2,Education level x Region of residence,Bachelor's degree | East Midlands,0.03103448275862069,1.2413793103448274,1.2413793103448274
+2,Education level x Region of residence,Bachelor's degree | East of England,0.028448275862068967,1.1379310344827587,1.1379310344827587
+2,Education level x Region of residence,Bachelor's degree | London,0.06206896551724138,1.2413793103448274,1.2413793103448274
+2,Education level x Region of residence,Bachelor's degree | North East,0.019827586206896553,0.7931034482758621,inf
+2,Education level x Region of residence,Bachelor's degree | North West,0.054310344827586204,1.086206896551724,1.086206896551724
+2,Education level x Region of residence,Bachelor's degree | Northern Ireland,0.006896551724137931,inf,inf
+2,Education level x Region of residence,Bachelor's degree | Scotland,0.03706896551724138,0.7413793103448275,1.482758620689655
+2,Education level x Region of residence,Bachelor's degree | South East,0.04741379310344827,1.4224137931034482,0.9482758620689654
+2,Education level x Region of residence,Bachelor's degree | South West,0.034482758620689655,1.379310344827586,1.379310344827586
+2,Education level x Region of residence,Bachelor's degree | Wales,0.01293103448275862,inf,inf
+2,Education level x Region of residence,Bachelor's degree | West Midlands,0.039655172413793106,1.5862068965517242,1.5862068965517242
+2,Education level x Region of residence,Bachelor's degree | Yorkshire and the Humber,0.03620689655172414,1.4482758620689655,1.4482758620689655
+2,Education level x Region of residence,GCSEs or equivalent | East Midlands,0.015517241379310345,inf,inf
+2,Education level x Region of residence,GCSEs or equivalent | East of England,0.00603448275862069,inf,inf
+2,Education level x Region of residence,GCSEs or equivalent | London,0.005172413793103448,inf,inf
+2,Education level x Region of residence,GCSEs or equivalent | North East,0.008620689655172414,inf,inf
+2,Education level x Region of residence,GCSEs or equivalent | North West,0.01293103448275862,inf,inf
+2,Education level x Region of residence,GCSEs or equivalent | Northern Ireland,0.0008620689655172414,inf,inf
+2,Education level x Region of residence,GCSEs or equivalent | Scotland,0.00603448275862069,inf,inf
+2,Education level x Region of residence,GCSEs or equivalent | South East,0.020689655172413793,inf,0.8275862068965517
+2,Education level x Region of residence,GCSEs or equivalent | South West,0.01206896551724138,inf,inf
+2,Education level x Region of residence,GCSEs or equivalent | Wales,0.005172413793103448,inf,inf
+2,Education level x Region of residence,GCSEs or equivalent | West Midlands,0.011206896551724138,inf,inf
+2,Education level x Region of residence,GCSEs or equivalent | Yorkshire and the Humber,0.011206896551724138,inf,inf
+2,Education level x Region of residence,No qualifications | North West,0.0017241379310344827,inf,inf
+2,Education level x Region of residence,No qualifications | Northern Ireland,0.0008620689655172414,inf,inf
+2,Education level x Region of residence,No qualifications | South East,0.0008620689655172414,inf,inf
+2,Education level x Region of residence,No qualifications | Wales,0.0008620689655172414,inf,inf
+2,Education level x Region of residence,No qualifications | West Midlands,0.0008620689655172414,inf,inf
+2,Education level x Region of residence,No qualifications | Yorkshire and the Humber,0.0017241379310344827,inf,inf
+2,Education level x Region of residence,Postgraduate degree | East Midlands,0.011206896551724138,inf,inf
+2,Education level x Region of residence,Postgraduate degree | East of England,0.013793103448275862,0.5517241379310345,inf
+2,Education level x Region of residence,Postgraduate degree | London,0.03362068965517241,1.3448275862068964,1.3448275862068964
+2,Education level x Region of residence,Postgraduate degree | North East,0.005172413793103448,inf,inf
+2,Education level x Region of residence,Postgraduate degree | North West,0.020689655172413793,inf,0.8275862068965517
+2,Education level x Region of residence,Postgraduate degree | Northern Ireland,0.006896551724137931,inf,inf
+2,Education level x Region of residence,Postgraduate degree | Scotland,0.019827586206896553,inf,0.7931034482758621
+2,Education level x Region of residence,Postgraduate degree | South East,0.021551724137931036,0.8620689655172414,0.8620689655172414
+2,Education level x Region of residence,Postgraduate degree | South West,0.025,1.0,1.0
+2,Education level x Region of residence,Postgraduate degree | Wales,0.005172413793103448,inf,inf
+2,Education level x Region of residence,Postgraduate degree | West Midlands,0.01810344827586207,0.7241379310344828,0.7241379310344828
+2,Education level x Region of residence,Postgraduate degree | Yorkshire and the Humber,0.015517241379310345,0.6206896551724137,inf
+2,Ethnicity x Gender,Asian | Female,0.03189655172413793,1.2758620689655171,1.2758620689655171
+2,Ethnicity x Gender,Asian | Male,0.028448275862068967,1.1379310344827587,1.1379310344827587
+2,Ethnicity x Gender,Black | Female,0.02413793103448276,0.9655172413793103,0.9655172413793103
+2,Ethnicity x Gender,Black | Male,0.02413793103448276,0.9655172413793103,0.9655172413793103
+2,Ethnicity x Gender,Mixed or Multiple Race | Female,0.01206896551724138,inf,inf
+2,Ethnicity x Gender,Mixed or Multiple Race | Male,0.011206896551724138,inf,inf
+2,Ethnicity x Gender,Mixed or Multiple Race | Other,0.0008620689655172414,inf,inf
+2,Ethnicity x Gender,Other | Female,0.00603448275862069,inf,inf
+2,Ethnicity x Gender,Other | Male,0.0034482758620689655,inf,inf
+2,Ethnicity x Gender,White | Female,0.45,1.0,1.0
+2,Ethnicity x Gender,White | Male,0.40344827586206894,1.0086206896551724,1.0086206896551724
+2,Ethnicity x Gender,White | Other,0.004310344827586207,inf,inf
+2,Ethnicity x Political alignment,Asian | Conservative,0.009482758620689655,inf,inf
+2,Ethnicity x Political alignment,Asian | Green,0.015517241379310345,inf,0.6206896551724137
+2,Ethnicity x Political alignment,Asian | Labour,0.020689655172413793,0.8275862068965517,0.8275862068965517
+2,Ethnicity x Political alignment,Asian | Liberal Democrat,0.004310344827586207,inf,inf
+2,Ethnicity x Political alignment,Asian | Other/ None of the above,0.009482758620689655,inf,inf
+2,Ethnicity x Political alignment,Asian | Reform,0.0008620689655172414,inf,inf
+2,Ethnicity x Political alignment,Black | Conservative,0.005172413793103448,inf,inf
+2,Ethnicity x Political alignment,Black | Green,0.005172413793103448,inf,inf
+2,Ethnicity x Political alignment,Black | Labour,0.028448275862068967,1.1379310344827587,1.1379310344827587
+2,Ethnicity x Political alignment,Black | Liberal Democrat,0.0034482758620689655,inf,inf
+2,Ethnicity x Political alignment,Black | Other/ None of the above,0.005172413793103448,inf,inf
+2,Ethnicity x Political alignment,Black | Reform,0.0008620689655172414,inf,inf
+2,Ethnicity x Political alignment,Mixed or Multiple Race | Conservative,0.002586206896551724,inf,inf
+2,Ethnicity x Political alignment,Mixed or Multiple Race | Green,0.004310344827586207,inf,inf
+2,Ethnicity x Political alignment,Mixed or Multiple Race | Labour,0.009482758620689655,inf,inf
+2,Ethnicity x Political alignment,Mixed or Multiple Race | Liberal Democrat,0.0008620689655172414,inf,inf
+2,Ethnicity x Political alignment,Mixed or Multiple Race | Other/ None of the above,0.00603448275862069,inf,inf
+2,Ethnicity x Political alignment,Mixed or Multiple Race | Reform,0.0008620689655172414,inf,inf
+2,Ethnicity x Political alignment,Other | Green,0.0008620689655172414,inf,inf
+2,Ethnicity x Political alignment,Other | Labour,0.004310344827586207,inf,inf
+2,Ethnicity x Political alignment,Other | Liberal Democrat,0.0008620689655172414,inf,inf
+2,Ethnicity x Political alignment,Other | Other/ None of the above,0.0034482758620689655,inf,inf
+2,Ethnicity x Political alignment,White | Conservative,0.1353448275862069,0.9022988505747126,1.0827586206896551
+2,Ethnicity x Political alignment,White | Green,0.1103448275862069,1.103448275862069,1.103448275862069
+2,Ethnicity x Political alignment,White | Labour,0.24741379310344827,0.9896551724137931,0.9896551724137931
+2,Ethnicity x Political alignment,White | Liberal Democrat,0.09482758620689655,0.9482758620689654,0.9482758620689654
+2,Ethnicity x Political alignment,White | Other/ None of the above,0.09051724137931035,0.9051724137931034,1.206896551724138
+2,Ethnicity x Political alignment,White | Plaid Cymru,0.008620689655172414,inf,inf
+2,Ethnicity x Political alignment,White | Reform,0.1456896551724138,0.971264367816092,0.971264367816092
+2,Ethnicity x Political alignment,White | Scottish National Party,0.025,1.0,1.0
+2,Ethnicity x Region of residence,Asian | East Midlands,0.005172413793103448,inf,inf
+2,Ethnicity x Region of residence,Asian | East of England,0.0017241379310344827,inf,inf
+2,Ethnicity x Region of residence,Asian | London,0.020689655172413793,0.8275862068965517,0.8275862068965517
+2,Ethnicity x Region of residence,Asian | North East,0.0008620689655172414,inf,inf
+2,Ethnicity x Region of residence,Asian | North West,0.008620689655172414,inf,inf
+2,Ethnicity x Region of residence,Asian | Scotland,0.0008620689655172414,inf,inf
+2,Ethnicity x Region of residence,Asian | South East,0.005172413793103448,inf,inf
+2,Ethnicity x Region of residence,Asian | South West,0.002586206896551724,inf,inf
+2,Ethnicity x Region of residence,Asian | Wales,0.0017241379310344827,inf,inf
+2,Ethnicity x Region of residence,Asian | West Midlands,0.006896551724137931,inf,inf
+2,Ethnicity x Region of residence,Asian | Yorkshire and the Humber,0.00603448275862069,inf,inf
+2,Ethnicity x Region of residence,Black | East Midlands,0.005172413793103448,inf,inf
+2,Ethnicity x Region of residence,Black | East of England,0.0034482758620689655,inf,inf
+2,Ethnicity x Region of residence,Black | London,0.015517241379310345,inf,inf
+2,Ethnicity x Region of residence,Black | North East,0.0008620689655172414,inf,inf
+2,Ethnicity x Region of residence,Black | North West,0.002586206896551724,inf,inf
+2,Ethnicity x Region of residence,Black | Scotland,0.0008620689655172414,inf,inf
+2,Ethnicity x Region of residence,Black | South East,0.0034482758620689655,inf,inf
+2,Ethnicity x Region of residence,Black | South West,0.002586206896551724,inf,inf
+2,Ethnicity x Region of residence,Black | West Midlands,0.009482758620689655,inf,inf
+2,Ethnicity x Region of residence,Black | Yorkshire and the Humber,0.004310344827586207,inf,inf
+2,Ethnicity x Region of residence,Mixed or Multiple Race | East Midlands,0.0008620689655172414,inf,inf
+2,Ethnicity x Region of residence,Mixed or Multiple Race | London,0.008620689655172414,inf,inf
+2,Ethnicity x Region of residence,Mixed or Multiple Race | North East,0.0008620689655172414,inf,inf
+2,Ethnicity x Region of residence,Mixed or Multiple Race | North West,0.004310344827586207,inf,inf
+2,Ethnicity x Region of residence,Mixed or Multiple Race | South East,0.004310344827586207,inf,inf
+2,Ethnicity x Region of residence,Mixed or Multiple Race | South West,0.0008620689655172414,inf,inf
+2,Ethnicity x Region of residence,Mixed or Multiple Race | West Midlands,0.002586206896551724,inf,inf
+2,Ethnicity x Region of residence,Mixed or Multiple Race | Yorkshire and the Humber,0.0017241379310344827,inf,inf
+2,Ethnicity x Region of residence,Other | London,0.005172413793103448,inf,inf
+2,Ethnicity x Region of residence,Other | Scotland,0.0008620689655172414,inf,inf
+2,Ethnicity x Region of residence,Other | South West,0.0008620689655172414,inf,inf
+2,Ethnicity x Region of residence,Other | West Midlands,0.0017241379310344827,inf,inf
+2,Ethnicity x Region of residence,Other | Yorkshire and the Humber,0.0008620689655172414,inf,inf
+2,Ethnicity x Region of residence,White | East Midlands,0.07672413793103448,1.0229885057471264,1.0229885057471264
+2,Ethnicity x Region of residence,White | East of England,0.06724137931034482,0.896551724137931,1.3448275862068964
+2,Ethnicity x Region of residence,White | London,0.07844827586206897,1.045977011494253,1.045977011494253
+2,Ethnicity x Region of residence,White | North East,0.045689655172413794,0.9137931034482758,0.9137931034482758
+2,Ethnicity x Region of residence,White | North West,0.10258620689655172,1.0258620689655171,1.0258620689655171
+2,Ethnicity x Region of residence,White | Northern Ireland,0.019827586206896553,0.7931034482758621,0.7931034482758621
+2,Ethnicity x Region of residence,White | Scotland,0.07413793103448275,1.235632183908046,0.9885057471264368
+2,Ethnicity x Region of residence,White | South East,0.11551724137931034,1.1551724137931034,0.9241379310344827
+2,Ethnicity x Region of residence,White | South West,0.08793103448275862,1.1724137931034482,1.1724137931034482
+2,Ethnicity x Region of residence,White | Wales,0.04224137931034483,1.6896551724137931,0.8448275862068966
+2,Ethnicity x Region of residence,White | West Midlands,0.06810344827586207,0.9080459770114943,1.3620689655172413
+2,Ethnicity x Region of residence,White | Yorkshire and the Humber,0.07931034482758621,1.0574712643678161,1.0574712643678161
+2,Gender x Political alignment,Female | Conservative,0.08103448275862069,1.0804597701149425,1.0804597701149425
+2,Gender x Political alignment,Female | Green,0.08103448275862069,1.0804597701149425,1.0804597701149425
+2,Gender x Political alignment,Female | Labour,0.16724137931034483,0.9556650246305419,1.035303776683087
+2,Gender x Political alignment,Female | Liberal Democrat,0.04827586206896552,0.9655172413793103,0.9655172413793103
+2,Gender x Political alignment,Female | Other/ None of the above,0.06465517241379311,0.8620689655172414,1.293103448275862
+2,Gender x Political alignment,Female | Plaid Cymru,0.005172413793103448,inf,inf
+2,Gender x Political alignment,Female | Reform,0.06293103448275862,0.839080459770115,1.2586206896551724
+2,Gender x Political alignment,Female | Scottish National Party,0.013793103448275862,inf,inf
+2,Gender x Political alignment,Male | Conservative,0.07155172413793104,0.9540229885057472,0.9540229885057472
+2,Gender x Political alignment,Male | Green,0.052586206896551725,1.0517241379310345,1.0517241379310345
+2,Gender x Political alignment,Male | Labour,0.14224137931034483,1.1379310344827587,0.9482758620689656
+2,Gender x Political alignment,Male | Liberal Democrat,0.05603448275862069,1.1206896551724137,1.1206896551724137
+2,Gender x Political alignment,Male | Other/ None of the above,0.04913793103448276,0.9827586206896551,0.9827586206896551
+2,Gender x Political alignment,Male | Plaid Cymru,0.0034482758620689655,inf,inf
+2,Gender x Political alignment,Male | Reform,0.08448275862068966,1.1264367816091956,1.1264367816091956
+2,Gender x Political alignment,Male | Scottish National Party,0.011206896551724138,inf,inf
+2,Gender x Political alignment,Other | Green,0.002586206896551724,inf,inf
+2,Gender x Political alignment,Other | Labour,0.0008620689655172414,inf,inf
+2,Gender x Political alignment,Other | Other/ None of the above,0.0008620689655172414,inf,inf
+2,Gender x Political alignment,Other | Reform,0.0008620689655172414,inf,inf
+2,Gender x Region of residence,Female | East Midlands,0.04655172413793104,0.9310344827586207,0.9310344827586207
+2,Gender x Region of residence,Female | East of England,0.03706896551724138,1.482758620689655,1.482758620689655
+2,Gender x Region of residence,Female | London,0.06724137931034482,0.896551724137931,0.896551724137931
+2,Gender x Region of residence,Female | North East,0.02413793103448276,0.9655172413793103,0.9655172413793103
+2,Gender x Region of residence,Female | North West,0.05862068965517241,1.1724137931034482,1.1724137931034482
+2,Gender x Region of residence,Female | Northern Ireland,0.009482758620689655,inf,inf
+2,Gender x Region of residence,Female | Scotland,0.03879310344827586,1.5517241379310345,1.5517241379310345
+2,Gender x Region of residence,Female | South East,0.06637931034482758,1.3275862068965516,0.8850574712643677
+2,Gender x Region of residence,Female | South West,0.04741379310344827,0.9482758620689654,0.9482758620689654
+2,Gender x Region of residence,Female | Wales,0.027586206896551724,1.103448275862069,1.103448275862069
+2,Gender x Region of residence,Female | West Midlands,0.04224137931034483,0.8448275862068966,1.6896551724137931
+2,Gender x Region of residence,Female | Yorkshire and the Humber,0.05862068965517241,1.1724137931034482,1.1724137931034482
+2,Gender x Region of residence,Male | East Midlands,0.041379310344827586,0.8275862068965517,0.8275862068965517
+2,Gender x Region of residence,Male | East of England,0.0353448275862069,1.4137931034482758,1.4137931034482758
+2,Gender x Region of residence,Male | London,0.061206896551724135,0.8160919540229885,1.2241379310344827
+2,Gender x Region of residence,Male | North East,0.02413793103448276,0.9655172413793103,0.9655172413793103
+2,Gender x Region of residence,Male | North West,0.05862068965517241,1.1724137931034482,0.9770114942528736
+2,Gender x Region of residence,Male | Northern Ireland,0.010344827586206896,inf,inf
+2,Gender x Region of residence,Male | Scotland,0.03620689655172414,1.4482758620689655,1.4482758620689655
+2,Gender x Region of residence,Male | South East,0.0603448275862069,1.206896551724138,1.206896551724138
+2,Gender x Region of residence,Male | South West,0.04741379310344827,0.9482758620689654,0.9482758620689654
+2,Gender x Region of residence,Male | Wales,0.016379310344827588,0.6551724137931034,0.6551724137931034
+2,Gender x Region of residence,Male | West Midlands,0.045689655172413794,0.9137931034482758,1.3706896551724137
+2,Gender x Region of residence,Male | Yorkshire and the Humber,0.03362068965517241,1.3448275862068964,1.3448275862068964
+2,Gender x Region of residence,Other | North West,0.0008620689655172414,inf,inf
+2,Gender x Region of residence,Other | Scotland,0.0017241379310344827,inf,inf
+2,Gender x Region of residence,Other | South East,0.0017241379310344827,inf,inf
+2,Gender x Region of residence,Other | West Midlands,0.0008620689655172414,inf,inf
+2,Political alignment x Region of residence,Conservative | East Midlands,0.017241379310344827,0.689655172413793,inf
+2,Political alignment x Region of residence,Conservative | East of England,0.016379310344827588,inf,inf
+2,Political alignment x Region of residence,Conservative | London,0.019827586206896553,0.7931034482758621,0.7931034482758621
+2,Political alignment x Region of residence,Conservative | North East,0.004310344827586207,inf,inf
+2,Political alignment x Region of residence,Conservative | North West,0.01206896551724138,inf,inf
+2,Political alignment x Region of residence,Conservative | Northern Ireland,0.005172413793103448,inf,inf
+2,Political alignment x Region of residence,Conservative | Scotland,0.00603448275862069,inf,inf
+2,Political alignment x Region of residence,Conservative | South East,0.028448275862068967,1.1379310344827587,1.1379310344827587
+2,Political alignment x Region of residence,Conservative | South West,0.01206896551724138,inf,inf
+2,Political alignment x Region of residence,Conservative | Wales,0.004310344827586207,inf,inf
+2,Political alignment x Region of residence,Conservative | West Midlands,0.01293103448275862,inf,inf
+2,Political alignment x Region of residence,Conservative | Yorkshire and the Humber,0.013793103448275862,inf,inf
+2,Political alignment x Region of residence,Green | East Midlands,0.008620689655172414,inf,inf
+2,Political alignment x Region of residence,Green | East of England,0.011206896551724138,inf,inf
+2,Political alignment x Region of residence,Green | London,0.020689655172413793,0.8275862068965517,0.8275862068965517
+2,Political alignment x Region of residence,Green | North East,0.00603448275862069,inf,inf
+2,Political alignment x Region of residence,Green | North West,0.019827586206896553,0.7931034482758621,0.7931034482758621
+2,Political alignment x Region of residence,Green | Northern Ireland,0.0008620689655172414,inf,inf
+2,Political alignment x Region of residence,Green | Scotland,0.010344827586206896,inf,inf
+2,Political alignment x Region of residence,Green | South East,0.01206896551724138,inf,inf
+2,Political alignment x Region of residence,Green | South West,0.017241379310344827,0.689655172413793,inf
+2,Political alignment x Region of residence,Green | Wales,0.005172413793103448,inf,inf
+2,Political alignment x Region of residence,Green | West Midlands,0.009482758620689655,inf,inf
+2,Political alignment x Region of residence,Green | Yorkshire and the Humber,0.014655172413793103,inf,inf
+2,Political alignment x Region of residence,Labour | East Midlands,0.027586206896551724,1.103448275862069,1.103448275862069
+2,Political alignment x Region of residence,Labour | East of England,0.017241379310344827,0.689655172413793,0.689655172413793
+2,Political alignment x Region of residence,Labour | London,0.052586206896551725,1.0517241379310345,1.0517241379310345
+2,Political alignment x Region of residence,Labour | North East,0.01810344827586207,0.7241379310344828,0.7241379310344828
+2,Political alignment x Region of residence,Labour | North West,0.04224137931034483,0.8448275862068966,0.8448275862068966
+2,Political alignment x Region of residence,Labour | Northern Ireland,0.002586206896551724,inf,inf
+2,Political alignment x Region of residence,Labour | Scotland,0.013793103448275862,inf,inf
+2,Political alignment x Region of residence,Labour | South East,0.0353448275862069,1.4137931034482758,1.4137931034482758
+2,Political alignment x Region of residence,Labour | South West,0.028448275862068967,1.1379310344827587,1.1379310344827587
+2,Political alignment x Region of residence,Labour | Wales,0.011206896551724138,inf,inf
+2,Political alignment x Region of residence,Labour | West Midlands,0.03017241379310345,1.206896551724138,1.206896551724138
+2,Political alignment x Region of residence,Labour | Yorkshire and the Humber,0.03103448275862069,1.2413793103448274,1.2413793103448274
+2,Political alignment x Region of residence,Liberal Democrat | East Midlands,0.005172413793103448,inf,inf
+2,Political alignment x Region of residence,Liberal Democrat | East of England,0.009482758620689655,inf,inf
+2,Political alignment x Region of residence,Liberal Democrat | London,0.011206896551724138,inf,inf
+2,Political alignment x Region of residence,Liberal Democrat | North East,0.005172413793103448,inf,inf
+2,Political alignment x Region of residence,Liberal Democrat | North West,0.01206896551724138,inf,0.48275862068965514
+2,Political alignment x Region of residence,Liberal Democrat | Northern Ireland,0.002586206896551724,inf,inf
+2,Political alignment x Region of residence,Liberal Democrat | Scotland,0.00603448275862069,inf,inf
+2,Political alignment x Region of residence,Liberal Democrat | South East,0.016379310344827588,inf,inf
+2,Political alignment x Region of residence,Liberal Democrat | South West,0.014655172413793103,inf,inf
+2,Political alignment x Region of residence,Liberal Democrat | Wales,0.0017241379310344827,inf,inf
+2,Political alignment x Region of residence,Liberal Democrat | West Midlands,0.011206896551724138,inf,inf
+2,Political alignment x Region of residence,Liberal Democrat | Yorkshire and the Humber,0.008620689655172414,inf,inf
+2,Political alignment x Region of residence,Other/ None of the above | East Midlands,0.013793103448275862,inf,inf
+2,Political alignment x Region of residence,Other/ None of the above | East of England,0.005172413793103448,inf,inf
+2,Political alignment x Region of residence,Other/ None of the above | London,0.013793103448275862,inf,0.5517241379310345
+2,Political alignment x Region of residence,Other/ None of the above | North East,0.008620689655172414,inf,inf
+2,Political alignment x Region of residence,Other/ None of the above | North West,0.01206896551724138,inf,inf
+2,Political alignment x Region of residence,Other/ None of the above | Northern Ireland,0.006896551724137931,inf,inf
+2,Political alignment x Region of residence,Other/ None of the above | Scotland,0.008620689655172414,inf,inf
+2,Political alignment x Region of residence,Other/ None of the above | South East,0.015517241379310345,inf,inf
+2,Political alignment x Region of residence,Other/ None of the above | South West,0.008620689655172414,inf,inf
+2,Political alignment x Region of residence,Other/ None of the above | Wales,0.0034482758620689655,inf,inf
+2,Political alignment x Region of residence,Other/ None of the above | West Midlands,0.005172413793103448,inf,inf
+2,Political alignment x Region of residence,Other/ None of the above | Yorkshire and the Humber,0.01293103448275862,inf,inf
+2,Political alignment x Region of residence,Plaid Cymru | Scotland,0.0017241379310344827,inf,inf
+2,Political alignment x Region of residence,Plaid Cymru | Wales,0.006896551724137931,inf,inf
+2,Political alignment x Region of residence,Reform | East Midlands,0.015517241379310345,inf,inf
+2,Political alignment x Region of residence,Reform | East of England,0.01293103448275862,inf,inf
+2,Political alignment x Region of residence,Reform | London,0.010344827586206896,inf,inf
+2,Political alignment x Region of residence,Reform | North East,0.00603448275862069,inf,inf
+2,Political alignment x Region of residence,Reform | North West,0.019827586206896553,0.7931034482758621,0.7931034482758621
+2,Political alignment x Region of residence,Reform | Northern Ireland,0.0017241379310344827,inf,inf
+2,Political alignment x Region of residence,Reform | Scotland,0.005172413793103448,inf,inf
+2,Political alignment x Region of residence,Reform | South East,0.020689655172413793,0.8275862068965517,0.8275862068965517
+2,Political alignment x Region of residence,Reform | South West,0.013793103448275862,inf,inf
+2,Political alignment x Region of residence,Reform | Wales,0.011206896551724138,inf,inf
+2,Political alignment x Region of residence,Reform | West Midlands,0.019827586206896553,0.7931034482758621,0.7931034482758621
+2,Political alignment x Region of residence,Reform | Yorkshire and the Humber,0.011206896551724138,inf,inf
+2,Political alignment x Region of residence,Scottish National Party | Scotland,0.025,1.0,1.0

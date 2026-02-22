@@ -1,0 +1,49 @@
+category,name,min,max
+Age group,45-60,7,9
+Age group,30-44,6,8
+Age group,60+,4,6
+Age group,16-29,3,5
+Gender,Female,11,13
+Gender,Male,11,13
+Gender,Other,0,1
+Disability status,No,17,19
+Disability status,Yes,4,6
+Disability status,Prefer not to say,0,1
+Country of Residence,UK,23,25
+Ethnicity,White,20,22
+Ethnicity,Asian,0,2
+Ethnicity,Black,0,1
+Ethnicity,Mixed or Multiple Race,0,1
+Ethnicity,Other,0,1
+Region of residence,South East,2,4
+Region of residence,North West,2,4
+Region of residence,London,1,3
+Region of residence,East Midlands,1,3
+Region of residence,West Midlands,1,3
+Region of residence,South West,1,3
+Region of residence,Yorkshire and the Humber,1,3
+Region of residence,Scotland,0,2
+Region of residence,East of England,0,2
+Region of residence,North East,0,2
+Region of residence,Wales,0,2
+Region of residence,Northern Ireland,0,1
+Area type,Suburban - town or residential area near a city,13,15
+Area type,Urban - city or dense metropolitan area,5,7
+Area type,"Rural -  village, countryside, or sparsely populated area",3,5
+Education level,Bachelor's degree,8,10
+Education level,A-levels or equivalent,4,6
+Education level,Postgraduate degree,3,5
+Education level,GCSEs or equivalent,2,4
+Education level,Apprenticeship qualification,0,2
+Education level,No qualifications,0,1
+Political alignment,Labour,5,7
+Political alignment,Reform,4,6
+Political alignment,Conservative,3,5
+Political alignment,Other/ None of the above,2,4
+Political alignment,Liberal Democrat,1,3
+Political alignment,Green,0,2
+Political alignment,Scottish National Party,0,1
+Political alignment,Plaid Cymru,0,1
+Climate Concern Level,Fairly Concerned,16,18
+Climate Concern Level,Not Very Concerned,4,6
+Climate Concern Level,Not at all,0,2
