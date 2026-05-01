@@ -1,12 +1,13 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { SurveyCard } from "@/polymet/components/survey-card";
 import { SurveyProgress } from "@/polymet/components/survey-progress";
 import { Button } from "@/components/ui/button";
 import { useSurvey } from "@/context/survey-context";
 import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
-import { getVisibleDemographicQuestions, getTotalQuestionsCount } from "@/lib/survey-utils";
 import { useEffect } from "react";
+import { useMemo } from "react"; // re-add useMemo
+import { getVisibleDemographicQuestions, getTotalQuestionsCount } from "@/lib/survey-utils"
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 
@@ -14,12 +15,12 @@ export function SurveyBackground() {
   const { questionId } = useParams<{ questionId: string }>();
   const { surveyData, isLoading, saveDemographics } = useSurvey();
   const navigate = useNavigate();
-  
+
   // 1. Initialize Responses from LocalStorage
   const [responses, setResponses] = useState<any>(() => {
     let saved = null;
     if (typeof window !== 'undefined') {
-        saved = localStorage.getItem(ANSWERS_KEY);
+      saved = localStorage.getItem(ANSWERS_KEY);
     }
     const parsed = saved ? JSON.parse(saved) : {};
     return {
@@ -31,38 +32,27 @@ export function SurveyBackground() {
     };
   });
 
-  // 2. Identify all potential questions
-  const allBackgroundQuestions = surveyData?.["demographic info"] || [];
-
-  // 3. Find the Country question ID dynamically
-  const countryQuestion = allBackgroundQuestions.find(q => 
-    q.question.toLowerCase().includes("country") || 
-    q.question.toLowerCase().includes("residence")
-  );
-  const countryQuestionId = countryQuestion?.id;
-  const userCountry = countryQuestionId ? responses.demographic_info[countryQuestionId] : null;
-
-  // 4. Create the visible subset of questions
+  // 2. All background questions (no country filtering — UK only)
   const visibleQuestions = useMemo(
-    () => getVisibleDemographicQuestions(allBackgroundQuestions, userCountry),
-    [allBackgroundQuestions, userCountry]
+  () => getVisibleDemographicQuestions(surveyData?.["demographic info"] || []),
+  [surveyData]
   );
 
-  // 5. Navigation & Current Question Logic
+  // 3. Navigation & Current Question Logic
   const currentIndex = parseInt(questionId || "1") - 1;
   const currentQuestion = visibleQuestions[currentIndex];
   const currentQuestionId = currentQuestion?.id;
 
-  // 6. Handle "Question Not Found" and Fallback
+  // 4. Handle "Question Not Found" and Fallback
   useEffect(() => {
     if (isLoading) return;
     if (!currentQuestion && visibleQuestions.length > 0 && currentIndex >= visibleQuestions.length) {
-       navigate(`/background/${visibleQuestions.length}`, { replace: true });
+      navigate(`/background/${visibleQuestions.length}`, { replace: true });
     }
   }, [currentQuestion, visibleQuestions, currentIndex, navigate, isLoading]);
 
   if (isLoading || !surveyData) {
-      return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+    return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
 
   const handleAnswer = (answer: string) => {
@@ -80,8 +70,7 @@ export function SurveyBackground() {
 
   const handleNext = async () => {
     if (!currentQuestionId || !responses.demographic_info[currentQuestionId]) return;
-    
-    // Navigate based on the visibleQuestions array length
+
     if (currentIndex < visibleQuestions.length - 1) {
       navigate(`/background/${currentIndex + 2}`);
     } else {
@@ -104,11 +93,10 @@ export function SurveyBackground() {
   };
 
   if (!currentQuestion) {
-    // If we are redirecting, return null to avoid flash
     if (!isLoading && visibleQuestions.length > 0 && currentIndex >= visibleQuestions.length) {
-        return null;
+      return null;
     }
-    
+
     return (
       <div className="min-h-screen flex items-center justify-center p-6">
         <SurveyCard className="p-8">
@@ -123,9 +111,9 @@ export function SurveyBackground() {
     );
   }
 
-  // 7. Calculate Progress
+  // 5. Calculate Progress
   const currentStep = currentIndex + 1;
-  const totalSteps = getTotalQuestionsCount(surveyData, userCountry);
+  const totalSteps = getTotalQuestionsCount(surveyData);
 
   return (
     <div className="min-h-screen flex items-center justify-center p-6">
@@ -162,7 +150,7 @@ export function SurveyBackground() {
                 ))}
               </div>
             </div>
-            
+
             <div className="space-y-3">
               {!responses.demographic_info[currentQuestionId] && (
                 <p className="text-sm text-muted-foreground text-center">
