@@ -93,13 +93,13 @@ export function SurveyInstruction() {
   
   // Helper function to color specific words in the title
   const renderTopicTitle = (title: string) => {
-    const highlights = ["General", "Climate change"];
+    const highlights = ["Future of Nature", "Nature"];
     const regex = new RegExp(`(${highlights.join('|')})`, 'gi');
     
     return title.split(regex).map((part, index) => {
       const isHighlight = highlights.some(h => h.toLowerCase() === part.toLowerCase());
       return isHighlight ? (
-        <span key={index} className="text-[#7f1425]">{part}</span>
+        <span key={index} className="text-[#0f5132]">{part}</span>
       ) : (
         <span key={index}>{part}</span>
       );

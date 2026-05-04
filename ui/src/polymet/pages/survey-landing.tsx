@@ -44,10 +44,10 @@ export function SurveyLanding() {
               Academic Research Study
             </div>
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-tight">
-              Citizens' Assemblies Representation Survey
+              Citizens' Assembly for the <span className="text-[#0f5132] font-bold">Future of Nature</span>
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground">
-              Help us understand how people think about representation in citizens’ assemblies.
+              Help us understand how people think about representation in the future of nature.
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <Link to="/welcome">
@@ -265,18 +265,8 @@ export function SurveyLanding() {
                   The goal of this study is to understand how people think about representation in citizens’ assemblies. In particular, we seek to gain insight into which aspects of a person’s background people find most important for feeling well represented in a citizens’ assembly.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  We will first ask a few questions about your background. You will then be asked questions about which person you feel would better represent you, as someone who shares a similar background, experiences, and concerns, for two different citizens’ assemblies:
+                  We will first ask a few questions about your background. You will then be asked questions about which person you feel would better represent you, as someone who shares a similar background, experiences, and concerns, for a citizens’ assembly focused on the <span className="font-bold text-[#0f5132]">future of nature</span>.
                 </p>
-                <ol className="list-decimal list-inside text-muted-foreground leading-relaxed space-y-1 ml-1">
-                  <li>
-                    The first assembly will address{" "}
-                    <span className="text-[#7f1425]">various issues</span>.
-                  </li>
-                  <li>
-                    The second assembly will focus specifically on{" "}
-                    <span className="text-[#7f1425]">climate change</span>.
-                  </li>
-                </ol>
                 <p className="text-muted-foreground leading-relaxed">
                   All responses are completely anonymous.
                 </p>

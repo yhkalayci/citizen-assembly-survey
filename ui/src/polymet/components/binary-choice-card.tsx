@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
 interface BinaryChoiceCardProps {
   candidate: Candidate;
   attributes: string[];
-  userCountry: string | null;
   isSelected: boolean;
   backgroundColor?: string;
   onClick: () => void;
@@ -15,16 +14,15 @@ interface BinaryChoiceCardProps {
 export function BinaryChoiceCard({
   candidate,
   attributes,
-  userCountry,
   isSelected,
   backgroundColor,
   onClick,
   displayName,
 }: BinaryChoiceCardProps) {
   const isCountryAttribute = (name: string) => {
-    const lowerName = name.toLowerCase();
-    return lowerName.includes("country");
+    return name.toLowerCase().includes("country");
   };
+
   return (
     <Card
       className={cn(
@@ -58,25 +56,27 @@ export function BinaryChoiceCard({
         </div>
 
         <div className="grid grid-cols-1 gap-3">
-  {attributes.map((attr) => {
-    // 1. Logic goes inside curly braces {}
-    const displayValue = isCountryAttribute(attr) ? userCountry : candidate[attr];
-    const finalDisplayValue = attr === "Area type" ? displayValue.split('-')[0].trim() : displayValue;
+          {attributes.map((attr) => {
+            // UK-only: country attribute is always "UK"
+            const rawValue = isCountryAttribute(attr) ? "UK" : candidate[attr];
+            const finalDisplayValue =
+              attr === "Area type" && typeof rawValue === "string"
+                ? rawValue.split("-")[0].trim()
+                : rawValue;
 
-    // 2. You must now explicitly call 'return' for the JSX
-    return (
-      <div
-        key={attr}
-        className="flex items-center justify-between text-sm"
-      >
-        <span className="text-muted-foreground">{attr.split('-')[0].trim()}:</span>
-        <span className="font-medium">
-          {finalDisplayValue} {/* 3. Use the new variable here */}
-        </span>
-      </div>
-    );
-  })}
-</div>
+            return (
+              <div
+                key={attr}
+                className="flex items-center justify-between text-sm"
+              >
+                <span className="text-muted-foreground">
+                  {attr.split("-")[0].trim()}:
+                </span>
+                <span className="font-medium">{finalDisplayValue}</span>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </Card>
   );

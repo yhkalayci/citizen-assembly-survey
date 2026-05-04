@@ -1,36 +1,34 @@
 import { SurveyData, DemographicQuestion, Topic } from "@/polymet/data/types";
 
 export function getVisibleDemographicQuestions(
-  allQuestions: DemographicQuestion[],
-  userCountry: string | null
+  allQuestions: DemographicQuestion[]
 ): DemographicQuestion[] {
   if (!allQuestions) return [];
 
   return allQuestions.filter((q) => {
-    const questionText = q.name || "";
-    
-    // Check for tags in question text
-    const isUKQuestion = questionText.includes("UK");
-    const isAUQuestion = questionText.includes("Australia");
-    const isOtherQuestion = questionText.includes("Other");
-
-    // Conditional Logic:
-    // If it's a UK question, show only if country is United Kingdom
-    if (isUKQuestion) return userCountry === "UK";
-    
-    // If it's an Australia question, show only if country is Australia
-    if (isAUQuestion) return userCountry === "Australia";
-
-    // If it's an "Other" question, show if country is answered and is NOT UK or Australia
-    if (isOtherQuestion) {
-      return userCountry !== null && 
-             userCountry !== "UK" && 
-             userCountry !== "Australia";
-    }
-
-    // Always show general questions (those without specific country tags)
+    const name = q.name || "";
+    // UK-only: drop Australia- and Other-tagged questions
+    if (name.includes("Australia")) return false;
+    if (name.includes("Other")) return false;
     return true;
   });
+}
+
+export function getTotalQuestionsCount(
+  surveyData: SurveyData | null
+): number {
+  if (!surveyData) return 0;
+
+  const backgroundCount = getVisibleDemographicQuestions(
+    surveyData["demographic info"] || []
+  ).length;
+
+  const topicsCount = (surveyData.topics || []).reduce(
+    (acc, topic) => acc + getTopicQuestionsCount(topic),
+    0
+  );
+
+  return backgroundCount + topicsCount;
 }
 
 export function getTopicQuestionsCount(topic: Topic): number {
@@ -43,21 +41,4 @@ export function getTopicQuestionsCount(topic: Topic): number {
   );
 }
 
-export function getTotalQuestionsCount(
-  surveyData: SurveyData | null,
-  userCountry: string | null
-): number {
-  if (!surveyData) return 0;
 
-  const backgroundCount = getVisibleDemographicQuestions(
-    surveyData["demographic info"] || [],
-    userCountry
-  ).length;
-
-  const topicsCount = (surveyData.topics || []).reduce(
-    (acc, topic) => acc + getTopicQuestionsCount(topic),
-    0
-  );
-
-  return backgroundCount + topicsCount;
-}

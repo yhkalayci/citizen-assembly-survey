@@ -21,10 +21,10 @@ export function SurveyWelcome() {
   const navigate = useNavigate();
 
   // Static metadata for welcome page (could also be fetched if needed)
-  const title = "Citizens' Assemblies Representation Survey";
+  const title = "Citizens' Assembly for the Future of Nature";
   const estimatedTime = "10 minutes";
   const totalQuestions = "24"; // or fetch count
-  const descriptionText = "The goal of this study is to understand how people think about representation in citizens’ assemblies. In particular, we seek to gain insight into which aspects of a person’s background people find most important for feeling well represented in a citizens’ assembly. We will first ask a few questions about your background. You will then be asked questions about which person you feel would better represent you, as someone who shares a similar background, experiences, and concerns, for two different citizens’ assemblies: The first assembly will address various issues. The second assembly will focus specifically on climate change. All responses are completely anonymous.";
+  const descriptionText = "The goal of this study is to understand how people think about representation in citizens’ assemblies. In particular, we seek to gain insight into which aspects of a person’s background people find most important for feeling well represented in a citizens’ assembly. We will first ask a few questions about your background. You will then be asked questions about which person you feel would better represent you, as someone who shares a similar background, experiences, and concerns, for a citizens’ assembly focused on the future of nature. All responses are completely anonymous.";
 
   const handleStartSurvey = async () => {
     await startSurvey();
@@ -44,18 +44,8 @@ export function SurveyWelcome() {
               The goal of this study is to understand how people think about representation in citizens’ assemblies. In particular, we seek to gain insight into which aspects of a person’s background people find most important for feeling well represented in a citizens’ assembly.
             </p>
             <p>
-              We will first ask a few questions about your background. You will then be asked questions about which person you feel would better represent you, as someone who shares a similar background, experiences, and concerns, for two different citizens’ assemblies:
+              We will first ask a few questions about your background. You will then be asked questions about which person you feel would better represent you, as someone who shares a similar background, experiences, and concerns, for a citizens’ assembly focused on the <span className="text-[#0f5132] font-bold">future of nature</span>, including farming, food, waterways, marine life, and access to green spaces.
             </p>
-            <ol className="list-decimal ml-6 space-y-2">
-              <li>
-                The first assembly will address{" "}
-                <span className="text-[#7f1425]">various issues</span>.
-              </li>
-              <li>
-                The second assembly will focus specifically on{" "}
-                <span className="text-[#7f1425]">climate change</span>.
-              </li>
-            </ol>
             <p>
               All responses are completely anonymous.
             </p>

@@ -8,7 +8,11 @@ import { Button } from "@/components/ui/button";
 import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
 import { useSurvey } from "@/context/survey-context";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import { getTotalQuestionsCount, getTopicQuestionsCount } from "@/lib/survey-utils";
+import {
+  getTotalQuestionsCount,
+  getTopicQuestionsCount,
+  getVisibleDemographicQuestions,
+} from "@/lib/survey-utils";
 import { stripHtml } from "@/lib/utils";
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
@@ -25,108 +29,69 @@ export function SurveyBinaryChoice() {
   const currentQuestionIndex = Number(questionIndex) || 0;
   const currentQuestion = topic?.pairwise_questions?.[currentQuestionIndex];
 
-  // --- NEW LOGIC: FILTERING ATTRIBUTES BY COUNTRY ---
-  const { filteredAttributes, userCountry, visibleDemographicCount } = useMemo(() => {
+  // --- UK-ONLY ATTRIBUTE FILTER ---
+  const { filteredAttributes, visibleDemographicCount } = useMemo(() => {
     if (!surveyData || !fixedPermutedAttributes) {
       return { filteredAttributes: [], visibleDemographicCount: 0 };
     }
 
-    // 1. Get the country selection from localStorage
-    const saved = typeof window !== 'undefined' ? localStorage.getItem(ANSWERS_KEY) : null;
-    const parsed = saved ? JSON.parse(saved) : {};
-    const demographics = parsed.demographic_info || {};
-
-    const allDemographics = surveyData["demographic info"] || [];
-    
-    // Find the Country Question ID dynamically
-    const countryQ = allDemographics.find(q => 
-      q.question.toLowerCase().includes("country") || 
-      q.question.toLowerCase().includes("residence")
-    );
-    const countryId = countryQ?.id;
-    const userCountry = countryId ? demographics[countryId] : null;
-
-    // Get valid attributes for this topic
-    // We look at the first candidate of the current topic (if available) to see what attributes it has.
-    // This handles the topic-specific attribute filtering (like Climate Concern).
+    // Attributes that actually exist on this topic's candidates
     let validTopicAttributes: string[] = [];
     if (topic) {
-        const sampleCandidate = topic.pairwise_questions?.[0]?.candidate1 
-                             || topic.rating_questions?.[0]?.candidate
-                             || topic.ranking_questions?.[0]?.candidates?.[0];
-        if (sampleCandidate) {
-            validTopicAttributes = Object.keys(sampleCandidate);
-        }
+      const sampleCandidate =
+        topic.pairwise_questions?.[0]?.candidate1 ||
+        topic.rating_questions?.[0]?.candidate ||
+        topic.ranking_questions?.[0]?.candidates?.[0];
+      if (sampleCandidate) {
+        validTopicAttributes = Object.keys(sampleCandidate);
+      }
     }
 
-    // 2. Filter attributes (Fields) based on country tags in attr.name
-    const filtered = fixedPermutedAttributes.filter(attr => {
-      // Check if attribute belongs to the current topic's candidates
+    const isClimateTopic = topic?.short_name?.includes("Climate") ?? false;
+
+    const filtered = fixedPermutedAttributes.filter((attr) => {
+      // Must exist on this topic's candidates
       if (validTopicAttributes.length > 0 && !validTopicAttributes.includes(attr)) {
-          return false;
-      }
-      
-
-      const name = attr.toLowerCase();
-      const isUKAttr = name.includes("uk") || name.includes("united kingdom");
-      const isAUAttr = name.includes("australia") || name.includes("au");
-      const isOtherQuestion = name.includes("other")
-      const isCountryOfResidence = name.includes("country of residence")
-
-      if (name.includes("political spectrum")) {
-        if (userCountry === "UK" || userCountry === "Australia") {
-            return false;
-        }
-      }
-        if (name.includes("climate concern")) {
-          if(topic?.short_name.includes("Climate")) {
-            return true;
-          }
-          return false;
-        }
-
-        if (name.includes("political")){
-          if(topic?.short_name.includes("Climate")){
-            return false;
-          }
-        }
-      
-
-      if (isUKAttr) return userCountry === "UK";
-      if (isAUAttr) return userCountry === "Australia";
-      if (isOtherQuestion) {
-      return userCountry !== null && 
-             userCountry !== "UK" && 
-             userCountry !== "Australia";
-      }
-      
-      if (isCountryOfResidence){
         return false;
       }
-      
-      
-      // Generic attributes (no country tag) are shown to everyone
-      return true;
-    });
 
-    // 3. Recalculate visible demographic count for accurate progress bar
-    const visibleDemographics = allDemographics.filter(q => {
-      if (q.name.includes("UK")) return userCountry === "UK";
-      if (q.name.includes("Australia")) return userCountry === "Australia";
-      if (q.name.includes("Other")) {
-          return userCountry !== null && userCountry !== "UK" && userCountry !== "Australia";
+      const name = attr.toLowerCase();
+
+      // UK-only: drop Australia- and Other-tagged attributes
+      if (name.includes("australia")) return false;
+      if (name.includes("other")) return false;
+
+      // Don't display the country-of-residence attribute on cards
+      if (name.includes("country of residence")) return false;
+
+      // Climate concern only on Climate topic
+      if (name.includes("climate concern")) {
+        return isClimateTopic;
       }
+
+      // Political attributes: hidden on Climate topic; "political spectrum"
+      // was the non-UK/AU variant, so always hide it for UK-only mode
+      if (name.includes("political")) {
+        if (isClimateTopic) return false;
+        if (name.includes("political spectrum")) return false;
+      }
+
       return true;
     });
 
-    return { 
-      filteredAttributes: filtered, 
-      userCountry: userCountry,
-      visibleDemographicCount: visibleDemographics.length 
+    const visibleDemographics = getVisibleDemographicQuestions(
+      surveyData["demographic info"] || []
+    );
+
+    return {
+      filteredAttributes: filtered,
+      visibleDemographicCount: visibleDemographics.length,
     };
   }, [surveyData, fixedPermutedAttributes, topic]);
-  // ---------------------------------------------------
+  // -------------------------------------
+
   const hasSelection = selectedChoice !== null;
+
   useEffect(() => {
     if (!currentQuestion) {
       setSelectedChoice(null);
@@ -141,7 +106,6 @@ export function SurveyBinaryChoice() {
     }
   }, [sessionId, questionIndex, currentQuestion]);
 
-  // Skip if no questions found
   useEffect(() => {
     if (topic && !currentQuestion) {
       navigate(`/rating/${sessionId}/0`, { replace: true });
@@ -162,7 +126,6 @@ export function SurveyBinaryChoice() {
 
   const totalQuestions = topic.pairwise_questions.length;
 
-  // Calculate progress using the visible demographic count
   const previousSessionsQuestions = surveyData.topics
     .slice(0, sessionIndex)
     .reduce((acc, t) => acc + getTopicQuestionsCount(t), 0);
@@ -173,17 +136,16 @@ export function SurveyBinaryChoice() {
 
   const currentStep =
     visibleDemographicCount + previousSessionsQuestions + currentQuestionIndex + 1;
-  const totalSteps = getTotalQuestionsCount(surveyData, userCountry);
+  const totalSteps = getTotalQuestionsCount(surveyData);
 
-  const getCandidateName = (index: number) => {
-    return `Candidate ${String.fromCharCode(65 + index)}`;
-  };
+  const getCandidateName = (index: number) =>
+    `Candidate ${String.fromCharCode(65 + index)}`;
 
   const handleSelection = (candidateId: string) => {
     setSelectedChoice(candidateId);
     const saved = localStorage.getItem(ANSWERS_KEY);
     const data = saved ? JSON.parse(saved) : {};
-    
+
     const updatedData = {
       ...data,
       binaryChoice: {
@@ -200,7 +162,7 @@ export function SurveyBinaryChoice() {
     if (currentQuestionIndex < totalQuestions - 1) {
       navigate(`/binary-choice/${sessionId}/${currentQuestionIndex + 1}`);
     } else {
-      navigate(`/rating/${sessionId}/0`);
+      navigate("/complete");
     }
   };
 
@@ -212,45 +174,43 @@ export function SurveyBinaryChoice() {
     }
   };
 
-return (
+  return (
     <div className="space-y-6">
       <SurveyProgress currentStep={currentStep} totalSteps={totalSteps} />
 
-      <ScenarioSummary 
-        title={topic.short_name} 
-        summary={stripHtml(topic.description || "").substring(0, 100) + "..."} 
+      <ScenarioSummary
+        title={topic.short_name}
+        summary={stripHtml(topic.description || "").substring(0, 100) + "..."}
         fullDescription={topic.description || ""}
       />
 
       <SurveyCard className="p-8">
         <div className="space-y-6">
           <div className="space-y-2">
-            {/* <p className="text-sm text-muted-foreground">
-              Question {currentQuestionIndex + 1} of {totalQuestions}
-            </p> */}
             <div className="flex items-start gap-2">
               <h2 className="text-2xl font-bold flex-1">
                 Which person do you feel would better represent you, as someone who shares a similar background, experiences, and concerns?
               </h2>
-              <TextToSpeechButton text="Which person do you feel would better represent you, as someone who shares a similar background, experiences and concerns?" className="mt-1" />
+              <TextToSpeechButton
+                text="Which person do you feel would better represent you, as someone who shares a similar background, experiences and concerns?"
+                className="mt-1"
+              />
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
-            {/* CANDIDATE 1 CONTAINER */}
-            <div 
+            <div
               className={`transition-all duration-500 ease-in-out transform ${
-                selectedChoice === currentQuestion.candidate1.id 
-                  ? "z-10 scale-[1.03] opacity-100 shadow-2xl ring-2 ring-primary rounded-xl" 
-                  : hasSelection 
-                    ? "opacity-40 grayscale-[0.6] scale-[0.97] blur-[0.5px]" 
-                    : "opacity-100"
+                selectedChoice === currentQuestion.candidate1.id
+                  ? "z-10 scale-[1.03] opacity-100 shadow-2xl ring-2 ring-primary rounded-xl"
+                  : hasSelection
+                  ? "opacity-40 grayscale-[0.6] scale-[0.97] blur-[0.5px]"
+                  : "opacity-100"
               }`}
             >
               <BinaryChoiceCard
                 candidate={currentQuestion.candidate1}
                 attributes={filteredAttributes}
-                userCountry={userCountry}
                 isSelected={selectedChoice === currentQuestion.candidate1.id}
                 backgroundColor="#DCCCE6"
                 onClick={() => handleSelection(currentQuestion.candidate1.id)}
@@ -260,20 +220,18 @@ return (
               />
             </div>
 
-            {/* CANDIDATE 2 CONTAINER */}
-            <div 
+            <div
               className={`transition-all duration-500 ease-in-out transform ${
-                selectedChoice === currentQuestion.candidate2.id 
-                  ? "z-10 scale-[1.03] opacity-100 shadow-2xl ring-2 ring-primary rounded-xl" 
-                  : hasSelection 
-                    ? "opacity-40 grayscale-[0.6] scale-[0.97] blur-[0.5px]" 
-                    : "opacity-100"
+                selectedChoice === currentQuestion.candidate2.id
+                  ? "z-10 scale-[1.03] opacity-100 shadow-2xl ring-2 ring-primary rounded-xl"
+                  : hasSelection
+                  ? "opacity-40 grayscale-[0.6] scale-[0.97] blur-[0.5px]"
+                  : "opacity-100"
               }`}
             >
               <BinaryChoiceCard
                 candidate={currentQuestion.candidate2}
                 attributes={filteredAttributes}
-                userCountry={userCountry}
                 isSelected={selectedChoice === currentQuestion.candidate2.id}
                 backgroundColor="#E6D8CC"
                 onClick={() => handleSelection(currentQuestion.candidate2.id)}
@@ -295,9 +253,9 @@ return (
                 <ChevronLeftIcon className="w-4 h-4 mr-2" />
                 Back
               </Button>
-              <Button 
-                size="lg" 
-                disabled={!selectedChoice} 
+              <Button
+                size="lg"
+                disabled={!selectedChoice}
                 onClick={handleNext}
                 className="transition-all duration-300 px-10"
               >
