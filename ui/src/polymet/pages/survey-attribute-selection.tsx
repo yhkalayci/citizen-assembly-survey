@@ -46,20 +46,20 @@ export function SurveyAttributeSelection() {
 
   // Helper to get user country from local storage
   const userCountry = useMemo(() => {
-    if (typeof window === 'undefined') return null;
+    if (typeof window === 'undefined') return "UK";
     const saved = localStorage.getItem(ANSWERS_KEY);
-    if (!saved) return null;
+    if (!saved) return "UK";
     const parsed = JSON.parse(saved);
     const demographic_info = parsed.demographic_info || {};
     
-    if (!surveyData || !surveyData["demographic info"]) return null;
+    if (!surveyData || !surveyData["demographic info"]) return "UK";
     const allBackgroundQuestions = surveyData["demographic info"];
     const countryQuestion = allBackgroundQuestions.find(q => 
       q.question.toLowerCase().includes("country") || 
       q.question.toLowerCase().includes("residence")
     );
-    if (!countryQuestion) return null;
-    return demographic_info[countryQuestion.id];
+    if (!countryQuestion) return "UK";
+    return demographic_info[countryQuestion.id] || "UK";
   }, [surveyData]);
 
   useEffect(() => {

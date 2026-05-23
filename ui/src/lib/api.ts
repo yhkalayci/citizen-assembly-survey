@@ -79,22 +79,6 @@ export async function submitContactMessage(data: { email?: string | null ; subje
   return response.json();
 }
 
-export async function enterLottery(email: string, country: string, browserId: string) {
-  const response = await fetch(`${API_BASE_URL}/lottery/`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ email, country, browser_id: browserId }),
-  });
-
-  if (!response.ok) {
-    throw new Error(`Failed to enter lottery: ${response.statusText}`);
-  }
-
-  return response.json();
-}
-
 export async function getStats() {
   // Use /api/stats/ endpoint
   const baseUrl = API_BASE_URL.replace(/\/survey\/?$/, "");

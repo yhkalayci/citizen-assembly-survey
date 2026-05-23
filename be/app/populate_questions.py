@@ -23,26 +23,17 @@ def populate():
 
     topics_data = [
         {
-            "short_name": 'Citizens\' Assembly for the Future of Nature',
-            "description": 'Now, imagine that a citizens\' assembly is being organised to focus specifically on how the UK protects and renews its natural environment — including farming, food, waterways, marine life, and access to green spaces. Again, you will be asked to choose which person you think would better represent you, as someone who shares a similar background, experiences, and concerns. Please keep in mind that this assembly is focused on the <span style="color: #0f5132">future of nature</span>.'
+            "short_name": 'Citizens\' Assembly on Climate Change',
+            "tab_name": 'Climate Change',
+            "description": 'Imagine that a citizens\' assembly is being organised to focus specifically on <span style="color: #7f1425">climate change issues</span>. You will be asked to choose which person you think would better represent you, as someone who shares a similar background, experiences, and concerns. Please keep in mind that this assembly is focused on <span style="color: #7f1425">climate change</span>.'
         }
     ]
-
-    # topics_data = [
-    #     {
-    #         "short_name": "General Citizens' Assembly",
-    #         "description": 'A citizens’ assembly will be formed to suggest solutions to <span className="text-[#7f1425]">various issues</span>. In the following questions, you will be asked to choose which person you think would better represent you and people like you, based only on the information shown about their background, experiences, and situation.'
-    #     },
-    #     {
-    #         "short_name": "Climate Change Policy Citizens' Assembly",
-    #         "description": "A second citizens’ assembly will be formed to focus specifically on climate change issues. You will be asked similar questions as before. Please keep in mind that this assembly focuses on climate change."
-    #     }
-    # ]
 
     topics = {}
     for t_data in topics_data:
         topic = Topic.objects.create(
             short_name=t_data["short_name"],
+            tab_name=t_data["tab_name"],
             description=t_data["description"]
         )
         topics[topic.short_name] = topic
@@ -66,7 +57,7 @@ def populate():
             "options": ["Yes", "No", "Prefer not to say"]
         },
         {
-            "name": "Ethnicity",
+            "name": "Ethnicity-UK",
             "question": "Which of the following best describes your ethnic background?",
             "options": ["Asian", "Black", "Mixed or Multiple Race", "White", "Other"]
         },
@@ -82,11 +73,6 @@ def populate():
             "options": ["Urban - city or dense metropolitan area", "Suburban - town or residential area near a city", "Rural -  village, countryside, or sparsely populated area"]
         },
         {
-            "name": "Education level-Other",
-            "question": "What is the highest level of education you have completed?",
-            "options": ["No qualifications", "Less than High School", "High School Graduate (including GED)", "Some college or associate degree", "Bachelor's degree", "Postgraduate degree"]
-        },
-        {
             "name": "Education level-UK",
             "question": "What is the highest level of education you have completed?",
             "options": ["No qualifications", "GCSEs or equivalent", "A-levels or equivalent", "Apprenticeship qualification", "Bachelor's degree", "Postgraduate degree"]
@@ -98,16 +84,9 @@ def populate():
             "options":["Conservative", "Green", "Labour", "Liberal Democrat", "Plaid Cymru", "Reform", "Scottish National Party", "Other/ None of the above"]
         },
         {
-            "name": "Nature Engagement Frequency",
-            "question": "How often do you engage with nature (parks, outdoors, etc.)?",
-            "options": ["Rarely (a few times a year or less)", "Sometimes (about once a month)", "Often (about once a week)", "Very often (several times a week)"],
-            "topic": topics.get("Citizens' Assembly for the Future of Nature")
-        },
-        {
-            "name": "Nature Protection Priority",
-            "question": "How much should be done overall to protect nature (for example, through actions by individuals, communities, and organisations)?",
-            "options": ["Nothing", "A little", "A moderate amount", "A lot"],
-            "topic": topics.get("Citizens' Assembly for the Future of Nature")
+            "name": "Climate Concern Level",
+            "question": "How concerned, if at all, are you about climate change, sometimes referred to as ‘global warming’?",
+            "options": ["Very Concerned", "Fairly Concerned", "Not Very Concerned", "Not at all"]
         }
     ]
 
@@ -149,14 +128,7 @@ def populate():
         # )
         # print(f"Configured rating questions (5x) for {topic.short_name}")
              
-        # Create Ranking Question (cancelled)
-        # Questions.objects.create(
-        #     type='ranking',
-        #     topic=topic,
-        #     text="Please rank the people below by how well they would represent you, based on similar background,  experiences,  and concerns.",
-        #     count=2
-        # )
-        # print(f"Configured ranking questions (3x) for {topic.short_name}")
+        # Ranking questions are intentionally disabled for this version.
 
     print("Data population complete.")
 

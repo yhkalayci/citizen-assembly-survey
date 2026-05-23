@@ -21,10 +21,10 @@ export function SurveyWelcome() {
   const navigate = useNavigate();
 
   // Static metadata for welcome page (could also be fetched if needed)
-  const title = "Citizens' Assembly for the Future of Nature";
+  const title = "Citizens' Assembly on Climate Change";
   const estimatedTime = "10 minutes";
-  const totalQuestions = "24"; // or fetch count
-  const descriptionText = "The goal of this study is to understand how people think about representation in citizens’ assemblies. In particular, we seek to gain insight into which aspects of a person’s background people find most important for feeling well represented in a citizens’ assembly. We will first ask a few questions about your background. You will then be asked questions about which person you feel would better represent you, as someone who shares a similar background, experiences, and concerns, for a citizens’ assembly focused on the future of nature. All responses are completely anonymous.";
+  const totalQuestions = "19"; // or fetch count
+  const descriptionText = "The goal of this study is to understand how people think about representation in a citizens’ assembly on climate change. In particular, we seek to gain insight into which aspects of a person’s background people find most important for feeling well represented in a climate change citizens’ assembly. We will first ask a few questions about your background. You will then be asked questions about which person you feel would better represent you, as someone who shares a similar background, experiences, and concerns, for a citizens’ assembly focused on climate change. All responses are completely anonymous.";
 
   const handleStartSurvey = async () => {
     await startSurvey();
@@ -41,10 +41,10 @@ export function SurveyWelcome() {
           </div>
           <div className="text-lg text-muted-foreground max-w-2xl mx-auto text-left space-y-4">
             <p>
-              The goal of this study is to understand how people think about representation in citizens’ assemblies. In particular, we seek to gain insight into which aspects of a person’s background people find most important for feeling well represented in a citizens’ assembly.
+              The goal of this study is to understand how people think about representation in a citizens’ assembly on climate change. In particular, we seek to gain insight into which aspects of a person’s background people find most important for feeling well represented in a climate change citizens’ assembly.
             </p>
             <p>
-              We will first ask a few questions about your background. You will then be asked questions about which person you feel would better represent you, as someone who shares a similar background, experiences, and concerns, for a citizens’ assembly focused on the <span className="text-[#0f5132] font-bold">future of nature</span>, including farming, food, waterways, marine life, and access to green spaces.
+              We will first ask a few questions about your background. You will then be asked questions about which person you feel would better represent you, as someone who shares a similar background, experiences, and concerns, for a citizens’ assembly focused on <span className="text-[#7f1425] font-bold">climate change</span>.
             </p>
             <p>
               All responses are completely anonymous.
@@ -104,8 +104,8 @@ export function SurveyWelcome() {
                 <li className="flex items-start gap-2">
                   <span className="text-primary mt-1">•</span>
                   <span>
-                    Rank potential representatives for two different citizens'
-                    assemblies scenarios
+                    Choose potential representatives for a climate change
+                    citizens' assembly
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
@@ -116,13 +116,6 @@ export function SurveyWelcome() {
                 </li>
               </ul>
             </div> */}
-
-            <div className="bg-primary/5 rounded-lg p-4 text-sm text-muted-foreground flex gap-3 items-start mt-6">
-              <span className="text-xl shrink-0">🎁</span>
-              <p>
-                Complete the survey for a chance to win a 50 USD Amazon voucher. Ten winners will be selected via a prize draw.
-              </p>
-            </div>
 
             <div className="flex items-center space-x-2 justify-center pt-6">
   <Checkbox
@@ -192,8 +185,8 @@ export function SurveyWelcome() {
         </SurveyCard>
 
         <p className="text-center text-sm text-muted-foreground">
-          This survey is part of academic research on citizens' assemblies
-          representation
+          This survey is part of academic research on representation in a
+          climate change citizens' assembly
         </p>
       </div>
     </div>

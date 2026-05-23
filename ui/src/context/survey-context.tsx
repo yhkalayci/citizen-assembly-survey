@@ -21,6 +21,18 @@ interface SurveyContextType {
 
 const SurveyContext = createContext<SurveyContextType | undefined>(undefined);
 
+function hasGeneratedSurveyQuestions(data: SurveyData | null): boolean {
+  return Boolean(
+    data?.topics?.some(
+      (topic) =>
+        (topic.pairwise_questions?.length || 0) > 0 ||
+        (topic.rating_questions?.length || 0) > 0 ||
+        (topic.ranking_questions?.length || 0) > 0 ||
+        (topic.attribute_selection_questions?.length || 0) > 0
+    )
+  );
+}
+
 export function SurveyProvider({ children }: { children: ReactNode }) {
   const [surveyData, setSurveyData] = useState<SurveyData | null>(null);
   const [browserId, setBrowserId] = useState<string | null>(null);
@@ -103,6 +115,7 @@ export function SurveyProvider({ children }: { children: ReactNode }) {
             // Compare unique session IDs
             // If both exist and match, we use local to preserve progress.
             if (
+              hasGeneratedSurveyQuestions(backendData) &&
               localData.survey_session_id && 
               backendData.survey_session_id && 
               String(localData.survey_session_id) === String(backendData.survey_session_id)

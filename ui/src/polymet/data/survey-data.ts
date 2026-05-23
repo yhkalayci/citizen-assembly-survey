@@ -127,19 +127,19 @@ export const surveyData: SurveyData = {
       id: 5,
       type: "rankingSession",
       sessionId: 1,
-      sessionTitle: "General Recurring Citizen Assembly",
+      sessionTitle: "Climate Change Citizen Assembly",
       instructionPage: {
-        title: "Scenario 1: General Recurring Citizen Assembly",
+        title: "Scenario 1: Climate Change Citizen Assembly",
         fullDescription:
-          "Imagine your community is establishing a recurring citizen assembly that will meet regularly to discuss and make recommendations on various local and regional issues. This assembly will address diverse topics over time, from infrastructure and education to healthcare and economic development. The assembly aims to represent the full diversity of the community.\n\nYou have been selected but cannot participate. Instead, you can help choose who should represent your perspective. You will answer several questions about potential representatives with different demographic backgrounds.",
+          "Imagine your community is establishing a recurring citizen assembly that will meet regularly to discuss and make recommendations on climate change issues. This assembly will address climate change policy, from infrastructure and education to healthcare and economic development. The assembly aims to represent the full diversity of the community.\n\nYou have been selected but cannot participate. Instead, you can help choose who should represent your perspective. You will answer several questions about potential representatives with different demographic backgrounds.",
         continueButton: "Continue to Questions",
       },
-      summary: "General Recurring Citizen Assembly - diverse topics over time",
+      summary: "Climate Change Citizen Assembly - climate change policy",
       binaryChoiceQuestions: [
         {
           id: "5-bc-1",
           question:
-            "Which of these two individuals do you think would better represent you in a general citizen assembly?",
+            "Which of these two individuals do you think would better represent you in a climate change citizen assembly?",
           attributes: ["Age Group", "Gender", "Living Area", "Education Level"],
           candidateA: {
             id: "bc1-a",
@@ -161,7 +161,7 @@ export const surveyData: SurveyData = {
         {
           id: "5-bc-2",
           question:
-            "Which of these two individuals do you think would better represent you in a general citizen assembly?",
+            "Which of these two individuals do you think would better represent you in a climate change citizen assembly?",
           attributes: ["Age Group", "Gender", "Living Area", "Education Level"],
           candidateA: {
             id: "bc2-a",
@@ -183,7 +183,7 @@ export const surveyData: SurveyData = {
         {
           id: "5-bc-3",
           question:
-            "Which of these two individuals do you think would better represent you in a general citizen assembly?",
+            "Which of these two individuals do you think would better represent you in a climate change citizen assembly?",
           attributes: ["Age Group", "Gender", "Living Area", "Education Level"],
           candidateA: {
             id: "bc3-a",
@@ -205,7 +205,7 @@ export const surveyData: SurveyData = {
         {
           id: "5-bc-4",
           question:
-            "Which of these two individuals do you think would better represent you in a general citizen assembly?",
+            "Which of these two individuals do you think would better represent you in a climate change citizen assembly?",
           attributes: ["Age Group", "Gender", "Living Area", "Education Level"],
           candidateA: {
             id: "bc4-a",
@@ -227,7 +227,7 @@ export const surveyData: SurveyData = {
         {
           id: "5-bc-5",
           question:
-            "Which of these two individuals do you think would better represent you in a general citizen assembly?",
+            "Which of these two individuals do you think would better represent you in a climate change citizen assembly?",
           attributes: ["Age Group", "Gender", "Living Area", "Education Level"],
           candidateA: {
             id: "bc5-a",
@@ -249,7 +249,7 @@ export const surveyData: SurveyData = {
         {
           id: "5-bc-6",
           question:
-            "Which of these two individuals do you think would better represent you in a general citizen assembly?",
+            "Which of these two individuals do you think would better represent you in a climate change citizen assembly?",
           attributes: ["Age Group", "Gender", "Living Area", "Education Level"],
           candidateA: {
             id: "bc6-a",
@@ -274,7 +274,7 @@ export const surveyData: SurveyData = {
         {
           id: "5-r-1",
           question:
-            "How closely do you think this individual would represent you in a general citizen assembly?",
+            "How closely do you think this individual would represent you in a climate change citizen assembly?",
           attributes: ["Age Group", "Gender", "Living Area", "Education Level"],
           scale: [
             "Not at all",
@@ -296,7 +296,7 @@ export const surveyData: SurveyData = {
         {
           id: "5-r-2",
           question:
-            "How closely do you think this individual would represent you in a general citizen assembly?",
+            "How closely do you think this individual would represent you in a climate change citizen assembly?",
           attributes: ["Age Group", "Gender", "Living Area", "Education Level"],
           scale: [
             "Not at all",
@@ -318,7 +318,7 @@ export const surveyData: SurveyData = {
         {
           id: "5-r-3",
           question:
-            "How closely do you think this individual would represent you in a general citizen assembly?",
+            "How closely do you think this individual would represent you in a climate change citizen assembly?",
           attributes: ["Age Group", "Gender", "Living Area", "Education Level"],
           scale: [
             "Not at all",
@@ -340,7 +340,7 @@ export const surveyData: SurveyData = {
         {
           id: "5-r-4",
           question:
-            "How closely do you think this individual would represent you in a general citizen assembly?",
+            "How closely do you think this individual would represent you in a climate change citizen assembly?",
           attributes: ["Age Group", "Gender", "Living Area", "Education Level"],
           scale: [
             "Not at all",
@@ -362,7 +362,7 @@ export const surveyData: SurveyData = {
         {
           id: "5-r-5",
           question:
-            "How closely do you think this individual would represent you in a general citizen assembly?",
+            "How closely do you think this individual would represent you in a climate change citizen assembly?",
           attributes: ["Age Group", "Gender", "Living Area", "Education Level"],
           scale: [
             "Not at all",
@@ -384,7 +384,7 @@ export const surveyData: SurveyData = {
         {
           id: "5-r-6",
           question:
-            "How closely do you think this individual would represent you in a general citizen assembly?",
+            "How closely do you think this individual would represent you in a climate change citizen assembly?",
           attributes: ["Age Group", "Gender", "Living Area", "Education Level"],
           scale: [
             "Not at all",
@@ -409,7 +409,7 @@ export const surveyData: SurveyData = {
         {
           id: "5-rank-1",
           question:
-            "Rank the following candidates based on who would best represent your ideas and ideology in the general citizen assembly:",
+            "Rank the following candidates based on who would best represent your ideas and ideology in the climate change citizen assembly:",
           instructions:
             "Drag candidates to reorder them. Place the person who would represent you BEST at the top, and the person who would represent you LEAST at the bottom.",
           attributes: ["Age Group", "Gender", "Living Area", "Education Level"],
@@ -459,7 +459,7 @@ export const surveyData: SurveyData = {
         {
           id: "5-rank-2",
           question:
-            "Rank the following candidates based on who would best represent your ideas and ideology in the general citizen assembly:",
+            "Rank the following candidates based on who would best represent your ideas and ideology in the climate change citizen assembly:",
           instructions:
             "Drag candidates to reorder them. Place the person who would represent you BEST at the top, and the person who would represent you LEAST at the bottom.",
           attributes: ["Age Group", "Gender", "Living Area", "Education Level"],
@@ -509,7 +509,7 @@ export const surveyData: SurveyData = {
         {
           id: "5-rank-3",
           question:
-            "Rank the following candidates based on who would best represent your ideas and ideology in the general citizen assembly:",
+            "Rank the following candidates based on who would best represent your ideas and ideology in the climate change citizen assembly:",
           instructions:
             "Drag candidates to reorder them. Place the person who would represent you BEST at the top, and the person who would represent you LEAST at the bottom.",
           attributes: ["Age Group", "Gender", "Living Area", "Education Level"],
@@ -562,7 +562,7 @@ export const surveyData: SurveyData = {
         id: "5-attr",
         question: "Select the top 5 most important demographic attributes",
         instructions:
-          "From the list below, select the 5 demographic attributes that you think are most important for someone to share with you in order to have similar opinions or closely represent your ideology in a general citizen assembly.",
+          "From the list below, select the 5 demographic attributes that you think are most important for someone to share with you in order to have similar opinions or closely represent your ideology in a climate change citizen assembly.",
         maxSelection: 5,
         attributes: [
           "Age",

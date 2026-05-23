@@ -15,12 +15,8 @@ def update_topics():
     
     updates = [
         {
-            "short_name": "General Citizens' Assembly",
-            "description": 'A citizens’ assembly will be formed to suggest solutions to <span style="color: #7f1425">various issues</span>. In the following questions, you will be asked to choose which person you think would better represent you and people like you, based only on the information shown about their background, experiences, and situation.'
-        },
-        {
-            "short_name": "Climate Change Policy Citizens' Assembly",
-            "description": 'A second citizens’ assembly will be formed to focus specifically on <span style="color: #7f1425">climate change issues</span>. You will be asked similar questions as before. Please keep in mind that this assembly focuses on climate change.'
+            "short_name": "Citizens' Assembly on Climate Change",
+            "description": 'Imagine that a citizens’ assembly is being organised to focus specifically on <span style="color: #7f1425">climate change issues</span>. You will be asked to choose which person you think would better represent you, as someone who shares a similar background, experiences, and concerns. Please keep in mind that this assembly is focused on <span style="color: #7f1425">climate change</span>.'
         }
     ]
     

@@ -46,7 +46,7 @@ SurveySubmission {
   
   rankingSessions: RankingSessionResponse[] {
     sessionId: number              // Session ID (1 or 2)
-    sessionTitle: string           // e.g., "General Recurring Citizen Assembly"
+    sessionTitle: string           // e.g., "Climate Change Citizen Assembly"
     
     binaryChoiceResponses: BinaryChoiceResponse[] {
       questionId: string           // e.g., "5-bc-1"
@@ -112,11 +112,11 @@ SurveySubmission {
   "rankingSessions": [
     {
       "sessionId": 1,
-      "sessionTitle": "General Recurring Citizen Assembly",
+      "sessionTitle": "Climate Change Citizen Assembly",
       "binaryChoiceResponses": [
         {
           "questionId": "5-bc-1",
-          "question": "Binary choice question 1 for General Recurring Citizen Assembly",
+          "question": "Binary choice question 1 for Climate Change Citizen Assembly",
           "selectedCandidateId": "bc1-a",
           "candidateAId": "bc1-a",
           "candidateBId": "bc1-b"
@@ -126,7 +126,7 @@ SurveySubmission {
       "ratingResponses": [
         {
           "questionId": "5-r-1",
-          "question": "Rating question 1 for General Recurring Citizen Assembly",
+          "question": "Rating question 1 for Climate Change Citizen Assembly",
           "candidateId": "r1",
           "rating": 4,
           "ratingLabel": "Good Enough"
@@ -136,7 +136,7 @@ SurveySubmission {
       "rankingResponses": [
         {
           "questionId": "5-rank-1",
-          "question": "Ranking question 1 for General Recurring Citizen Assembly",
+          "question": "Ranking question 1 for Climate Change Citizen Assembly",
           "rankedCandidateIds": [
             "rank1-c3",
             "rank1-c1",
@@ -149,7 +149,7 @@ SurveySubmission {
       ],
       "attributeSelection": {
         "questionId": "5-attr",
-        "question": "Select top 5 demographic attributes for General Recurring Citizen Assembly",
+        "question": "Select top 5 demographic attributes for Climate Change Citizen Assembly",
         "selectedAttributes": [
           "Age",
           "Education Level",

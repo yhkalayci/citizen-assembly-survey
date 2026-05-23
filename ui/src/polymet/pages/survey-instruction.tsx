@@ -24,20 +24,20 @@ export function SurveyInstruction() {
 
   // Helper to get user country from local storage
   const userCountry = (() => {
-    if (typeof window === 'undefined') return null;
+    if (typeof window === 'undefined') return "UK";
     const saved = localStorage.getItem(ANSWERS_KEY);
-    if (!saved) return null;
+    if (!saved) return "UK";
     const parsed = JSON.parse(saved);
     const demographic_info = parsed.demographic_info || {};
     
-    if (!surveyData || !surveyData["demographic info"]) return null;
+    if (!surveyData || !surveyData["demographic info"]) return "UK";
     const allBackgroundQuestions = surveyData["demographic info"];
     const countryQuestion = allBackgroundQuestions.find(q => 
       q.question.toLowerCase().includes("country") || 
       q.question.toLowerCase().includes("residence")
     );
-    if (!countryQuestion) return null;
-    return demographic_info[countryQuestion.id];
+    if (!countryQuestion) return "UK";
+    return demographic_info[countryQuestion.id] || "UK";
   })();
 
   // Safe access to data
@@ -93,13 +93,13 @@ export function SurveyInstruction() {
   
   // Helper function to color specific words in the title
   const renderTopicTitle = (title: string) => {
-    const highlights = ["Future of Nature", "Nature"];
+    const highlights = ["Climate Change", "Climate"];
     const regex = new RegExp(`(${highlights.join('|')})`, 'gi');
     
     return title.split(regex).map((part, index) => {
       const isHighlight = highlights.some(h => h.toLowerCase() === part.toLowerCase());
       return isHighlight ? (
-        <span key={index} className="text-[#0f5132]">{part}</span>
+        <span key={index} className="text-[#7f1425]">{part}</span>
       ) : (
         <span key={index}>{part}</span>
       );

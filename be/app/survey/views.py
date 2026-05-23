@@ -4,24 +4,215 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from django.shortcuts import get_object_or_404
-from .models import Surveyer, Topic, Attributes, Questions, DemographicInfo, PairwiseComparison, CandidateRating, CandidateRanking, AttributeSelections, Message, LotteryParticipant
+from .models import Surveyer, Topic, Attributes, Questions, DemographicInfo, PairwiseComparison, CandidateRating, CandidateRanking, AttributeSelections, Message
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
-from .serializers import LotteryParticipantSerializer
 import random
 import uuid
 
 # Create your views here.
+
+PARTY_ATTRIBUTE_NAME = "Political alignment-UK"
+CLIMATE_CONCERN_ATTRIBUTE_NAME = "Climate Concern Level"
+
+CONCERN_LEVELS = [
+    "Not at all",
+    "Not Very Concerned",
+    "Fairly Concerned",
+    "Very Concerned",
+]
+
+PARTY_OPTIONS = [
+    "Conservative",
+    "Green",
+    "Labour",
+    "Liberal Democrat",
+    "Plaid Cymru",
+    "Reform",
+    "Scottish National Party",
+    "Other/ None of the above",
+]
+
+# Exact counts from analysis/clean/filtered_data.json used to generate
+# ../heatmap_party_climate_concern.png.
+PARTY_CLIMATE_CONCERN_COUNTS = {
+    "Conservative": {
+        "Not at all": 4,
+        "Not Very Concerned": 41,
+        "Fairly Concerned": 85,
+        "Very Concerned": 47,
+    },
+    "Green": {
+        "Not at all": 1,
+        "Not Very Concerned": 1,
+        "Fairly Concerned": 48,
+        "Very Concerned": 108,
+    },
+    "Labour": {
+        "Not at all": 4,
+        "Not Very Concerned": 34,
+        "Fairly Concerned": 160,
+        "Very Concerned": 162,
+    },
+    "Liberal Democrat": {
+        "Not at all": 0,
+        "Not Very Concerned": 10,
+        "Fairly Concerned": 67,
+        "Very Concerned": 44,
+    },
+    "Plaid Cymru": {
+        "Not at all": 0,
+        "Not Very Concerned": 1,
+        "Fairly Concerned": 3,
+        "Very Concerned": 6,
+    },
+    "Reform": {
+        "Not at all": 23,
+        "Not Very Concerned": 54,
+        "Fairly Concerned": 69,
+        "Very Concerned": 26,
+    },
+    "Scottish National Party": {
+        "Not at all": 3,
+        "Not Very Concerned": 1,
+        "Fairly Concerned": 15,
+        "Very Concerned": 10,
+    },
+    "Other/ None of the above": {
+        "Not at all": 9,
+        "Not Very Concerned": 30,
+        "Fairly Concerned": 58,
+        "Very Concerned": 36,
+    },
+}
+
 
 def get_session_uuid(surveyer):
     # Create a stable UUID based on the surveyer's unique properties
     unique_string = f"{surveyer.id}-{surveyer.created_at.isoformat()}"
     return str(uuid.uuid5(uuid.NAMESPACE_OID, unique_string))
 
+
+def weighted_choice(weight_map):
+    positive_items = [(value, weight) for value, weight in weight_map.items() if weight > 0]
+    if not positive_items:
+        return random.choice(list(weight_map.keys()))
+
+    total = sum(weight for _, weight in positive_items)
+    threshold = random.uniform(0, total)
+    cumulative = 0
+    for value, weight in positive_items:
+        cumulative += weight
+        if threshold <= cumulative:
+            return value
+
+    return positive_items[-1][0]
+
+
+def sample_concern_for_party(party, excluded_concern=None):
+    concern_counts = PARTY_CLIMATE_CONCERN_COUNTS.get(party)
+    if not concern_counts:
+        options = [c for c in CONCERN_LEVELS if c != excluded_concern]
+        return random.choice(options or CONCERN_LEVELS)
+
+    weights = {
+        concern: count
+        for concern, count in concern_counts.items()
+        if concern != excluded_concern
+    }
+    if any(weight > 0 for weight in weights.values()):
+        return weighted_choice(weights)
+
+    options = [c for c in CONCERN_LEVELS if c != excluded_concern]
+    return random.choice(options or CONCERN_LEVELS)
+
+
+def sample_party_for_concern(concern, excluded_party=None):
+    weights = {
+        party: concern_counts.get(concern, 0)
+        for party, concern_counts in PARTY_CLIMATE_CONCERN_COUNTS.items()
+        if party != excluded_party
+    }
+    if any(weight > 0 for weight in weights.values()):
+        return weighted_choice(weights)
+
+    options = [p for p in PARTY_OPTIONS if p != excluded_party]
+    return random.choice(options or PARTY_OPTIONS)
+
+
+def get_participant_answer_by_attribute(attributes, participant_answers, attribute_name):
+    if not participant_answers:
+        return None
+
+    for attr in attributes:
+        if attr.name != attribute_name:
+            continue
+        return participant_answers.get(str(attr.id)) or participant_answers.get(attr.id)
+
+    return None
+
+
+def get_forced_party_and_concern(attributes, participant_answers):
+    participant_party = get_participant_answer_by_attribute(
+        attributes,
+        participant_answers,
+        PARTY_ATTRIBUTE_NAME,
+    )
+    participant_concern = get_participant_answer_by_attribute(
+        attributes,
+        participant_answers,
+        CLIMATE_CONCERN_ATTRIBUTE_NAME,
+    )
+
+    if (
+        participant_party not in PARTY_CLIMATE_CONCERN_COUNTS
+        or participant_concern not in CONCERN_LEVELS
+    ):
+        return None, None
+
+    party_same = random.random() < 0.5
+    concern_same = random.random() < 0.5
+
+    if party_same:
+        selected_party = participant_party
+    else:
+        if concern_same:
+            selected_party = sample_party_for_concern(
+                participant_concern,
+                excluded_party=participant_party,
+            )
+        else:
+            party_options = [party for party in PARTY_OPTIONS if party != participant_party]
+            selected_party = random.choice(party_options)
+
+    if concern_same:
+        selected_concern = participant_concern
+    else:
+        selected_concern = sample_concern_for_party(
+            selected_party,
+            excluded_concern=participant_concern,
+        )
+
+    return selected_party, selected_concern
+
+
 def generate_random_candidate(attributes, participant_answers=None):
     candidate = {"id": str(uuid.uuid4())}
+    forced_party, forced_concern = get_forced_party_and_concern(
+        attributes,
+        participant_answers,
+    )
+
     for attr in attributes:
         if attr.options:
+            if attr.name == PARTY_ATTRIBUTE_NAME and forced_party:
+                candidate[attr.name] = forced_party
+                continue
+
+            if attr.name == CLIMATE_CONCERN_ATTRIBUTE_NAME and forced_concern:
+                candidate[attr.name] = forced_concern
+                continue
+
             t_i = None
             if participant_answers:
                 t_i = participant_answers.get(str(attr.id)) or participant_answers.get(attr.id)
@@ -30,7 +221,7 @@ def generate_random_candidate(attributes, participant_answers=None):
             if attr.name.find("Disability") != -1:
                 options = [o for o in options if o != "Prefer not to say"]
             if attr.name.find("Gender") == -1:
-                options = [o for o in options if o.find("Other") == -1]
+                options = [o for o in options if o != "Other"]
             selected_value = None
             
             if t_i and t_i in options:
@@ -112,6 +303,17 @@ def create_survey(surveyer):
                         topic=topic,
                         selected_attributes=None
                     )
+
+
+def has_generated_survey_questions(survey_data):
+    return any(
+        topic.get("pairwise_questions")
+        or topic.get("rating_questions")
+        or topic.get("ranking_questions")
+        or topic.get("attribute_selection_questions")
+        for topic in survey_data.get("topics", [])
+    )
+
 
 def construct_survey_data(surveyer):
     response_data = {
@@ -195,7 +397,7 @@ class StartSurveyView(APIView):
         if surveyer:
              # Check if it has generated data
              data = construct_survey_data(surveyer)
-             if data.get('topics') and len(data['topics']) > 0:
+             if has_generated_survey_questions(data):
                  return Response(data)
         
         if not surveyer:
@@ -349,29 +551,3 @@ class ContactMessageView(APIView):
         
         Message.objects.create(email=email, subject=subject, message=message)
         return Response({"status": "success"}, status=status.HTTP_201_CREATED)
-
-@method_decorator(csrf_exempt, name='dispatch')
-class LotteryParticipationView(APIView):
-    authentication_classes = []
-    permission_classes = []
-
-    def post(self, request):
-        browser_id = request.data.get('browser_id')
-        if not browser_id:
-            return Response({"error": "browser_id is required"}, status=status.HTTP_400_BAD_REQUEST)
-
-        try:
-            surveyer = Surveyer.objects.filter(browser_id=browser_id).latest('created_at')
-            if not surveyer.completed_at:
-                return Response({"error": "Survey not completed. Please complete the survey first."}, status=status.HTTP_400_BAD_REQUEST)
-        except Surveyer.DoesNotExist:
-             return Response({"error": "Surveyer not found"}, status=status.HTTP_404_NOT_FOUND)
-
-        if LotteryParticipant.objects.filter(surveyer=surveyer).exists():
-            return Response({"status": "success"}, status=status.HTTP_200_OK)
-
-        serializer = LotteryParticipantSerializer(data=request.data)
-        if serializer.is_valid():
-            serializer.save(surveyer=surveyer)
-            return Response({"status": "success"}, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)

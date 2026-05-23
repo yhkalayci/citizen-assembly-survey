@@ -55,7 +55,7 @@ export function SurveyRating() {
 
   const { filteredAttributes, userCountry, visibleDemographicCount } = useMemo(() => {
       if (!surveyData || !fixedPermutedAttributes) {
-        return { filteredAttributes: [], visibleDemographicCount: 0 };
+        return { filteredAttributes: [], userCountry: "UK", visibleDemographicCount: 0 };
       }
   
       // 1. Get the country selection from localStorage
@@ -71,7 +71,7 @@ export function SurveyRating() {
         q.question.toLowerCase().includes("residence")
       );
       const countryId = countryQ?.id;
-      const userCountry = countryId ? demographics[countryId] : null;
+      const userCountry = countryId ? demographics[countryId] || "UK" : "UK";
 
       // Get valid attributes for this topic
       let validTopicAttributes: string[] = [];
