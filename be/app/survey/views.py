@@ -33,55 +33,56 @@ PARTY_OPTIONS = [
     "Other/ None of the above",
 ]
 
-# Exact counts from analysis/clean/filtered_data.json used to generate
+# Exact counts produced by analysis/compute_party_climate_heatmap_counts.py,
+# mirroring the row-normalized heatmap generation for
 # ../heatmap_party_climate_concern.png.
 PARTY_CLIMATE_CONCERN_COUNTS = {
     "Conservative": {
         "Not at all": 4,
-        "Not Very Concerned": 41,
-        "Fairly Concerned": 85,
-        "Very Concerned": 47,
+        "Not Very Concerned": 42,
+        "Fairly Concerned": 87,
+        "Very Concerned": 50,
     },
     "Green": {
         "Not at all": 1,
-        "Not Very Concerned": 1,
-        "Fairly Concerned": 48,
-        "Very Concerned": 108,
+        "Not Very Concerned": 2,
+        "Fairly Concerned": 51,
+        "Very Concerned": 113,
     },
     "Labour": {
         "Not at all": 4,
-        "Not Very Concerned": 34,
-        "Fairly Concerned": 160,
-        "Very Concerned": 162,
+        "Not Very Concerned": 35,
+        "Fairly Concerned": 168,
+        "Very Concerned": 165,
     },
     "Liberal Democrat": {
         "Not at all": 0,
-        "Not Very Concerned": 10,
-        "Fairly Concerned": 67,
-        "Very Concerned": 44,
+        "Not Very Concerned": 11,
+        "Fairly Concerned": 71,
+        "Very Concerned": 45,
     },
     "Plaid Cymru": {
         "Not at all": 0,
-        "Not Very Concerned": 1,
+        "Not Very Concerned": 2,
         "Fairly Concerned": 3,
         "Very Concerned": 6,
     },
     "Reform": {
-        "Not at all": 23,
-        "Not Very Concerned": 54,
-        "Fairly Concerned": 69,
-        "Very Concerned": 26,
+        "Not at all": 26,
+        "Not Very Concerned": 56,
+        "Fairly Concerned": 71,
+        "Very Concerned": 27,
     },
     "Scottish National Party": {
         "Not at all": 3,
-        "Not Very Concerned": 1,
-        "Fairly Concerned": 15,
+        "Not Very Concerned": 2,
+        "Fairly Concerned": 18,
         "Very Concerned": 10,
     },
     "Other/ None of the above": {
         "Not at all": 9,
-        "Not Very Concerned": 30,
-        "Fairly Concerned": 58,
+        "Not Very Concerned": 32,
+        "Fairly Concerned": 64,
         "Very Concerned": 36,
     },
 }
