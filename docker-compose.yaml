@@ -33,7 +33,7 @@ services:
 
   backend:
     build: ./be
-    command: gunicorn app.wsgi:application --bind unix:/sock/django.sock --access-logfile - --error-logfile - --log-level info --workers 4
+    command: gunicorn app.wsgi:application --bind unix:/sock/django.sock --access-logfile - --error-logfile - --log-level info --workers 1
     environment:
       - DB_NAME=citizens_db
       - DB_USER=citizens_user

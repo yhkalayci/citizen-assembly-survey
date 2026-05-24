@@ -299,7 +299,8 @@ export function SurveyComplete() {
                 </p>
               </div> */}
 
-              {/* Lottery Section */}
+              {/* Lottery Section — hidden */}
+              {false && (
               <div className="bg-primary/5 border border-primary/20 rounded-lg p-6 max-w-xl mx-auto text-left">
                 {!lotterySubmitted ? (
                     <form onSubmit={handleLotterySubmit} className="space-y-4">
@@ -308,18 +309,18 @@ export function SurveyComplete() {
                                 <span className="text-2xl">🎁</span> Win a $50 Amazon Voucher
                             </h3>
                             <p className="text-sm text-muted-foreground">
-                                As a token of appreciation, you can enter our prize draw for a chance to win a <span className="font-semibold">50 USD Amazon voucher</span>. 
+                                As a token of appreciation, you can enter our prize draw for a chance to win a <span className="font-semibold">50 USD Amazon voucher</span>.
                                 Ten winners will be selected. Please provide your email and country of residence to join the lottery.
                             </p>
                         </div>
-                        
+
                         <div className="grid gap-4">
                             <div className="grid gap-2">
                                 <Label htmlFor="email">Email</Label>
-                                <Input 
-                                    id="email" 
-                                    type="email" 
-                                    placeholder="your@email.com" 
+                                <Input
+                                    id="email"
+                                    type="email"
+                                    placeholder="your@email.com"
                                     value={lotteryEmail}
                                     onChange={(e) => setLotteryEmail(e.target.value)}
                                     required
@@ -327,10 +328,10 @@ export function SurveyComplete() {
                             </div>
                             <div className="grid gap-2">
                                 <Label htmlFor="country">Country of Residence</Label>
-                                <Input 
-                                    id="country" 
-                                    type="text" 
-                                    placeholder="e.g. United Kingdom" 
+                                <Input
+                                    id="country"
+                                    type="text"
+                                    placeholder="e.g. United Kingdom"
                                     value={lotteryCountry}
                                     onChange={(e) => setLotteryCountry(e.target.value)}
                                     required
@@ -349,12 +350,13 @@ export function SurveyComplete() {
                         </div>
                         <h3 className="font-semibold text-lg">Good Luck!</h3>
                         <p className="text-muted-foreground">
-                            You have been successfully entered into the gift lottery. 
+                            You have been successfully entered into the gift lottery.
                             Winners will be contacted via email.
                         </p>
                     </div>
                 )}
               </div>
+              )}
 
               <div className="pt-4">
                 <Link to="/">

@@ -97,10 +97,9 @@ export function SurveyLanding() {
           </div>
         </div>
 
-        {/* Prize Draw Section */}
-        <div className="mb-20 flex justify-center">
+        {/* Prize Draw Section — hidden */}
+        {/* <div className="mb-20 flex justify-center">
           <div className="bg-gradient-to-br from-amber-50 to-yellow-50 border border-amber-200 rounded-2xl p-8 shadow-sm relative overflow-hidden w-fit">
-            {/* Decorative element */}
             <div className="absolute top-0 right-0 -mt-8 -mr-8 w-32 h-32 bg-amber-100/50 rounded-full blur-3xl"></div>
 
             <div className="relative z-10 flex flex-col md:flex-row items-center gap-6 justify-center">
@@ -119,7 +118,7 @@ export function SurveyLanding() {
               </div>
             </div>
           </div>
-        </div>
+        </div> */}
 
         {/* Partner Institutes Banner */}
         <div className="mb-20">
@@ -539,7 +538,7 @@ export function SurveyLanding() {
         <div className="w-20 h-20 mx-auto mb-4 rounded-2xl bg-primary/10 flex items-center justify-center">
           <span className="text-3xl">⏱️</span>
         </div>
-        <div className="text-4xl font-bold text-primary mb-2">10 min</div>
+        <div className="text-4xl font-bold text-primary mb-2">4 min</div>
         <div className="text-sm font-medium text-muted-foreground">
           Estimated Time
         </div>

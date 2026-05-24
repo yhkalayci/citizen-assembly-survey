@@ -22,9 +22,9 @@ export function SurveyWelcome() {
 
   // Static metadata for welcome page (could also be fetched if needed)
   const title = "Citizens' Assembly for the Future of Nature";
-  const estimatedTime = "10 minutes";
-  const totalQuestions = "24"; // or fetch count
-  const descriptionText = "The goal of this study is to understand how people think about representation in citizens’ assemblies. In particular, we seek to gain insight into which aspects of a person’s background people find most important for feeling well represented in a citizens’ assembly. We will first ask a few questions about your background. You will then be asked questions about which person you feel would better represent you, as someone who shares a similar background, experiences, and concerns, for a citizens’ assembly focused on the future of nature. All responses are completely anonymous.";
+  const estimatedTime = "4 minutes";
+  const totalQuestions = "21";
+  const descriptionText = "The goal of this study is to understand how people think about representation in citizens’ assemblies. In particular, we seek to gain insight into which aspects of a person’s background people find most important for feeling well represented in a citizens’ assembly. We will first ask a few questions about your background. You will then be asked questions about which person you feel would better represent you, as someone who shares a similar background, experiences, and concerns, for a citizens’ assembly focused on the future of nature. All responses are completely anonymous. The survey takes about 4 minutes to complete and consists of 21 questions in total.";
 
   const handleStartSurvey = async () => {
     await startSurvey();
@@ -48,6 +48,9 @@ export function SurveyWelcome() {
             </p>
             <p>
               All responses are completely anonymous.
+            </p>
+            <p>
+              The survey takes about <span className="font-semibold">4 minutes</span> to complete and consists of <span className="font-semibold">21 questions</span> in total.
             </p>
           </div>
         </div>
@@ -117,12 +120,12 @@ export function SurveyWelcome() {
               </ul>
             </div> */}
 
-            <div className="bg-primary/5 rounded-lg p-4 text-sm text-muted-foreground flex gap-3 items-start mt-6">
+            {/* <div className="bg-primary/5 rounded-lg p-4 text-sm text-muted-foreground flex gap-3 items-start mt-6">
               <span className="text-xl shrink-0">🎁</span>
               <p>
                 Complete the survey for a chance to win a 50 USD Amazon voucher. Ten winners will be selected via a prize draw.
               </p>
-            </div>
+            </div> */}
 
             <div className="flex items-center space-x-2 justify-center pt-6">
   <Checkbox
@@ -147,7 +150,7 @@ export function SurveyWelcome() {
           <DialogDescription className="pt-4 text-left space-y-4">
             <p>
               If you decide to participate in this study, you will be asked to
-              complete an online survey for approximately 10 minutes.
+              complete an online survey for approximately 4 minutes.
             </p>
             <p>
               The results may be included in a research publication. Participants

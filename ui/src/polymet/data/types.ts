@@ -2,7 +2,7 @@ export interface DemographicQuestion {
   id: number;
   name: string;
   question: string;
-  options: string[];
+  options?: string[] | null;
 }
 
 export interface Candidate {
