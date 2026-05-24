@@ -22,9 +22,9 @@ export function SurveyWelcome() {
 
   // Static metadata for welcome page (could also be fetched if needed)
   const title = "Citizens' Assembly on Climate Change";
-  const estimatedTime = "10 minutes";
+  const estimatedTime = "4 minutes";
   const totalQuestions = "19"; // or fetch count
-  const descriptionText = "The goal of this study is to understand how people think about representation in a citizens’ assembly on climate change. In particular, we seek to gain insight into which aspects of a person’s background people find most important for feeling well represented in a climate change citizens’ assembly. We will first ask a few questions about your background. You will then be asked questions about which person you feel would better represent you, as someone who shares a similar background, experiences, and concerns, for a citizens’ assembly focused on climate change. All responses are completely anonymous.";
+  const descriptionText = "The goal of this study is to understand how people think about representation in a citizens’ assembly on climate change. The survey takes about 4 minutes and has 19 questions in total: 9 demographic questions about your background, followed by 10 pairwise comparison questions where you choose which of two people you feel would better represent you in a citizens’ assembly focused on climate change. All responses are completely anonymous.";
 
   const handleStartSurvey = async () => {
     await startSurvey();
@@ -44,7 +44,7 @@ export function SurveyWelcome() {
               The goal of this study is to understand how people think about representation in a citizens’ assembly on climate change. In particular, we seek to gain insight into which aspects of a person’s background people find most important for feeling well represented in a climate change citizens’ assembly.
             </p>
             <p>
-              We will first ask a few questions about your background. You will then be asked questions about which person you feel would better represent you, as someone who shares a similar background, experiences, and concerns, for a citizens’ assembly focused on <span className="text-[#7f1425] font-bold">climate change</span>.
+              This survey takes about <span className="font-bold">4 minutes</span> and has <span className="font-bold">19 questions</span> in total: <span className="font-bold">9 demographic questions</span> about your background, followed by <span className="font-bold">10 pairwise comparison questions</span> where you choose which of two people you feel would better represent you in a citizens’ assembly focused on <span className="text-[#7f1425] font-bold">climate change</span>.
             </p>
             <p>
               All responses are completely anonymous.
@@ -138,10 +138,10 @@ export function SurveyWelcome() {
         <DialogHeader>
           <DialogTitle>Terms and Conditions</DialogTitle>
           <DialogDescription className="pt-4 text-left space-y-4">
-            <p>
-              If you decide to participate in this study, you will be asked to
-              complete an online survey for approximately 10 minutes.
-            </p>
+	            <p>
+	              If you decide to participate in this study, you will be asked to
+	              complete an online survey for approximately 4 minutes.
+	            </p>
             <p>
               The results may be included in a research publication. Participants
               will not be identified in the results. We will take reasonable

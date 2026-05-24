@@ -46,7 +46,7 @@ export function SurveyLanding() {
               Citizens' Assembly on <span className="text-[#7f1425] font-bold">Climate Change</span>
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground">
-              Help us understand how people think about representation in a climate change citizens’ assembly.
+              Help us understand how people think about representation in a climate change citizens’ assembly. The survey takes about 4 minutes.
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <Link to="/welcome">
@@ -240,7 +240,7 @@ export function SurveyLanding() {
                   The goal of this study is to understand how people think about representation in citizens’ assemblies. In particular, we seek to gain insight into which aspects of a person’s background people find most important for feeling well represented in a citizens’ assembly.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
-                  We will first ask a few questions about your background. You will then be asked questions about which person you feel would better represent you, as someone who shares a similar background, experiences, and concerns, for a citizens’ assembly focused on <span className="font-bold text-[#7f1425]">climate change</span>.
+                  The survey takes about 4 minutes and has 19 questions in total: 9 demographic questions about your background, followed by 10 pairwise comparison questions where you choose which of two people you feel would better represent you in a citizens’ assembly focused on <span className="font-bold text-[#7f1425]">climate change</span>.
                 </p>
                 <p className="text-muted-foreground leading-relaxed">
                   All responses are completely anonymous.
@@ -508,7 +508,7 @@ export function SurveyLanding() {
         <div className="w-20 h-20 mx-auto mb-4 rounded-2xl bg-primary/10 flex items-center justify-center">
           <span className="text-3xl">⏱️</span>
         </div>
-        <div className="text-4xl font-bold text-primary mb-2">10 min</div>
+        <div className="text-4xl font-bold text-primary mb-2">4 min</div>
         <div className="text-sm font-medium text-muted-foreground">
           Estimated Time
         </div>
@@ -517,9 +517,9 @@ export function SurveyLanding() {
       {/* Bottom Part: Text Box (Centered content) */}
       <div className="mt-auto flex items-center justify-center p-4 bg-background/50 rounded-xl text-center">
         <CheckCircle2Icon className="w-5 h-5 text-primary flex-shrink-0 mr-3" />
-        <p className="text-sm md:text-base font-medium text-muted-foreground">
-          Responses saved automatically as you progress
-        </p>
+	        <p className="text-sm md:text-base font-medium text-muted-foreground">
+	          9 demographic questions, then 10 pairwise comparisons
+	        </p>
       </div>
     </div>
 
