@@ -1,19 +1,32 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState } from "react";
 import { SurveyCard } from "@/polymet/components/survey-card";
 import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
 import {
   ArrowLeftIcon,
   CheckCircle2Icon,
-  DownloadIcon,
 } from "lucide-react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import {
   collectSurveyResponses,
   submitSurveyData,
-  downloadSubmissionData,
   clearSurveyData,
 } from "@/polymet/data/submission-utils";
 import { useSurvey } from "@/context/survey-context";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+
+const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
+const OPEN_ENDED_QUESTION =
+  "Are there any other attributes that would help measure how well someone represents you in a citizens' assembly, either on climate change or in general? Please share any suggestions.";
 
 export function SurveyComplete() {
   const navigate = useNavigate();
@@ -21,14 +34,19 @@ export function SurveyComplete() {
   const { surveyData, isLoading, isCompleted, setCompleted } = useSurvey();
   const [submitted, setSubmitted] = useState(isCompleted || location.state?.justSubmitted);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showSubmitConfirmation, setShowSubmitConfirmation] = useState(false);
+  const [openEndedResponse, setOpenEndedResponse] = useState(() => {
+    if (typeof window === "undefined") return "";
+    const saved = localStorage.getItem(ANSWERS_KEY);
+    if (!saved) return "";
 
-  const submission = useMemo(() => {
-    if (isCompleted) return null;
-    if (surveyData) {
-        return collectSurveyResponses(surveyData);
+    try {
+      const parsed = JSON.parse(saved);
+      return parsed.openEndedResponse || "";
+    } catch {
+      return "";
     }
-    return null;
-  }, [surveyData, isCompleted]);
+  });
 
   useEffect(() => {
     if (isCompleted) {
@@ -42,15 +60,55 @@ export function SurveyComplete() {
     return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
   }
 
-  const handleSubmit = async () => {
-    if (!submission || isSubmitting) return;
+  const saveOpenEndedResponse = (value: string) => {
+    const saved = localStorage.getItem(ANSWERS_KEY);
+    let data = {};
+
+    try {
+      data = saved ? JSON.parse(saved) : {};
+    } catch {
+      data = {};
+    }
+
+    localStorage.setItem(
+      ANSWERS_KEY,
+      JSON.stringify({
+        ...data,
+        openEndedResponse: value,
+      })
+    );
+  };
+
+  const handleOpenEndedChange = (value: string) => {
+    setOpenEndedResponse(value);
+    saveOpenEndedResponse(value);
+  };
+
+  const buildCurrentSubmission = () => {
+    if (!surveyData || isCompleted) return null;
+
+    saveOpenEndedResponse(openEndedResponse);
+    return collectSurveyResponses(surveyData);
+  };
+
+  const performSubmit = async () => {
+    if (isSubmitting) return;
+
+    const currentSubmission = buildCurrentSubmission();
+    if (!currentSubmission) {
+      alert(
+        "We could not find your saved survey responses. Please go back and try again."
+      );
+      setShowSubmitConfirmation(false);
+      return;
+    }
 
     setIsSubmitting(true);
     try {
       // Submit the data
-      const result = await submitSurveyData(submission);
+      const result = await submitSurveyData(currentSubmission);
       console.log("Survey submission result:", result);
-      console.log("Full submission data:", submission);
+      console.log("Full submission data:", currentSubmission);
 
       // Clear local storage after successful submission
       clearSurveyData();
@@ -59,19 +117,15 @@ export function SurveyComplete() {
     } catch (error) {
       console.error("Submission error:", error);
       alert(
-        "There was an error submitting your survey. Please try downloading your responses instead."
+        "There was an error submitting your survey. Please try again."
       );
     } finally {
       setIsSubmitting(false);
+      setShowSubmitConfirmation(false);
     }
   };
 
-  const handleDownload = () => {
-    if (!submission) return;
-    downloadSubmissionData(submission);
-  };
-
-  if (!submitted && !submission) {
+  if (!submitted && (!surveyData || isCompleted)) {
     return (
       <div className="min-h-screen flex items-center justify-center p-6">
         <SurveyCard className="p-8">
@@ -86,142 +140,57 @@ export function SurveyComplete() {
     );
   }
 
-  // Calculate summary stats only if we have submission data
-  let backgroundCount = 0;
-  let topicKeys: string[] = [];
-  let sessionCount = 0;
-  let totalBinaryChoice = 0;
-  let totalRatings = 0;
-  let totalRankings = 0;
-  let totalAttributes = 0;
-
-  if (submission && surveyData) {
-    backgroundCount = Object.keys(submission.demographic_info).length;
-    topicKeys = Object.keys(submission.topics);
-    sessionCount = topicKeys.length;
-
-    topicKeys.forEach((key) => {
-      const topic = submission.topics[key];
-      totalBinaryChoice += topic.pairwise_comparisons.length;
-      totalRatings += topic.candidate_ratings.length;
-      totalRankings += topic.candidate_rankings.length;
-      totalAttributes += topic.attribute_selections.length;
-    });
-  }
-
   return (
     <div className="min-h-screen flex items-center justify-center p-6">
       <div className="w-full max-w-3xl space-y-6">
         {!submitted ? (
+          <>
+          <AlertDialog open={showSubmitConfirmation} onOpenChange={setShowSubmitConfirmation}>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Submit your survey?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  You are about to finish the survey and submit your responses.
+                  After submission, you will not be able to return to edit your
+                  answers. If you would like to review anything, please go back
+                  before submitting.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Go Back</AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={(event) => {
+                    event.preventDefault();
+                    performSubmit();
+                  }}
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? "Submitting..." : "Yes, Submit Survey"}
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+
           <SurveyCard className="p-8">
             <div className="space-y-6">
-              <div className="text-center space-y-3">
-                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto">
-                  <CheckCircle2Icon className="w-8 h-8 text-primary" />
-                </div>
-                <h1 className="text-3xl font-bold">Review Your Responses</h1>
-                <p className="text-muted-foreground">
-                  Please review your responses before final submission
+              <div className="space-y-3">
+                <p className="text-sm font-medium text-muted-foreground">
+                  Final question
                 </p>
-              </div>
-
-              <div className="border border-border rounded-lg p-6 space-y-4">
-                <h3 className="font-semibold">Response Summary</h3>
-
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <div className="p-4 bg-muted/50 rounded-lg">
-                    <div className="text-2xl font-bold">{backgroundCount}</div>
-                    <div className="text-sm text-muted-foreground">
-                      Background
-                    </div>
-                  </div>
-                  {totalBinaryChoice > 0 && (
-                    <div className="p-4 bg-muted/50 rounded-lg">
-                      <div className="text-2xl font-bold">
-                        {totalBinaryChoice}
-                      </div>
-                      <div className="text-sm text-muted-foreground">
-                        Binary Choices
-                      </div>
-                    </div>
-                  )}
-                  {totalRatings > 0 && (
-                    <div className="p-4 bg-muted/50 rounded-lg">
-                      <div className="text-2xl font-bold">{totalRatings}</div>
-                      <div className="text-sm text-muted-foreground">
-                        Ratings
-                      </div>
-                    </div>
-                  )}
-                  {totalRankings > 0 && (
-                    <div className="p-4 bg-muted/50 rounded-lg">
-                      <div className="text-2xl font-bold">{totalRankings}</div>
-                      <div className="text-sm text-muted-foreground">
-                        Rankings
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                <div className="pt-4 border-t border-border">
-                  <h4 className="font-medium mb-3">Submission Details</h4>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">
-                        Browser ID:
-                      </span>
-                      <span className="font-mono text-xs">
-                        {submission?.browser_id}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-border">
-                  <h4 className="font-medium mb-3">Response Breakdown</h4>
-                  <div className="space-y-3 text-sm">
-                    {topicKeys.map((key) => {
-                      const topic = submission.topics[key];
-                      return (
-                      <div
-                        key={key}
-                        className="p-3 bg-muted/30 rounded-lg"
-                      >
-                        <div className="font-medium mb-2">
-                          {key}
-                        </div>
-                        <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground">
-                          {topic.pairwise_comparisons.length > 0 && (
-                            <div>
-                              Binary: {topic.pairwise_comparisons.length}
-                            </div>
-                          )}
-                          {topic.candidate_ratings.length > 0 && (
-                            <div>Ratings: {topic.candidate_ratings.length}</div>
-                          )}
-                          {topic.candidate_rankings.length > 0 && (
-                            <div>
-                              Rankings: {topic.candidate_rankings.length}
-                            </div>
-                          )}
-                          {topic.attribute_selections.length > 0 && (
-                            <div>
-                              Attributes: {topic.attribute_selections.length}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    )})}
-                  </div>
-                </div>
-              </div>
-
-              <div className="bg-muted/50 border border-border rounded-lg p-4">
+                <h1 className="text-2xl font-bold leading-tight">
+                  {OPEN_ENDED_QUESTION}
+                </h1>
                 <p className="text-sm text-muted-foreground">
-                  By submitting this survey, you confirm that your responses are
-                  accurate and may be used for academic research purposes. Your
-                  data will be anonymized and stored securely.
+                  This question is optional. You can leave it blank and submit
+                  the survey.
                 </p>
+                <Textarea
+                  id="open-ended-response"
+                  value={openEndedResponse}
+                  onChange={(event) => handleOpenEndedChange(event.target.value)}
+                  placeholder="Type your answer here..."
+                  className="min-h-[220px] resize-y text-base"
+                />
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -229,13 +198,9 @@ export function SurveyComplete() {
                   <ArrowLeftIcon className="w-4 h-4 mr-2" />
                   Back
                 </Button>
-                <Button variant="outline" onClick={handleDownload}>
-                  <DownloadIcon className="w-4 h-4 mr-2" />
-                  Download JSON
-                </Button>
                 <Button
                   size="lg"
-                  onClick={handleSubmit}
+                  onClick={() => setShowSubmitConfirmation(true)}
                   disabled={isSubmitting}
                   className="px-8"
                 >
@@ -244,6 +209,7 @@ export function SurveyComplete() {
               </div>
             </div>
           </SurveyCard>
+          </>
         ) : (
           <SurveyCard className="p-8">
             <div className="text-center space-y-6">

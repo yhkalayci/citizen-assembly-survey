@@ -77,6 +77,16 @@ class AttributeSelections(models.Model):
     def __str__(self):
         return f"Attribute Selection for {self.surveyer} on {self.topic}"
 
+class OpenEndedResponse(models.Model):
+    surveyer = models.ForeignKey(Surveyer, on_delete=models.CASCADE)
+    question = models.CharField(max_length=1024)
+    answer = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"Open-ended response for {self.surveyer}"
+
 class Questions(models.Model):
     TYPE_CHOICES = [
         ('rating', 'Rating'),

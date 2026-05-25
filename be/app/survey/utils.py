@@ -1,4 +1,12 @@
-from .models import Surveyer, DemographicInfo, PairwiseComparison, CandidateRating, CandidateRanking, AttributeSelections
+from .models import (
+    Surveyer,
+    DemographicInfo,
+    PairwiseComparison,
+    CandidateRating,
+    CandidateRanking,
+    AttributeSelections,
+    OpenEndedResponse,
+)
 
 def export_survey_data():
     """
@@ -15,6 +23,7 @@ def export_survey_data():
             "rating_responses": [],
             "pairwise_ranking_responses": [],
             "ranking_responses": [],
+            "open_ended_response": None,
             # "attribute_selection_responses": [] # Optional, adding if needed later
         }
 
@@ -51,6 +60,17 @@ def export_survey_data():
                 "candidates": ranking.candidates,
                 "ranking": ranking.ranking
             })
+
+        open_ended_response = OpenEndedResponse.objects.filter(
+            surveyer=surveyor
+        ).last()
+        if open_ended_response:
+            surveyor_data["open_ended_response"] = {
+                "question": open_ended_response.question,
+                "answer": open_ended_response.answer,
+                "created_at": open_ended_response.created_at.isoformat(),
+                "updated_at": open_ended_response.updated_at.isoformat(),
+            }
 
         export_data.append(surveyor_data)
 

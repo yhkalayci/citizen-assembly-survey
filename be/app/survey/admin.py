@@ -10,6 +10,7 @@ from .models import (
     CandidateRating,
     CandidateRanking,
     AttributeSelections,
+    OpenEndedResponse,
     Questions
 )
 
@@ -19,7 +20,7 @@ from django.contrib import admin
 # Import all your models here
 from .models import (
     Surveyer, Topic, Attributes, DemographicInfo, PairwiseComparison,
-    CandidateRating, CandidateRanking, AttributeSelections, Questions, Message
+    CandidateRating, CandidateRanking, AttributeSelections, OpenEndedResponse, Questions, Message
 )
 from django.core.serializers.json import DjangoJSONEncoder # Useful for JSONField data
 
@@ -234,6 +235,25 @@ def export_attribute_selections(modeladmin, request, queryset):
     export_attribute_selections.short_description = "Export Attribute Selection Data"
     return response
 
+def export_open_ended_responses(modeladmin, request, queryset):
+    response = HttpResponse(content_type='text/csv')
+    response['Content-Disposition'] = 'attachment; filename="open_ended_responses.csv"'
+    writer = csv.writer(response)
+
+    writer.writerow(['Surveyer_ID', 'Question', 'Answer', 'Created_At', 'Updated_At'])
+
+    for obj in queryset:
+        writer.writerow([
+            obj.surveyer.browser_id,
+            obj.question,
+            obj.answer,
+            obj.created_at.strftime('%Y-%m-%d %H:%M:%S'),
+            obj.updated_at.strftime('%Y-%m-%d %H:%M:%S'),
+        ])
+
+    export_open_ended_responses.short_description = "Export Open-Ended Responses"
+    return response
+
 # Register your models here.
 
 @admin.register(Surveyer)
@@ -287,6 +307,13 @@ class AttributeSelectionsAdmin(admin.ModelAdmin):
     list_filter = ('topic', 'created_at')
     search_fields = ('surveyer__browser_id',)
     actions = [export_attribute_selections]
+
+@admin.register(OpenEndedResponse)
+class OpenEndedResponseAdmin(admin.ModelAdmin):
+    list_display = ('surveyer', 'created_at', 'updated_at')
+    list_filter = ('created_at', 'updated_at')
+    search_fields = ('surveyer__browser_id', 'answer')
+    actions = [export_open_ended_responses]
 
 @admin.register(Questions)
 class QuestionsAdmin(admin.ModelAdmin):

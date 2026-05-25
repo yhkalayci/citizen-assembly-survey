@@ -10,11 +10,6 @@ import { useSurvey } from "@/context/survey-context";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { getTotalQuestionsCount, getTopicQuestionsCount } from "@/lib/survey-utils";
 import { stripHtml } from "@/lib/utils";
-import {
-  collectSurveyResponses,
-  submitSurveyData,
-  clearSurveyData,
-} from "@/polymet/data/submission-utils";
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 
@@ -23,7 +18,6 @@ export function SurveyBinaryChoice() {
   const navigate = useNavigate();
   const { surveyData, isLoading, fixedPermutedAttributes } = useSurvey();
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const currentSessionId = Number(sessionId) || 1;
   const sessionIndex = currentSessionId - 1;
@@ -203,7 +197,7 @@ export function SurveyBinaryChoice() {
     localStorage.setItem(ANSWERS_KEY, JSON.stringify(updatedData));
   };
 
-  const handleNext = async () => {
+  const handleNext = () => {
     if (!selectedChoice) return;
     if (currentQuestionIndex < totalQuestions - 1) {
       navigate(`/binary-choice/${sessionId}/${currentQuestionIndex + 1}`);
@@ -230,22 +224,7 @@ export function SurveyBinaryChoice() {
         return;
       }
 
-      setIsSubmitting(true);
-      try {
-        const submission = collectSurveyResponses(surveyData);
-        if (submission) {
-          await submitSurveyData(submission);
-          clearSurveyData();
-          navigate("/complete", { state: { justSubmitted: true } });
-        } else {
-          navigate("/complete");
-        }
-      } catch (error) {
-        console.error("Submission error:", error);
-        alert("There was an error submitting your survey. Please try again.");
-      } finally {
-        setIsSubmitting(false);
-      }
+      navigate("/complete");
     }
   };
 
@@ -342,11 +321,11 @@ return (
               </Button>
               <Button 
                 size="lg" 
-                disabled={!selectedChoice || isSubmitting} 
+                disabled={!selectedChoice}
                 onClick={handleNext}
                 className="transition-all duration-300 px-10"
               >
-                {isSubmitting ? "Submitting..." : "Next"}
+                Next
                 <ChevronRightIcon className="w-4 h-4 ml-2" />
               </Button>
             </div>

@@ -4,7 +4,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from django.shortcuts import get_object_or_404
-from .models import Surveyer, Topic, Attributes, Questions, DemographicInfo, PairwiseComparison, CandidateRating, CandidateRanking, AttributeSelections, Message
+from .models import Surveyer, Topic, Attributes, Questions, DemographicInfo, PairwiseComparison, CandidateRating, CandidateRanking, AttributeSelections, OpenEndedResponse, Message
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
 import random
@@ -14,6 +14,11 @@ import uuid
 
 PARTY_ATTRIBUTE_NAME = "Political alignment-UK"
 CLIMATE_CONCERN_ATTRIBUTE_NAME = "Climate Concern Level"
+OPEN_ENDED_ATTRIBUTES_QUESTION = (
+    "Are there any other attributes that would help measure how well someone "
+    "represents you in a citizens' assembly, either on climate change or in "
+    "general? Please share any suggestions."
+)
 
 CONCERN_LEVELS = [
     "Not at all",
@@ -468,6 +473,15 @@ class SubmitSurveyView(APIView):
         demographic_info = data.get('demographic_info', {})
         if demographic_info:
              DemographicInfo.objects.create(surveyer=surveyer, answers=demographic_info)
+
+        open_ended_response = data.get('open_ended_response', '')
+        OpenEndedResponse.objects.update_or_create(
+            surveyer=surveyer,
+            defaults={
+                'question': OPEN_ENDED_ATTRIBUTES_QUESTION,
+                'answer': open_ended_response or '',
+            },
+        )
 
         # Save Topic Answers
         topics_data = data.get('topics', {})

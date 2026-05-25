@@ -12,6 +12,7 @@ interface RawStorageData {
   ratings?: Record<number, number>;
   rankings?: Record<number, string[]>;
   attributeSelection?: Record<number, string[]>;
+  openEndedResponse?: string;
 }
 
 /**
@@ -43,6 +44,7 @@ export function collectSurveyResponses(surveyData: SurveyData): any | null {
   const submission: any = {
     browser_id: browserId,
     demographic_info: rawData.demographic_info,
+    open_ended_response: rawData.openEndedResponse || "",
     topics: {}
   };
 
