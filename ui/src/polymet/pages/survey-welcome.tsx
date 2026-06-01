@@ -24,7 +24,7 @@ export function SurveyWelcome() {
   const title = "Citizens' Assembly on Climate Change";
   const estimatedTime = "4 minutes";
   const totalQuestions = "19"; // or fetch count
-  const descriptionText = "The goal of this study is to understand how people think about representation in a citizens’ assembly on climate change. The survey takes about 4 minutes and has 19 questions in total: 9 demographic questions about your background, followed by 10 pairwise comparison questions where you choose which of two people you feel would better represent you in a citizens’ assembly focused on climate change. All responses are completely anonymous.";
+  const descriptionText = "The goal of this study is to understand how people think about representation in a citizens’ assembly on climate change. In particular, we seek to gain insight into which aspects of a person’s background people find most important for feeling well represented in a climate change citizens’ assembly. This survey takes about 4 minutes and has 19 questions in total: 9 demographic questions about your background, followed by 10 pairwise comparison questions where you choose which of two people you feel would better represent you in a citizens’ assembly focused on climate change. All responses are completely anonymous";
 
   const handleStartSurvey = async () => {
     await startSurvey();
