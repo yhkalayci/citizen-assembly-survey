@@ -23,6 +23,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
 const OPEN_ENDED_QUESTION =
@@ -177,9 +178,15 @@ export function SurveyComplete() {
                 <p className="text-sm font-medium text-muted-foreground">
                   Final question
                 </p>
-                <h1 className="text-2xl font-bold leading-tight">
-                  {OPEN_ENDED_QUESTION}
-                </h1>
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                  <h1 className="text-2xl font-bold leading-tight">
+                    {OPEN_ENDED_QUESTION}
+                  </h1>
+                  <TextToSpeechButton
+                    text={OPEN_ENDED_QUESTION}
+                    className="self-start"
+                  />
+                </div>
                 <p className="text-sm text-muted-foreground">
                   This question is optional. You can leave it blank and submit
                   the survey.
