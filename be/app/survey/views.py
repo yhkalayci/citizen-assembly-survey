@@ -1,5 +1,6 @@
 from django.utils import timezone
 from django.shortcuts import render
+from django.conf import settings
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
@@ -14,6 +15,7 @@ import uuid
 
 PARTY_ATTRIBUTE_NAME = "Political alignment-UK"
 CLIMATE_CONCERN_ATTRIBUTE_NAME = "Climate Concern Level"
+DEFAULT_PARTY_CLIMATE_UNIFORM_MIXTURE_WEIGHT = 0.05
 OPEN_ENDED_ATTRIBUTES_QUESTION = (
     "Are there any other attributes that would help measure how well someone "
     "represents you in a citizens' assembly, either on climate change or in "
@@ -115,35 +117,109 @@ def weighted_choice(weight_map):
     return positive_items[-1][0]
 
 
+def get_party_climate_uniform_mixture_weight():
+    weight = getattr(
+        settings,
+        "PARTY_CLIMATE_UNIFORM_MIXTURE_WEIGHT",
+        DEFAULT_PARTY_CLIMATE_UNIFORM_MIXTURE_WEIGHT,
+    )
+    if not 0 <= weight <= 1:
+        raise ValueError("PARTY_CLIMATE_UNIFORM_MIXTURE_WEIGHT must be between 0 and 1.")
+    return weight
+
+
+def iter_party_climate_pairs():
+    for party in PARTY_OPTIONS:
+        for concern in CONCERN_LEVELS:
+            yield party, concern
+
+
+def get_party_climate_joint_distribution(mixture_weight=None):
+    """Return a smoothed joint party x concern distribution.
+
+    The distribution is a convex mixture of the empirical joint distribution and
+    an independent uniform distribution over party-concern pairs.
+    """
+    if mixture_weight is None:
+        mixture_weight = get_party_climate_uniform_mixture_weight()
+    if not 0 <= mixture_weight <= 1:
+        raise ValueError("mixture_weight must be between 0 and 1.")
+
+    total_count = sum(
+        PARTY_CLIMATE_CONCERN_COUNTS[party][concern]
+        for party, concern in iter_party_climate_pairs()
+    )
+    uniform_probability = 1 / (len(PARTY_OPTIONS) * len(CONCERN_LEVELS))
+
+    return {
+        (party, concern): (
+            (1 - mixture_weight)
+            * PARTY_CLIMATE_CONCERN_COUNTS[party][concern]
+            / total_count
+        )
+        + (mixture_weight * uniform_probability)
+        for party, concern in iter_party_climate_pairs()
+    }
+
+
+def sample_party_concern_pair(eligible_pairs=None, mixture_weight=None):
+    joint_distribution = get_party_climate_joint_distribution(mixture_weight)
+    if eligible_pairs is None:
+        eligible_pairs = list(joint_distribution.keys())
+    else:
+        eligible_pairs = list(eligible_pairs)
+
+    weights = {
+        pair: joint_distribution[pair]
+        for pair in eligible_pairs
+        if pair in joint_distribution
+    }
+    if not weights:
+        return random.choice(list(joint_distribution.keys()))
+
+    return weighted_choice(weights)
+
+
 def sample_concern_for_party(party, excluded_concern=None):
-    concern_counts = PARTY_CLIMATE_CONCERN_COUNTS.get(party)
-    if not concern_counts:
+    if party not in PARTY_CLIMATE_CONCERN_COUNTS:
         options = [c for c in CONCERN_LEVELS if c != excluded_concern]
         return random.choice(options or CONCERN_LEVELS)
 
-    weights = {
-        concern: count
-        for concern, count in concern_counts.items()
+    eligible_pairs = [
+        (party, concern)
+        for concern in CONCERN_LEVELS
         if concern != excluded_concern
-    }
-    if any(weight > 0 for weight in weights.values()):
-        return weighted_choice(weights)
-
-    options = [c for c in CONCERN_LEVELS if c != excluded_concern]
-    return random.choice(options or CONCERN_LEVELS)
+    ]
+    _, concern = sample_party_concern_pair(eligible_pairs)
+    return concern
 
 
 def sample_party_for_concern(concern, excluded_party=None):
-    weights = {
-        party: concern_counts.get(concern, 0)
-        for party, concern_counts in PARTY_CLIMATE_CONCERN_COUNTS.items()
-        if party != excluded_party
-    }
-    if any(weight > 0 for weight in weights.values()):
-        return weighted_choice(weights)
+    if concern not in CONCERN_LEVELS:
+        options = [p for p in PARTY_OPTIONS if p != excluded_party]
+        return random.choice(options or PARTY_OPTIONS)
 
-    options = [p for p in PARTY_OPTIONS if p != excluded_party]
-    return random.choice(options or PARTY_OPTIONS)
+    eligible_pairs = [
+        (party, concern)
+        for party in PARTY_OPTIONS
+        if party != excluded_party
+    ]
+    party, _ = sample_party_concern_pair(eligible_pairs)
+    return party
+
+
+def get_party_concern_eligible_pairs(
+    participant_party,
+    participant_concern,
+    party_same,
+    concern_same,
+):
+    return [
+        (party, concern)
+        for party, concern in iter_party_climate_pairs()
+        if (party == participant_party) == party_same
+        and (concern == participant_concern) == concern_same
+    ]
 
 
 def get_participant_answer_by_attribute(attributes, participant_answers, attribute_name):
@@ -179,27 +255,13 @@ def get_forced_party_and_concern(attributes, participant_answers):
     party_same = random.random() < 0.5
     concern_same = random.random() < 0.5
 
-    if party_same:
-        selected_party = participant_party
-    else:
-        if concern_same:
-            selected_party = sample_party_for_concern(
-                participant_concern,
-                excluded_party=participant_party,
-            )
-        else:
-            party_options = [party for party in PARTY_OPTIONS if party != participant_party]
-            selected_party = random.choice(party_options)
-
-    if concern_same:
-        selected_concern = participant_concern
-    else:
-        selected_concern = sample_concern_for_party(
-            selected_party,
-            excluded_concern=participant_concern,
-        )
-
-    return selected_party, selected_concern
+    eligible_pairs = get_party_concern_eligible_pairs(
+        participant_party,
+        participant_concern,
+        party_same,
+        concern_same,
+    )
+    return sample_party_concern_pair(eligible_pairs)
 
 
 def generate_random_candidate(attributes, participant_answers=None):

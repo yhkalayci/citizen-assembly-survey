@@ -24,6 +24,12 @@ SECRET_KEY = 'django-insecure-kga_6nq%^l1h13&eu13)jg!1*1lxn3=8gbkgc%)tgd!!27s!!5
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True # Must be False for production!
 
+# Convex mixture weight for smoothing the empirical party x climate-concern
+# distribution toward independent uniform sampling.
+PARTY_CLIMATE_UNIFORM_MIXTURE_WEIGHT = float(
+    os.environ.get("PARTY_CLIMATE_UNIFORM_MIXTURE_WEIGHT", "0.05")
+)
+
 # REQUIRED for App Runner and Docker deployments
 ALLOWED_HOSTS = ['*'] # Allows all hosts (necessary in dynamic container environments)
 
