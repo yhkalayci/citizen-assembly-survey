@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
   ArrowLeftIcon,
-  CheckCircle2Icon,
 } from "lucide-react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import {
@@ -26,6 +25,8 @@ import {
 import { TextToSpeechButton } from "@/components/ui/text-to-speech-button";
 
 const ANSWERS_KEY = "citizenAssemblySurveyAnswers";
+const PROLIFIC_COMPLETION_URL =
+  "https://app.prolific.com/submissions/complete?cc=C18I69DZ";
 const OPEN_ENDED_QUESTION =
   "Are there any other attributes that would help measure how well someone represents you in a citizens' assembly, either on climate change or in general? Please share any suggestions.";
 
@@ -54,6 +55,12 @@ export function SurveyComplete() {
         setSubmitted(true);
     }
   }, [isCompleted]);
+
+  useEffect(() => {
+    if (submitted && typeof window !== "undefined") {
+      window.location.replace(PROLIFIC_COMPLETION_URL);
+    }
+  }, [submitted]);
 
   if (isCompleted) {
     // If completed, we will show the submitted view below
@@ -219,35 +226,12 @@ export function SurveyComplete() {
           </>
         ) : (
           <SurveyCard className="p-8">
-            <div className="text-center space-y-6">
-              <div className="w-20 h-20 bg-green-500/10 rounded-full flex items-center justify-center mx-auto">
-                <CheckCircle2Icon className="w-10 h-10 text-green-600 dark:text-green-500" />
-              </div>
-
-              <div className="space-y-3">
-                <h1 className="text-3xl font-bold">Thank You!</h1>
-                <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-                  Your responses have been successfully submitted. Thank you for
-                  participating in this research on citizen assembly
-                  representation.
-                </p>
-              </div>
-
-              {/* <div className="bg-muted/50 border border-border rounded-lg p-6 max-w-xl mx-auto">
-                <h3 className="font-semibold mb-2">What Happens Next?</h3>
-                <p className="text-sm text-muted-foreground">
-                  Your responses will be analyzed as part of our academic
-                  research on how citizens prefer to be represented in citizen
-                  assemblies. All data is anonymized and will be used solely for
-                  research purposes.
-                </p>
-              </div> */}
-
-              <div className="pt-4">
-                <Link to="/">
-                  <Button variant="outline">Return to Home</Button>
-                </Link>
-              </div>
+            <div className="text-center space-y-3">
+              <h1 className="text-3xl font-bold">Redirecting...</h1>
+              <p className="text-lg text-muted-foreground max-w-xl mx-auto">
+                Your responses have been submitted. You are being redirected to
+                Prolific to complete your submission.
+              </p>
             </div>
           </SurveyCard>
         )}
