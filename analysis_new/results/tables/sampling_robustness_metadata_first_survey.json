@@ -1,0 +1,29 @@
+{
+  "condition": "general_with_party",
+  "output_tag": "first_survey",
+  "pool_size": 1151,
+  "cell_files": 12,
+  "panel_sizes": [
+    20,
+    40,
+    60,
+    80
+  ],
+  "tolerances": [
+    0,
+    1,
+    2
+  ],
+  "repetitions_by_tolerance": {
+    "0": [
+      15
+    ],
+    "1": [
+      50
+    ],
+    "2": [
+      50
+    ]
+  },
+  "sampler": "random-objective feasible-panel MILP; not uniform over feasible panels"
+}

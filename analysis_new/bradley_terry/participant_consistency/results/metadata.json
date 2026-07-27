@@ -1,0 +1,73 @@
+{
+  "models": {
+    "weighted_l1": {
+      "regularization_strength": 0.01,
+      "margin": 1.0
+    },
+    "conditional_bt": {
+      "interaction_mode": "same_attribute",
+      "regularization_c": 1.0
+    }
+  },
+  "task_scope": "direct",
+  "split_unit": "respondent",
+  "splits": 20,
+  "test_fraction": 0.15,
+  "seed": 20260719,
+  "strict_consistency": "number of test choices whose signed model score strictly favors the observed choice; exact score ties count as inconsistent",
+  "accuracy_audit": "the same row predictions with half credit for exact ties reproduce the existing reported test accuracies",
+  "scenarios": {
+    "general": {
+      "condition": "general_with_party",
+      "label": "General assembly",
+      "rows": 5755,
+      "respondents": 1151,
+      "choices_per_respondent": 5,
+      "attributes": [
+        "gender",
+        "age_group",
+        "area_type",
+        "ethnicity",
+        "disability_status",
+        "education_level",
+        "region",
+        "political_alignment"
+      ]
+    },
+    "climate": {
+      "condition": "climate_without_party",
+      "label": "Climate assembly",
+      "rows": 5755,
+      "respondents": 1151,
+      "choices_per_respondent": 5,
+      "attributes": [
+        "gender",
+        "age_group",
+        "area_type",
+        "ethnicity",
+        "disability_status",
+        "education_level",
+        "region",
+        "climate_concern"
+      ]
+    },
+    "climate_with_party": {
+      "condition": "climate_with_party",
+      "label": "Climate assembly with party",
+      "rows": 5760,
+      "respondents": 576,
+      "choices_per_respondent": 10,
+      "attributes": [
+        "gender",
+        "age_group",
+        "area_type",
+        "ethnicity",
+        "disability_status",
+        "education_level",
+        "region",
+        "political_alignment",
+        "climate_concern"
+      ]
+    }
+  }
+}

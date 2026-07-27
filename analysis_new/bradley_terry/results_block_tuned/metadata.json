@@ -1,0 +1,112 @@
+{
+  "model": "block conditional Bradley-Terry with nested L2 tuning",
+  "formula": "beta^T d + sum_h p_h^T W_h d_h",
+  "interaction_mode": "same_attribute",
+  "ordinary_intercept": false,
+  "regularization": "L2",
+  "regularization_c_grid": [
+    0.001,
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+  ],
+  "selection_metric": "inner validation log loss",
+  "selection_split_unit": "respondent",
+  "inner_validation_fraction": 0.2,
+  "outer_split_unit": "respondent",
+  "outer_test_fraction": 0.15,
+  "seed": 20260719,
+  "splits": 20,
+  "task_scope": "direct",
+  "comparisons_path": "/Users/yhkalayci/Desktop/hkn/citizens_assemblies/analysis/data/comparisons.csv",
+  "scenarios": {
+    "general": {
+      "condition": "general_with_party",
+      "label": "General assembly",
+      "attributes": [
+        "gender",
+        "age_group",
+        "area_type",
+        "ethnicity",
+        "disability_status",
+        "education_level",
+        "region",
+        "political_alignment"
+      ],
+      "rows": 5755,
+      "respondents": 1151,
+      "encoded_profile_features": 36,
+      "model_parameters": 268,
+      "reference_categories": {
+        "gender": "Female",
+        "age_group": "16-29",
+        "area_type": "Rural -  village, countryside, or sparsely populated area",
+        "ethnicity": "Asian",
+        "disability_status": "No",
+        "education_level": "A-levels or equivalent",
+        "region": "East Midlands",
+        "political_alignment": "Conservative"
+      }
+    },
+    "climate": {
+      "condition": "climate_without_party",
+      "label": "Climate assembly",
+      "attributes": [
+        "gender",
+        "age_group",
+        "area_type",
+        "ethnicity",
+        "disability_status",
+        "education_level",
+        "region",
+        "climate_concern"
+      ],
+      "rows": 5755,
+      "respondents": 1151,
+      "encoded_profile_features": 32,
+      "model_parameters": 224,
+      "reference_categories": {
+        "gender": "Female",
+        "age_group": "16-29",
+        "area_type": "Rural -  village, countryside, or sparsely populated area",
+        "ethnicity": "Asian",
+        "disability_status": "No",
+        "education_level": "A-levels or equivalent",
+        "region": "East Midlands",
+        "climate_concern": "Fairly Concerned"
+      }
+    },
+    "climate_with_party": {
+      "condition": "climate_with_party",
+      "label": "Climate assembly with party",
+      "attributes": [
+        "gender",
+        "age_group",
+        "area_type",
+        "ethnicity",
+        "disability_status",
+        "education_level",
+        "region",
+        "political_alignment",
+        "climate_concern"
+      ],
+      "rows": 5760,
+      "respondents": 576,
+      "encoded_profile_features": 39,
+      "model_parameters": 280,
+      "reference_categories": {
+        "gender": "Female",
+        "age_group": "16-29",
+        "area_type": "Rural -  village, countryside, or sparsely populated area",
+        "ethnicity": "Asian",
+        "disability_status": "No",
+        "education_level": "A-levels or equivalent",
+        "region": "East Midlands",
+        "political_alignment": "Conservative",
+        "climate_concern": "Fairly Concerned"
+      }
+    }
+  }
+}

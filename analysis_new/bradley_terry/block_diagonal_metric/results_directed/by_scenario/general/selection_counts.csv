@@ -1,0 +1,9 @@
+scenario,metric_regularization,skew_regularization,splits
+general,0.0003,0.0003,1
+general,0.0003,0.0009,3
+general,0.001,0.001,1
+general,0.001,0.003,3
+general,0.003,0.0009,1
+general,0.003,0.009000000000000001,4
+general,0.01,0.01,4
+general,0.01,0.03,3

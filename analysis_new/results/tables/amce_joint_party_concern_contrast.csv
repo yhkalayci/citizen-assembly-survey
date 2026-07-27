@@ -1,0 +1,2 @@
+condition,contrast,estimate,standard_error,ci_low,ci_high,t_statistic,degrees_freedom,two_sided_p_value,respondents,candidate_rows,method
+climate_with_party,political_alignment_minus_climate_concern,-0.04469833095758324,0.016168558213068628,-0.07645496742774692,-0.012941694487419567,-2.7645217568907743,575,0.005883494551528877,576,11520,joint_lpm_contrast_clustered_by_respondent

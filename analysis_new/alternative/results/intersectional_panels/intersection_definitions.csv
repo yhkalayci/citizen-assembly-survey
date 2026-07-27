@@ -1,0 +1,22 @@
+intersection_id,intersection,features,dimensions,set_type,observed_joint_cells,theoretical_joint_cells
+1,Concern,climate_concern,1,individual,4,4
+2,Party,political_alignment,1,individual,8,8
+3,Age,age_group,1,individual,4,4
+4,Education,education_level,1,individual,6,6
+5,Region,region,1,individual,12,12
+6,Ethnicity,ethnicity,1,individual,5,5
+7,Gender,gender,1,individual,3,3
+8,Disability,disability_status,1,individual,3,3
+9,Area type,area_type,1,individual,3,3
+10,Party × Concern,political_alignment|climate_concern,2,2-way joint,28,32
+11,Party × Region,political_alignment|region,2,2-way joint,70,96
+12,Party × Age,political_alignment|age_group,2,2-way joint,30,32
+13,Party × Education,political_alignment|education_level,2,2-way joint,40,48
+14,Concern × Region,climate_concern|region,2,2-way joint,43,48
+15,Concern × Age,climate_concern|age_group,2,2-way joint,15,16
+16,Concern × Education,climate_concern|education_level,2,2-way joint,21,24
+17,Party × Region × Concern,political_alignment|region|climate_concern,3,3-way joint,161,384
+18,Party × Age × Concern,political_alignment|age_group|climate_concern,3,3-way joint,82,128
+19,Party × Region × Age,political_alignment|region|age_group,3,3-way joint,192,384
+20,Party × Concern × Age × Education,political_alignment|climate_concern|age_group|education_level,4,4-way joint,229,768
+21,Party × Concern × Age × Education × Region,political_alignment|climate_concern|age_group|education_level|region,5,5-way joint,466,9216

@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "independent": {
+      "path": "analysis2/clean/data2.json",
+      "sha256": "ab370b83d0fd6e78821a36803ced2b2d103e9789209f4e069f52200f6e81c9a7"
+    },
+    "correlated": {
+      "path": "analysis2/correlated/batch2/filtered_data_2_98.json",
+      "sha256": "405069e0da36076a176633e2baf34860702c099cbc8984f7548bc74d153c97bf"
+    },
+    "correlated_filter_summary": {
+      "path": "analysis2/correlated/batch2/duration_filter_summary.json",
+      "sha256": "5bafcdb1c1eb2478e29a04e1da11a0ca5854b3f0074342914f732ea7bddb60b1"
+    }
+  },
+  "rules": {
+    "independent": [
+      "country == UK",
+      "completed_at and reconstructable duration present",
+      "linear 2nd-98th percentile duration screen"
+    ],
+    "correlated": [
+      "otherwise complete record with stored started_at and completed_at",
+      "combined-sample linear 2nd-98th percentile duration screen",
+      "demographic_info present",
+      "exactly 10 pairwise responses"
+    ],
+    "choices": [
+      "known topic",
+      "two candidate IDs",
+      "chosen ID matches one candidate"
+    ],
+    "rankings": "Each ranking is expanded into every ordered winner-loser pair.",
+    "deidentification": "Browser and Prolific identifiers are discarded; stable respondent_NNNN pseudonyms preserve only the within-study task linkage required for analysis."
+  },
+  "conditions": {
+    "general_with_party": {
+      "label": "General-purpose",
+      "topic": "General Citizens' Assembly",
+      "attributes": [
+        "gender",
+        "age_group",
+        "area_type",
+        "ethnicity",
+        "disability_status",
+        "education_level",
+        "region",
+        "political_alignment"
+      ]
+    },
+    "climate_without_party": {
+      "label": "Climate-focused, concern only",
+      "topic": "Citizens' Assembly on Climate Change",
+      "attributes": [
+        "gender",
+        "age_group",
+        "area_type",
+        "ethnicity",
+        "disability_status",
+        "education_level",
+        "region",
+        "climate_concern"
+      ]
+    },
+    "climate_with_party": {
+      "label": "Climate-focused, both cues",
+      "topic": "Citizens' Assembly on Climate Change",
+      "attributes": [
+        "gender",
+        "age_group",
+        "area_type",
+        "ethnicity",
+        "disability_status",
+        "education_level",
+        "region",
+        "political_alignment",
+        "climate_concern"
+      ]
+    }
+  },
+  "audit": {
+    "independent_raw": 1228,
+    "joint_raw": 576,
+    "joint_prefilter_raw": 609,
+    "joint_eligible_before_duration_screen": 602,
+    "joint_removed_by_duration_screen": 26,
+    "joint_duration_cutoffs_minutes": [
+      1.9421584946666668,
+      9.99978193133334
+    ],
+    "independent_eligible_before_duration_screen": 1199,
+    "independent_removed_by_duration_screen": 48,
+    "independent_duration_cutoffs_minutes": [
+      3.0802405273333333,
+      17.751284530666656
+    ],
+    "independent_included": 1151,
+    "joint_included": 576,
+    "exclusion_counts": {
+      "above_independent_98th_percentile": 24,
+      "below_independent_2nd_percentile": 24,
+      "eligible_before_duration_screen": 1199,
+      "independent_included": 1151,
+      "joint_included": 576,
+      "missing_completion": 15,
+      "not_uk": 14
+    }
+  },
+  "output_counts": {
+    "participants": 2878,
+    "comparisons": 63310,
+    "participants_by_condition": {
+      "general_with_party": 1151,
+      "climate_without_party": 1151,
+      "climate_with_party": 576
+    },
+    "comparisons_by_condition_and_task": {
+      "general_with_party/pairwise": 5755,
+      "general_with_party/ranking": 23020,
+      "climate_without_party/pairwise": 5755,
+      "climate_without_party/ranking": 23020,
+      "climate_with_party/pairwise": 5760,
+      "climate_with_party/ranking": 0
+    }
+  }
+}

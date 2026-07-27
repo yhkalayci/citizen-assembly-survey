@@ -1,0 +1,71 @@
+{
+  "scenario": "climate_with_party",
+  "condition": "climate_with_party",
+  "models": [
+    "weighted_l1",
+    "conditional_bt"
+  ],
+  "feature_sets": {
+    "demographics": [
+      "gender",
+      "age_group",
+      "area_type",
+      "ethnicity",
+      "disability_status",
+      "education_level",
+      "region"
+    ],
+    "demographics_party": [
+      "gender",
+      "age_group",
+      "area_type",
+      "ethnicity",
+      "disability_status",
+      "education_level",
+      "region",
+      "political_alignment"
+    ],
+    "demographics_concern": [
+      "gender",
+      "age_group",
+      "area_type",
+      "ethnicity",
+      "disability_status",
+      "education_level",
+      "region",
+      "climate_concern"
+    ],
+    "demographics_both": [
+      "gender",
+      "age_group",
+      "area_type",
+      "ethnicity",
+      "disability_status",
+      "education_level",
+      "region",
+      "political_alignment",
+      "climate_concern"
+    ]
+  },
+  "split_unit": "respondent",
+  "splits": 20,
+  "test_fraction": 0.15,
+  "seed": 20260719,
+  "task_scope": "direct",
+  "l1": {
+    "regularization_strength": 0.01,
+    "margin": 1.0
+  },
+  "conditional_bt": {
+    "interaction_mode": "same_attribute",
+    "regularization_c": 1.0,
+    "fit_intercept": false
+  },
+  "bootstrap": {
+    "unit": "participant",
+    "samples": 20000,
+    "seed": 20260725,
+    "note": "Repeated held-out predictions are averaged within respondent before percentile resampling."
+  },
+  "full_specification_audit": "Exact match to stored weighted-L1 and conditional-BT metrics within numerical tolerance."
+}

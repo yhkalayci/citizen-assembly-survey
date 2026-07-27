@@ -1,0 +1,4 @@
+survey,condition,condition_label,respondents,pairwise_choices,candidate_rows,selected_candidate_rows
+survey_1,general_with_party,General-purpose,1151,5755,11510,5755
+survey_1,climate_without_party,"Climate-focused, concern only",1151,5755,11510,5755
+survey_2,climate_with_party,"Climate-focused, both cues",576,5760,11520,5760

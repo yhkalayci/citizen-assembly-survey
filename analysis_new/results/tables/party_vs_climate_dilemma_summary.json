@@ -1,0 +1,17 @@
+{
+  "condition": "climate_with_party",
+  "definition": "Exactly one candidate matches the respondent's party, exactly one matches climate concern, and those are different candidates.",
+  "other_attributes": [
+    "gender",
+    "age_group",
+    "area_type",
+    "ethnicity",
+    "disability_status",
+    "education_level",
+    "region"
+  ],
+  "dilemmas": 760,
+  "respondents": 433,
+  "party_match_chosen": 391,
+  "climate_match_chosen": 369
+}

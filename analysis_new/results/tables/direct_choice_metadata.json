@@ -1,0 +1,10 @@
+{
+  "seed": 20260719,
+  "splits": 20,
+  "test_fraction": 0.15,
+  "split_unit": "respondent",
+  "main_training_rows": "direct pairwise only",
+  "main_evaluation_rows": "direct pairwise only",
+  "penalty": 0.01,
+  "absolute_accuracy_intervals": "Not reported: split repetitions overlap. Corrected intervals are reported for paired differences."
+}

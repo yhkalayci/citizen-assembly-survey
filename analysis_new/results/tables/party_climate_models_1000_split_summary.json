@@ -1,0 +1,146 @@
+{
+  "condition": "climate_with_party",
+  "model": "nonnegative weighted order-aware metric",
+  "feature_sets": {
+    "demographics_plus_party": [
+      "gender",
+      "age_group",
+      "area_type",
+      "ethnicity",
+      "disability_status",
+      "education_level",
+      "region",
+      "political_alignment"
+    ],
+    "demographics_plus_climate": [
+      "gender",
+      "age_group",
+      "area_type",
+      "ethnicity",
+      "disability_status",
+      "education_level",
+      "region",
+      "climate_concern"
+    ],
+    "all_attributes": [
+      "gender",
+      "age_group",
+      "area_type",
+      "ethnicity",
+      "disability_status",
+      "education_level",
+      "region",
+      "political_alignment",
+      "climate_concern"
+    ]
+  },
+  "split_unit": "respondent",
+  "splits": 1000,
+  "test_fraction": 0.15,
+  "respondents": 576,
+  "train_respondents_per_split": 490,
+  "test_respondents_per_split": 86,
+  "test_train_ratio": 0.17551020408163265,
+  "mean_accuracies": {
+    "demographics_plus_party": 0.6555936046511629,
+    "demographics_plus_climate": 0.6501668604651163,
+    "all_attributes": 0.687093023255814
+  },
+  "mean_accuracy_summary": {
+    "demographics_plus_party": {
+      "mean": 0.6555936046511629,
+      "standard_deviation": 0.015176164090620881,
+      "standard_error": 0.0004799124467081998,
+      "ci_95_low": 0.6546518525592734,
+      "ci_95_high": 0.6565353567430524
+    },
+    "demographics_plus_climate": {
+      "mean": 0.6501668604651163,
+      "standard_deviation": 0.01620647908680686,
+      "standard_error": 0.0005124938676619537,
+      "ci_95_low": 0.6491611725000266,
+      "ci_95_high": 0.651172548430206
+    },
+    "all_attributes": {
+      "mean": 0.687093023255814,
+      "standard_deviation": 0.01560728312626835,
+      "standard_error": 0.000493545627661213,
+      "ci_95_low": 0.6861245182076933,
+      "ci_95_high": 0.6880615283039347
+    }
+  },
+  "best_or_tied_for_best_counts": {
+    "demographics_plus_party": 10,
+    "demographics_plus_climate": 8,
+    "all_attributes": 987
+  },
+  "paired_comparisons": [
+    {
+      "contrast": "all_attributes_minus_demographics_plus_party",
+      "first_model": "all_attributes",
+      "second_model": "demographics_plus_party",
+      "mean_difference": 0.03149941860465119,
+      "median_difference": 0.03197674418604646,
+      "standard_deviation": 0.012737295045456691,
+      "corrected_standard_error": 0.0053513347318708,
+      "corrected_t_statistic": 5.886273272544689,
+      "corrected_95_percent_ci_low": 0.020998272587897673,
+      "corrected_95_percent_ci_high": 0.04200056462140471,
+      "two_sided_p_value": 5.388230780030088e-09,
+      "alpha": 0.05,
+      "reject_equal_accuracy": true,
+      "conclusion": "first_better",
+      "first_better": 990,
+      "ties": 3,
+      "second_better": 7,
+      "first_better_share": 0.99,
+      "empirical_2_5_percentile": 0.005232558139534935,
+      "empirical_97_5_percentile": 0.05581395348837204
+    },
+    {
+      "contrast": "all_attributes_minus_demographics_plus_climate",
+      "first_model": "all_attributes",
+      "second_model": "demographics_plus_climate",
+      "mean_difference": 0.03692616279069771,
+      "median_difference": 0.03662790697674406,
+      "standard_deviation": 0.015223540052635607,
+      "corrected_standard_error": 0.006395883767704166,
+      "corrected_t_statistic": 5.773426180312301,
+      "corrected_95_percent_ci_low": 0.024375254892741408,
+      "corrected_95_percent_ci_high": 0.04947707068865401,
+      "two_sided_p_value": 1.036228667091877e-08,
+      "alpha": 0.05,
+      "reject_equal_accuracy": true,
+      "conclusion": "first_better",
+      "first_better": 992,
+      "ties": 2,
+      "second_better": 6,
+      "first_better_share": 0.992,
+      "empirical_2_5_percentile": 0.008125000000000061,
+      "empirical_97_5_percentile": 0.06627906976744191
+    },
+    {
+      "contrast": "demographics_plus_party_minus_demographics_plus_climate",
+      "first_model": "demographics_plus_party",
+      "second_model": "demographics_plus_climate",
+      "mean_difference": 0.005426744186046509,
+      "median_difference": 0.005813953488372048,
+      "standard_deviation": 0.018981880489261218,
+      "corrected_standard_error": 0.007974879750833485,
+      "corrected_t_statistic": 0.680479750867634,
+      "corrected_95_percent_ci_low": -0.010222692996567626,
+      "corrected_95_percent_ci_high": 0.021076181368660643,
+      "two_sided_p_value": 0.49635841240261624,
+      "alpha": 0.05,
+      "reject_equal_accuracy": false,
+      "conclusion": "not_significantly_different",
+      "first_better": 627,
+      "ties": 7,
+      "second_better": 366,
+      "first_better_share": 0.627,
+      "empirical_2_5_percentile": -0.030247093023256,
+      "empirical_97_5_percentile": 0.040726744186046444
+    }
+  ],
+  "interpretation": "Repeated splits overlap. Pairwise hypothesis tests use the corrected repeated-holdout t test; inference remains conditional on this dataset."
+}

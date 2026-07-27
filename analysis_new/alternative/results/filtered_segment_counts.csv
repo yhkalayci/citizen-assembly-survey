@@ -1,0 +1,37 @@
+segment_attribute,segment_value,segment_respondents,passes_minimum_support
+gender,Female,903,True
+gender,Male,816,True
+gender,Other,8,False
+age_group,16-29,301,True
+age_group,30-44,455,True
+age_group,45-60,571,True
+age_group,60+,400,True
+area_type,"Rural -  village, countryside, or sparsely populated area",316,True
+area_type,Suburban - town or residential area near a city,968,True
+area_type,Urban - city or dense metropolitan area,443,True
+ethnicity,Asian,111,True
+ethnicity,Black,101,True
+ethnicity,Mixed or Multiple Race,41,True
+ethnicity,White,1462,True
+ethnicity,Other,12,False
+disability_status,No,1259,True
+disability_status,Yes,435,True
+disability_status,Prefer not to say,33,True
+education_level,No qualifications,12,False
+education_level,GCSEs or equivalent,199,True
+education_level,A-levels or equivalent,378,True
+education_level,Apprenticeship qualification,90,True
+education_level,Bachelor's degree,702,True
+education_level,Postgraduate degree,346,True
+region,Scotland,132,True
+region,North East,82,True
+region,North West,209,True
+region,Yorkshire and the Humber,166,True
+region,East Midlands,145,True
+region,West Midlands,153,True
+region,Wales,76,True
+region,East of England,129,True
+region,London,211,True
+region,South East,229,True
+region,South West,164,True
+region,Northern Ireland,31,True

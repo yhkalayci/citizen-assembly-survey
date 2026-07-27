@@ -1,0 +1,272 @@
+{
+  "conditions": {
+    "general_with_party": {
+      "respondents": 1151,
+      "attribute_counts": {
+        "gender": {
+          "Female": 603,
+          "Male": 542,
+          "Other": 6
+        },
+        "age_group": {
+          "16-29": 200,
+          "30-44": 304,
+          "45-60": 375,
+          "60+": 272
+        },
+        "area_type": {
+          "Rural -  village, countryside, or sparsely populated area": 212,
+          "Suburban - town or residential area near a city": 653,
+          "Urban - city or dense metropolitan area": 286
+        },
+        "ethnicity": {
+          "Asian": 68,
+          "Black": 56,
+          "Mixed or Multiple Race": 28,
+          "Other": 11,
+          "White": 988
+        },
+        "disability_status": {
+          "No": 850,
+          "Prefer not to say": 25,
+          "Yes": 276
+        },
+        "education_level": {
+          "A-levels or equivalent": 252,
+          "Apprenticeship qualification": 60,
+          "Bachelor's degree": 473,
+          "GCSEs or equivalent": 133,
+          "No qualifications": 8,
+          "Postgraduate degree": 225
+        },
+        "region": {
+          "East Midlands": 102,
+          "East of England": 84,
+          "London": 147,
+          "North East": 56,
+          "North West": 137,
+          "Northern Ireland": 22,
+          "Scotland": 89,
+          "South East": 149,
+          "South West": 109,
+          "Wales": 49,
+          "West Midlands": 102,
+          "Yorkshire and the Humber": 105
+        },
+        "political_alignment": {
+          "Conservative": 176,
+          "Green": 156,
+          "Labour": 355,
+          "Liberal Democrat": 121,
+          "Other/ None of the above": 132,
+          "Plaid Cymru": 10,
+          "Reform": 172,
+          "Scottish National Party": 29
+        }
+      }
+    },
+    "climate_without_party": {
+      "respondents": 1151,
+      "attribute_counts": {
+        "gender": {
+          "Female": 603,
+          "Male": 542,
+          "Other": 6
+        },
+        "age_group": {
+          "16-29": 200,
+          "30-44": 304,
+          "45-60": 375,
+          "60+": 272
+        },
+        "area_type": {
+          "Rural -  village, countryside, or sparsely populated area": 212,
+          "Suburban - town or residential area near a city": 653,
+          "Urban - city or dense metropolitan area": 286
+        },
+        "ethnicity": {
+          "Asian": 68,
+          "Black": 56,
+          "Mixed or Multiple Race": 28,
+          "Other": 11,
+          "White": 988
+        },
+        "disability_status": {
+          "No": 850,
+          "Prefer not to say": 25,
+          "Yes": 276
+        },
+        "education_level": {
+          "A-levels or equivalent": 252,
+          "Apprenticeship qualification": 60,
+          "Bachelor's degree": 473,
+          "GCSEs or equivalent": 133,
+          "No qualifications": 8,
+          "Postgraduate degree": 225
+        },
+        "region": {
+          "East Midlands": 102,
+          "East of England": 84,
+          "London": 147,
+          "North East": 56,
+          "North West": 137,
+          "Northern Ireland": 22,
+          "Scotland": 89,
+          "South East": 149,
+          "South West": 109,
+          "Wales": 49,
+          "West Midlands": 102,
+          "Yorkshire and the Humber": 105
+        },
+        "climate_concern": {
+          "Fairly Concerned": 501,
+          "Not Very Concerned": 172,
+          "Not at all": 43,
+          "Very Concerned": 435
+        }
+      }
+    },
+    "climate_with_party": {
+      "respondents": 576,
+      "attribute_counts": {
+        "gender": {
+          "Female": 300,
+          "Male": 274,
+          "Other": 2
+        },
+        "age_group": {
+          "16-29": 101,
+          "30-44": 151,
+          "45-60": 196,
+          "60+": 128
+        },
+        "area_type": {
+          "Rural -  village, countryside, or sparsely populated area": 104,
+          "Suburban - town or residential area near a city": 315,
+          "Urban - city or dense metropolitan area": 157
+        },
+        "ethnicity": {
+          "Asian": 43,
+          "Black": 45,
+          "Mixed or Multiple Race": 13,
+          "Other": 1,
+          "White": 474
+        },
+        "disability_status": {
+          "No": 409,
+          "Prefer not to say": 8,
+          "Yes": 159
+        },
+        "education_level": {
+          "A-levels or equivalent": 126,
+          "Apprenticeship qualification": 30,
+          "Bachelor's degree": 229,
+          "GCSEs or equivalent": 66,
+          "No qualifications": 4,
+          "Postgraduate degree": 121
+        },
+        "region": {
+          "East Midlands": 43,
+          "East of England": 45,
+          "London": 64,
+          "North East": 26,
+          "North West": 72,
+          "Northern Ireland": 9,
+          "Scotland": 43,
+          "South East": 80,
+          "South West": 55,
+          "Wales": 27,
+          "West Midlands": 51,
+          "Yorkshire and the Humber": 61
+        },
+        "political_alignment": {
+          "Conservative": 105,
+          "Green": 55,
+          "Labour": 229,
+          "Liberal Democrat": 54,
+          "Other/ None of the above": 25,
+          "Plaid Cymru": 4,
+          "Reform": 85,
+          "Scottish National Party": 19
+        },
+        "climate_concern": {
+          "Fairly Concerned": 272,
+          "Not Very Concerned": 60,
+          "Not at all": 17,
+          "Very Concerned": 227
+        }
+      }
+    }
+  },
+  "joint_party_climate_association": {
+    "rows": [
+      "Conservative",
+      "Green",
+      "Labour",
+      "Liberal Democrat",
+      "Other/ None of the above",
+      "Plaid Cymru",
+      "Reform",
+      "Scottish National Party"
+    ],
+    "columns": [
+      "Fairly Concerned",
+      "Not Very Concerned",
+      "Not at all",
+      "Very Concerned"
+    ],
+    "counts": [
+      [
+        45,
+        21,
+        4,
+        35
+      ],
+      [
+        23,
+        0,
+        0,
+        32
+      ],
+      [
+        112,
+        11,
+        1,
+        105
+      ],
+      [
+        31,
+        2,
+        1,
+        20
+      ],
+      [
+        13,
+        4,
+        0,
+        8
+      ],
+      [
+        1,
+        1,
+        0,
+        2
+      ],
+      [
+        38,
+        20,
+        10,
+        17
+      ],
+      [
+        9,
+        1,
+        1,
+        8
+      ]
+    ],
+    "chi_square": 90.66663346422315,
+    "cramers_v": 0.22906138170388327,
+    "note": "Descriptive association among respondents; candidate-profile match indicators are randomized separately."
+  }
+}

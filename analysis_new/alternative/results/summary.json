@@ -1,0 +1,50 @@
+{
+  "surveys": 2,
+  "conditions": 3,
+  "respondents": 1727,
+  "respondents_by_survey": {
+    "survey_1": 1151,
+    "survey_2": 576
+  },
+  "pairwise_choices": 17270,
+  "candidate_rows": 34540,
+  "selected_candidate_rows": 17270,
+  "attributes": [
+    "gender",
+    "age_group",
+    "area_type",
+    "ethnicity",
+    "disability_status",
+    "education_level",
+    "region"
+  ],
+  "excluded_attributes": [
+    "political_alignment",
+    "climate_concern"
+  ],
+  "estimator": "equal-respondent pooled mismatch-minus-match mean difference",
+  "inference_unit": "respondent, namespaced by survey",
+  "filtered_analysis": {
+    "filter_attributes": [
+      "gender",
+      "age_group",
+      "area_type",
+      "ethnicity",
+      "disability_status",
+      "education_level",
+      "region"
+    ],
+    "minimum_segment_respondents": 30,
+    "retained_estimates": 230,
+    "retained_segments": 33,
+    "figures": [
+      "filtered_amce_by_gender.png",
+      "filtered_amce_by_age_group.png",
+      "filtered_amce_by_area_type.png",
+      "filtered_amce_by_ethnicity.png",
+      "filtered_amce_by_disability_status.png",
+      "filtered_amce_by_education_level.png",
+      "filtered_amce_by_region.png"
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "model": "mixed logit / random-coefficient conditional Bradley-Terry",
+  "formula": "logit P(a chosen | participant i) = fixed_conditional_BT + match_difference' u_i; u_i ~ Normal(0, Sigma)",
+  "fixed_interaction_mode": "same_attribute",
+  "random_slope_attributes": [
+    "age_group",
+    "gender",
+    "region"
+  ],
+  "random_slope_definition": "I(participant attribute = candidate-a attribute) - I(participant attribute = candidate-b attribute)",
+  "ordinary_intercept": false,
+  "random_intercept": false,
+  "estimation": "Laplace empirical Bayes: joint fixed coefficients and training-participant modes, with posterior second-moment covariance updates",
+  "approximation_caveat": "The limited covariance-update schedule is a computationally practical predictive approximation. Random-effect covariance estimates remain regularized toward the stated initial SD and should not be interpreted as fully converged variance-component estimates.",
+  "em_iterations": 3,
+  "initial_random_sd": 0.5,
+  "optimizer": "L-BFGS-B",
+  "optimizer_max_iter": 250,
+  "new_participant_prediction": "integrate over N(0, Sigma) with 15-point univariate Gauss-Hermite quadrature; no held-out participant mode",
+  "task_scope": "direct",
+  "split_unit": "respondent",
+  "seed": 20260719,
+  "splits": 20,
+  "test_fraction": 0.15,
+  "train_fraction": 0.85,
+  "metrics": {
+    "accuracy": "comparison-level; exact 0.5 ties count half-correct",
+    "log_loss": "binary cross-entropy",
+    "brier_score": "mean squared probability error",
+    "ece_10": "expected calibration error; 10 fixed-width bins"
+  },
+  "comparisons_path": "/Users/yhkalayci/Desktop/hkn/citizens_assemblies/analysis/data/comparisons.csv",
+  "scenarios": {
+    "general": {
+      "condition": "general_with_party",
+      "label": "General assembly",
+      "attributes": [
+        "gender",
+        "age_group",
+        "area_type",
+        "ethnicity",
+        "disability_status",
+        "education_level",
+        "region",
+        "political_alignment"
+      ],
+      "rows": 5755,
+      "respondents": 1151,
+      "fixed_parameters": 268,
+      "random_slope_count": 3,
+      "population_covariance_parameters": 6,
+      "reference_categories": {
+        "gender": "Female",
+        "age_group": "16-29",
+        "area_type": "Rural -  village, countryside, or sparsely populated area",
+        "ethnicity": "Asian",
+        "disability_status": "No",
+        "education_level": "A-levels or equivalent",
+        "region": "East Midlands",
+        "political_alignment": "Conservative"
+      }
+    },
+    "climate": {
+      "condition": "climate_without_party",
+      "label": "Climate assembly",
+      "attributes": [
+        "gender",
+        "age_group",
+        "area_type",
+        "ethnicity",
+        "disability_status",
+        "education_level",
+        "region",
+        "climate_concern"
+      ],
+      "rows": 5755,
+      "respondents": 1151,
+      "fixed_parameters": 224,
+      "random_slope_count": 3,
+      "population_covariance_parameters": 6,
+      "reference_categories": {
+        "gender": "Female",
+        "age_group": "16-29",
+        "area_type": "Rural -  village, countryside, or sparsely populated area",
+        "ethnicity": "Asian",
+        "disability_status": "No",
+        "education_level": "A-levels or equivalent",
+        "region": "East Midlands",
+        "climate_concern": "Fairly Concerned"
+      }
+    },
+    "climate_with_party": {
+      "condition": "climate_with_party",
+      "label": "Climate assembly with party",
+      "attributes": [
+        "gender",
+        "age_group",
+        "area_type",
+        "ethnicity",
+        "disability_status",
+        "education_level",
+        "region",
+        "political_alignment",
+        "climate_concern"
+      ],
+      "rows": 5760,
+      "respondents": 576,
+      "fixed_parameters": 280,
+      "random_slope_count": 3,
+      "population_covariance_parameters": 6,
+      "reference_categories": {
+        "gender": "Female",
+        "age_group": "16-29",
+        "area_type": "Rural -  village, countryside, or sparsely populated area",
+        "ethnicity": "Asian",
+        "disability_status": "No",
+        "education_level": "A-levels or equivalent",
+        "region": "East Midlands",
+        "political_alignment": "Conservative",
+        "climate_concern": "Fairly Concerned"
+      }
+    }
+  }
+}

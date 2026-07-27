@@ -1,0 +1,126 @@
+{
+  "models": {
+    "category_metric": {
+      "design": "category_metric",
+      "nonnegative": false,
+      "description": "Additive category-specific symmetric mismatch costs",
+      "l1_ratio": 0.0
+    },
+    "nonnegative_category_metric": {
+      "design": "category_metric",
+      "nonnegative": true,
+      "description": "Nonnegative additive category-specific symmetric mismatch costs",
+      "l1_ratio": 0.0
+    },
+    "quadratic_profile_metric": {
+      "design": "quadratic_profile",
+      "nonnegative": false,
+      "description": "Full quadratic form over one-hot profile differences",
+      "l1_ratio": 0.0
+    },
+    "compact_category_cross_metric": {
+      "design": "compact_category_cross",
+      "nonnegative": false,
+      "description": "Category metric plus pairwise attribute interactions",
+      "l1_ratio": 0.0
+    },
+    "cubic_category_cross_metric": {
+      "design": "cubic_category_cross",
+      "nonnegative": false,
+      "description": "Category metric plus pairwise and three-way attribute interactions",
+      "l1_ratio": 0.0
+    },
+    "category_cross_metric": {
+      "design": "category_cross",
+      "nonnegative": false,
+      "description": "Signed category-specific cross-attribute distance",
+      "l1_ratio": 0.0
+    },
+    "nonnegative_category_cross_metric": {
+      "design": "category_cross",
+      "nonnegative": true,
+      "l1_ratio": 0.0,
+      "description": "Nonnegative category-specific cross-attribute distance"
+    },
+    "sparse_category_cross_metric": {
+      "design": "category_cross",
+      "nonnegative": false,
+      "l1_ratio": 1.0,
+      "description": "Sparse category-specific cross-attribute distance"
+    }
+  },
+  "formula": "score(a,b|p) = D(p,b) - D(p,a)",
+  "candidate_cost": "D(p,c) = w' phi(p,c)",
+  "regularization": "nested participant-held-out selection",
+  "regularization_candidates": [
+    0.0003,
+    0.001,
+    0.003,
+    0.01,
+    0.03
+  ],
+  "selection_metric": "inner validation comparison accuracy",
+  "outer_split_unit": "respondent",
+  "inner_split_unit": "respondent",
+  "test_fraction": 0.15,
+  "splits": 20,
+  "seed": 20260719,
+  "task_scope": "direct",
+  "scenarios": {
+    "general": {
+      "condition": "general_with_party",
+      "attributes": [
+        "gender",
+        "age_group",
+        "area_type",
+        "ethnicity",
+        "disability_status",
+        "education_level",
+        "region",
+        "political_alignment"
+      ],
+      "rows": 5755,
+      "respondents": 1151,
+      "design_dimensions": {
+        "category_metric": 142
+      }
+    },
+    "climate": {
+      "condition": "climate_without_party",
+      "attributes": [
+        "gender",
+        "age_group",
+        "area_type",
+        "ethnicity",
+        "disability_status",
+        "education_level",
+        "region",
+        "climate_concern"
+      ],
+      "rows": 5755,
+      "respondents": 1151,
+      "design_dimensions": {
+        "category_metric": 120
+      }
+    },
+    "climate_with_party": {
+      "condition": "climate_with_party",
+      "attributes": [
+        "gender",
+        "age_group",
+        "area_type",
+        "ethnicity",
+        "disability_status",
+        "education_level",
+        "region",
+        "political_alignment",
+        "climate_concern"
+      ],
+      "rows": 5760,
+      "respondents": 576,
+      "design_dimensions": {
+        "category_metric": 149
+      }
+    }
+  }
+}

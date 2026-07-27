@@ -1,0 +1,9 @@
+scenario,loss_function,regularization_strength,splits
+climate,hinge,0.0001,1
+climate,hinge,0.0003,3
+climate,squared_hinge,0.0001,1
+climate,squared_hinge,0.0003,2
+climate,squared_hinge,0.001,2
+climate,squared_hinge,0.003,2
+climate,squared_hinge,0.01,2
+climate,squared_hinge,0.03,7

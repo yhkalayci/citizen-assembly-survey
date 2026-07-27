@@ -1,0 +1,7 @@
+scenario,metric_regularization,skew_regularization,splits
+climate,0.001,0.001,1
+climate,0.001,0.003,1
+climate,0.003,0.009000000000000001,2
+climate,0.01,0.003,2
+climate,0.01,0.01,4
+climate,0.01,0.03,10

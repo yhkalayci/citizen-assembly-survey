@@ -1,0 +1,387 @@
+scenario,condition,attribute,category_1,category_2,mean_distance,sd_distance,splits
+climate,climate_without_party,age_group,16-29,30-44,0.6703680721999281,0.024048280606691244,20
+climate,climate_without_party,age_group,16-29,45-60,0.7826597191895459,0.02016514059242518,20
+climate,climate_without_party,age_group,16-29,60+,0.8248561577608996,0.030008356016570974,20
+climate,climate_without_party,age_group,30-44,45-60,0.5627155344995128,0.024333971378814222,20
+climate,climate_without_party,age_group,30-44,60+,0.8131211597324797,0.016443420949060348,20
+climate,climate_without_party,age_group,45-60,60+,0.6263461377694493,0.028827255842899305,20
+climate,climate_without_party,area_type,"Rural -  village, countryside, or sparsely populated area",Suburban - town or residential area near a city,0.49223264949997825,0.029508127562206183,20
+climate,climate_without_party,area_type,"Rural -  village, countryside, or sparsely populated area",Urban - city or dense metropolitan area,0.5315695469560665,0.042652428217633924,20
+climate,climate_without_party,area_type,Suburban - town or residential area near a city,Urban - city or dense metropolitan area,0.4794254286010794,0.0229681981652327,20
+climate,climate_without_party,climate_concern,Fairly Concerned,Not Very Concerned,1.1067590817631354,0.013279328695454473,20
+climate,climate_without_party,climate_concern,Fairly Concerned,Not at all,1.4136334064326639,0.012236242176337581,20
+climate,climate_without_party,climate_concern,Fairly Concerned,Very Concerned,0.752143230548005,0.021342153465898055,20
+climate,climate_without_party,climate_concern,Not Very Concerned,Not at all,0.8608709976431085,0.0344735546455025,20
+climate,climate_without_party,climate_concern,Not Very Concerned,Very Concerned,1.3350705700861192,0.014295636554803611,20
+climate,climate_without_party,climate_concern,Not at all,Very Concerned,1.7324069140341034,0.022096334756864608,20
+climate,climate_without_party,disability_status,No,Prefer not to say,0.32835833984011975,0.12484068796399478,20
+climate,climate_without_party,disability_status,No,Yes,0.2724882919926247,0.03790935515262459,20
+climate,climate_without_party,disability_status,Prefer not to say,Yes,0.6008402742433981,0.10832202316996684,20
+climate,climate_without_party,education_level,A-levels or equivalent,Apprenticeship qualification,0.3521161152626525,0.04249726006691752,20
+climate,climate_without_party,education_level,A-levels or equivalent,Bachelor's degree,0.41974729708403896,0.036173760190722035,20
+climate,climate_without_party,education_level,A-levels or equivalent,GCSEs or equivalent,0.3271720485954908,0.030857555150331367,20
+climate,climate_without_party,education_level,A-levels or equivalent,No qualifications,0.7489390141846682,0.04799472594257871,20
+climate,climate_without_party,education_level,A-levels or equivalent,Postgraduate degree,0.5732356089725502,0.020182369873830992,20
+climate,climate_without_party,education_level,Apprenticeship qualification,Bachelor's degree,0.7188462686146574,0.024801670071614008,20
+climate,climate_without_party,education_level,Apprenticeship qualification,GCSEs or equivalent,0.5363451872609671,0.057697074545264466,20
+climate,climate_without_party,education_level,Apprenticeship qualification,No qualifications,0.8838523255119151,0.06124711889856307,20
+climate,climate_without_party,education_level,Apprenticeship qualification,Postgraduate degree,0.7178586389749687,0.025296464229984886,20
+climate,climate_without_party,education_level,Bachelor's degree,GCSEs or equivalent,0.601416070440723,0.027449846991688336,20
+climate,climate_without_party,education_level,Bachelor's degree,No qualifications,0.8208265012954282,0.026636397384734008,20
+climate,climate_without_party,education_level,Bachelor's degree,Postgraduate degree,0.40265279618552274,0.048717342106532266,20
+climate,climate_without_party,education_level,GCSEs or equivalent,No qualifications,0.6143931094540458,0.060547009646791286,20
+climate,climate_without_party,education_level,GCSEs or equivalent,Postgraduate degree,0.8143431568188962,0.02480706386190373,20
+climate,climate_without_party,education_level,No qualifications,Postgraduate degree,0.9599051295982056,0.047792459349695775,20
+climate,climate_without_party,ethnicity,Asian,Black,0.7147785449493936,0.056447000486842064,20
+climate,climate_without_party,ethnicity,Asian,Mixed or Multiple Race,0.39909774383560837,0.04952593883563347,20
+climate,climate_without_party,ethnicity,Asian,Other,0.4694000611490804,0.05312933631343828,20
+climate,climate_without_party,ethnicity,Asian,White,0.6154828400734692,0.02331534908383022,20
+climate,climate_without_party,ethnicity,Black,Mixed or Multiple Race,0.334273353510417,0.07385264858265954,20
+climate,climate_without_party,ethnicity,Black,Other,0.7870301875128751,0.09005421326132948,20
+climate,climate_without_party,ethnicity,Black,White,0.5979634233256326,0.022450149955707436,20
+climate,climate_without_party,ethnicity,Mixed or Multiple Race,Other,0.5439293572035454,0.07830932353435291,20
+climate,climate_without_party,ethnicity,Mixed or Multiple Race,White,0.5075715352400215,0.0269487840219403,20
+climate,climate_without_party,ethnicity,Other,White,0.9861823512563586,0.06251548125240312,20
+climate,climate_without_party,gender,Female,Male,0.4868486124253567,0.025775679263522276,20
+climate,climate_without_party,gender,Female,Other,0.6120943001348503,0.02234352848726852,20
+climate,climate_without_party,gender,Male,Other,0.5525129027493645,0.029405408442035156,20
+climate,climate_without_party,region,East Midlands,East of England,0.4867559692186485,0.05082854601894039,20
+climate,climate_without_party,region,East Midlands,London,0.6885149165793607,0.03080757601539365,20
+climate,climate_without_party,region,East Midlands,North East,0.5339910542903652,0.03960566354551811,20
+climate,climate_without_party,region,East Midlands,North West,0.6131473298137919,0.04484756299466191,20
+climate,climate_without_party,region,East Midlands,Northern Ireland,0.5930597399270638,0.055114999230975896,20
+climate,climate_without_party,region,East Midlands,Scotland,0.6876418317249892,0.033981406570667116,20
+climate,climate_without_party,region,East Midlands,South East,0.5621024960171284,0.03659343582748753,20
+climate,climate_without_party,region,East Midlands,South West,0.4842551732619495,0.03576443655085868,20
+climate,climate_without_party,region,East Midlands,Wales,0.6078814638550679,0.03498230684914005,20
+climate,climate_without_party,region,East Midlands,West Midlands,0.5865653775914957,0.047818463000042846,20
+climate,climate_without_party,region,East Midlands,Yorkshire and the Humber,0.6581243488964682,0.03747760762278733,20
+climate,climate_without_party,region,East of England,London,0.9941752590403115,0.043815038227615954,20
+climate,climate_without_party,region,East of England,North East,0.6828013237275521,0.07110490170203794,20
+climate,climate_without_party,region,East of England,North West,0.5661095150932367,0.060724331344861805,20
+climate,climate_without_party,region,East of England,Northern Ireland,0.8035810004526578,0.044273299732767966,20
+climate,climate_without_party,region,East of England,Scotland,0.8600560837735257,0.04364803539243713,20
+climate,climate_without_party,region,East of England,South East,0.8029621324617073,0.02917389142228965,20
+climate,climate_without_party,region,East of England,South West,0.6663012163777117,0.06176908016895365,20
+climate,climate_without_party,region,East of England,Wales,0.49941021284116716,0.09660022114067002,20
+climate,climate_without_party,region,East of England,West Midlands,0.7549205574952625,0.061825058100051664,20
+climate,climate_without_party,region,East of England,Yorkshire and the Humber,0.7518021709478699,0.044921973713915146,20
+climate,climate_without_party,region,London,North East,0.7200463753141046,0.046263871750574795,20
+climate,climate_without_party,region,London,North West,0.883468720902316,0.04163310418457202,20
+climate,climate_without_party,region,London,Northern Ireland,0.961112316396525,0.030044634532741386,20
+climate,climate_without_party,region,London,Scotland,0.899360425123902,0.04677567623916817,20
+climate,climate_without_party,region,London,South East,0.6881190039904871,0.05549338414231254,20
+climate,climate_without_party,region,London,South West,0.829728367878045,0.038441460343424376,20
+climate,climate_without_party,region,London,Wales,0.9090860935496827,0.026597827892043707,20
+climate,climate_without_party,region,London,West Midlands,0.6379101865800942,0.0693216211480524,20
+climate,climate_without_party,region,London,Yorkshire and the Humber,0.886456790640508,0.04088978793002095,20
+climate,climate_without_party,region,North East,North West,0.6917132394248569,0.024201604375855997,20
+climate,climate_without_party,region,North East,Northern Ireland,0.7667444312257021,0.05753514116080129,20
+climate,climate_without_party,region,North East,Scotland,0.5624314633349916,0.10614790039772831,20
+climate,climate_without_party,region,North East,South East,0.7310164634478685,0.045228777971355244,20
+climate,climate_without_party,region,North East,South West,0.7337991385033922,0.06685469372693628,20
+climate,climate_without_party,region,North East,Wales,0.8031248682553391,0.06444924925272622,20
+climate,climate_without_party,region,North East,West Midlands,0.665782585109653,0.12100422086434065,20
+climate,climate_without_party,region,North East,Yorkshire and the Humber,0.4052684204892878,0.06384848957690507,20
+climate,climate_without_party,region,North West,Northern Ireland,0.7590704630700877,0.05679469563353386,20
+climate,climate_without_party,region,North West,Scotland,0.6453268078644692,0.0322654280079794,20
+climate,climate_without_party,region,North West,South East,0.8232644764614856,0.0477432107495828,20
+climate,climate_without_party,region,North West,South West,0.6584370117296918,0.054539719536020326,20
+climate,climate_without_party,region,North West,Wales,0.6427268832272119,0.05431779013372175,20
+climate,climate_without_party,region,North West,West Midlands,0.5164901863537511,0.06087171732682171,20
+climate,climate_without_party,region,North West,Yorkshire and the Humber,0.6815485602318202,0.057001462987299405,20
+climate,climate_without_party,region,Northern Ireland,Scotland,0.8712554534201342,0.032784081443336985,20
+climate,climate_without_party,region,Northern Ireland,South East,0.7553330489936354,0.09838235812692962,20
+climate,climate_without_party,region,Northern Ireland,South West,0.4997403617551172,0.09644284087004065,20
+climate,climate_without_party,region,Northern Ireland,Wales,0.989726537623197,0.0721373842932824,20
+climate,climate_without_party,region,Northern Ireland,West Midlands,0.8553073820544268,0.07227629906597982,20
+climate,climate_without_party,region,Northern Ireland,Yorkshire and the Humber,0.8298614854849908,0.09368536218521269,20
+climate,climate_without_party,region,Scotland,South East,0.9553932105867409,0.041873596301124597,20
+climate,climate_without_party,region,Scotland,South West,0.8707716677191832,0.07277174251285802,20
+climate,climate_without_party,region,Scotland,Wales,0.9424297696767786,0.054918781326400594,20
+climate,climate_without_party,region,Scotland,West Midlands,0.7122457246449494,0.0611641875335162,20
+climate,climate_without_party,region,Scotland,Yorkshire and the Humber,0.5320390201924405,0.10652911039803167,20
+climate,climate_without_party,region,South East,South West,0.6501532005934112,0.05723424310626343,20
+climate,climate_without_party,region,South East,Wales,0.8387214313021156,0.0449284253474107,20
+climate,climate_without_party,region,South East,West Midlands,0.7263244837477159,0.06441367788024382,20
+climate,climate_without_party,region,South East,Yorkshire and the Humber,0.7025992481586578,0.05487454235967271,20
+climate,climate_without_party,region,South West,Wales,0.6208631762141638,0.030909838537645725,20
+climate,climate_without_party,region,South West,West Midlands,0.8061748411283125,0.051801874606059214,20
+climate,climate_without_party,region,South West,Yorkshire and the Humber,0.8213149894409485,0.0522003425878895,20
+climate,climate_without_party,region,Wales,West Midlands,0.8363326325557775,0.0454672478846307,20
+climate,climate_without_party,region,Wales,Yorkshire and the Humber,0.9012701890695455,0.047030057183184794,20
+climate,climate_without_party,region,West Midlands,Yorkshire and the Humber,0.7022499716899209,0.08755918618497881,20
+climate_with_party,climate_with_party,age_group,16-29,30-44,0.4041440081983493,0.03368213847333261,20
+climate_with_party,climate_with_party,age_group,16-29,45-60,0.8088920399541767,0.021449405068983268,20
+climate_with_party,climate_with_party,age_group,16-29,60+,0.8560017362731605,0.017196785745195474,20
+climate_with_party,climate_with_party,age_group,30-44,45-60,0.4155943243497002,0.030688703817228487,20
+climate_with_party,climate_with_party,age_group,30-44,60+,0.6197286113807536,0.03368041626231594,20
+climate_with_party,climate_with_party,age_group,45-60,60+,0.5610590924015219,0.036554918082946385,20
+climate_with_party,climate_with_party,area_type,"Rural -  village, countryside, or sparsely populated area",Suburban - town or residential area near a city,0.2698012838111792,0.03476156582636149,20
+climate_with_party,climate_with_party,area_type,"Rural -  village, countryside, or sparsely populated area",Urban - city or dense metropolitan area,0.46342286674043864,0.03259178511836314,20
+climate_with_party,climate_with_party,area_type,Suburban - town or residential area near a city,Urban - city or dense metropolitan area,0.20455241656410497,0.03771841207891578,20
+climate_with_party,climate_with_party,climate_concern,Fairly Concerned,Not Very Concerned,0.9677427906770466,0.024302136264117098,20
+climate_with_party,climate_with_party,climate_concern,Fairly Concerned,Not at all,1.1329049870371273,0.032489752314481764,20
+climate_with_party,climate_with_party,climate_concern,Fairly Concerned,Very Concerned,0.6258411852396525,0.025020877998633066,20
+climate_with_party,climate_with_party,climate_concern,Not Very Concerned,Not at all,0.8445400357002528,0.04730739947628529,20
+climate_with_party,climate_with_party,climate_concern,Not Very Concerned,Very Concerned,1.2203594773609987,0.024230416298472283,20
+climate_with_party,climate_with_party,climate_concern,Not at all,Very Concerned,1.3422660477432067,0.047076042212101425,20
+climate_with_party,climate_with_party,disability_status,No,Prefer not to say,0.25950006213975396,0.08129184486653149,20
+climate_with_party,climate_with_party,disability_status,No,Yes,0.33486676833251827,0.03169522674664953,20
+climate_with_party,climate_with_party,disability_status,Prefer not to say,Yes,0.5772579645543906,0.11151765409654556,20
+climate_with_party,climate_with_party,education_level,A-levels or equivalent,Apprenticeship qualification,0.4929919707635874,0.06539585966481633,20
+climate_with_party,climate_with_party,education_level,A-levels or equivalent,Bachelor's degree,0.5695217678107276,0.03704028656191879,20
+climate_with_party,climate_with_party,education_level,A-levels or equivalent,GCSEs or equivalent,0.49803168505234935,0.055769339433304685,20
+climate_with_party,climate_with_party,education_level,A-levels or equivalent,No qualifications,0.7770438714646617,0.02961789123793121,20
+climate_with_party,climate_with_party,education_level,A-levels or equivalent,Postgraduate degree,0.4941143526613496,0.03760809088049392,20
+climate_with_party,climate_with_party,education_level,Apprenticeship qualification,Bachelor's degree,0.7145798533494034,0.02514048765246378,20
+climate_with_party,climate_with_party,education_level,Apprenticeship qualification,GCSEs or equivalent,0.5111104467178037,0.04953110647365117,20
+climate_with_party,climate_with_party,education_level,Apprenticeship qualification,No qualifications,1.0376993216814419,0.04766048200956441,20
+climate_with_party,climate_with_party,education_level,Apprenticeship qualification,Postgraduate degree,0.6801476423775525,0.03411236435150194,20
+climate_with_party,climate_with_party,education_level,Bachelor's degree,GCSEs or equivalent,0.7001145254603298,0.024144751143192873,20
+climate_with_party,climate_with_party,education_level,Bachelor's degree,No qualifications,0.7989147479302697,0.03603820176534242,20
+climate_with_party,climate_with_party,education_level,Bachelor's degree,Postgraduate degree,0.3106141437424485,0.052926315257509765,20
+climate_with_party,climate_with_party,education_level,GCSEs or equivalent,No qualifications,0.8060339894063635,0.03540836486687816,20
+climate_with_party,climate_with_party,education_level,GCSEs or equivalent,Postgraduate degree,0.560444532233801,0.04674122738162593,20
+climate_with_party,climate_with_party,education_level,No qualifications,Postgraduate degree,0.8923600827898754,0.04677806013875139,20
+climate_with_party,climate_with_party,ethnicity,Asian,Black,0.5360119755961252,0.05838774201474381,20
+climate_with_party,climate_with_party,ethnicity,Asian,Mixed or Multiple Race,0.39393308483878625,0.06963118069222456,20
+climate_with_party,climate_with_party,ethnicity,Asian,Other,0.3457001830045498,0.15006048987079865,20
+climate_with_party,climate_with_party,ethnicity,Asian,White,0.5461778838694761,0.030864457517074482,20
+climate_with_party,climate_with_party,ethnicity,Black,Mixed or Multiple Race,0.5183943933427859,0.07069606973179483,20
+climate_with_party,climate_with_party,ethnicity,Black,Other,0.5740235432722296,0.06307947516103157,20
+climate_with_party,climate_with_party,ethnicity,Black,White,0.5509708273780679,0.03638652580337372,20
+climate_with_party,climate_with_party,ethnicity,Mixed or Multiple Race,Other,0.5366525119626859,0.09437333320360677,20
+climate_with_party,climate_with_party,ethnicity,Mixed or Multiple Race,White,0.30799502563976966,0.04566440067948441,20
+climate_with_party,climate_with_party,ethnicity,Other,White,0.7691631287342574,0.10936366070563054,20
+climate_with_party,climate_with_party,gender,Female,Male,0.31788532960275717,0.03355774777103364,20
+climate_with_party,climate_with_party,gender,Female,Other,0.5232414525892984,0.03506635776205707,20
+climate_with_party,climate_with_party,gender,Male,Other,0.3998578334473517,0.05221475028999127,20
+climate_with_party,climate_with_party,political_alignment,Conservative,Green,1.0351154444764596,0.023641922457078947,20
+climate_with_party,climate_with_party,political_alignment,Conservative,Labour,0.9716900944070831,0.015004165081541534,20
+climate_with_party,climate_with_party,political_alignment,Conservative,Liberal Democrat,0.8025456467860547,0.02950052403325272,20
+climate_with_party,climate_with_party,political_alignment,Conservative,Other/ None of the above,0.5912172781260671,0.05148495290598854,20
+climate_with_party,climate_with_party,political_alignment,Conservative,Plaid Cymru,0.7322307453206207,0.07707672553226426,20
+climate_with_party,climate_with_party,political_alignment,Conservative,Reform,0.9526887646858194,0.02755332768720869,20
+climate_with_party,climate_with_party,political_alignment,Conservative,Scottish National Party,0.9055117118682506,0.037140281081734804,20
+climate_with_party,climate_with_party,political_alignment,Green,Labour,0.5657284361637551,0.026711668833386243,20
+climate_with_party,climate_with_party,political_alignment,Green,Liberal Democrat,0.8117735043625887,0.054398631033177255,20
+climate_with_party,climate_with_party,political_alignment,Green,Other/ None of the above,0.8095786559217295,0.06248517904892013,20
+climate_with_party,climate_with_party,political_alignment,Green,Plaid Cymru,0.9527036815657407,0.06948333865419806,20
+climate_with_party,climate_with_party,political_alignment,Green,Reform,1.2408015919984767,0.031986918739043226,20
+climate_with_party,climate_with_party,political_alignment,Green,Scottish National Party,0.8884753549007737,0.08106712569355529,20
+climate_with_party,climate_with_party,political_alignment,Labour,Liberal Democrat,0.7313779639423698,0.039982580089589284,20
+climate_with_party,climate_with_party,political_alignment,Labour,Other/ None of the above,0.746314377237881,0.030433719609381314,20
+climate_with_party,climate_with_party,political_alignment,Labour,Plaid Cymru,0.9978087784013514,0.054671988975416905,20
+climate_with_party,climate_with_party,political_alignment,Labour,Reform,1.3400749048779796,0.024003619720624182,20
+climate_with_party,climate_with_party,political_alignment,Labour,Scottish National Party,0.946801817964914,0.05441577718724434,20
+climate_with_party,climate_with_party,political_alignment,Liberal Democrat,Other/ None of the above,0.8594443137675173,0.03270304035974219,20
+climate_with_party,climate_with_party,political_alignment,Liberal Democrat,Plaid Cymru,1.077557828119946,0.060941783402660786,20
+climate_with_party,climate_with_party,political_alignment,Liberal Democrat,Reform,1.3429123505334872,0.04022248781700171,20
+climate_with_party,climate_with_party,political_alignment,Liberal Democrat,Scottish National Party,0.8793911227069284,0.04059193426305732,20
+climate_with_party,climate_with_party,political_alignment,Other/ None of the above,Plaid Cymru,0.8959407251301705,0.12575808578325978,20
+climate_with_party,climate_with_party,political_alignment,Other/ None of the above,Reform,1.033081865688495,0.03282230221959983,20
+climate_with_party,climate_with_party,political_alignment,Other/ None of the above,Scottish National Party,0.9507990595148291,0.07309807719949267,20
+climate_with_party,climate_with_party,political_alignment,Plaid Cymru,Reform,1.3626666858007503,0.07794604180653443,20
+climate_with_party,climate_with_party,political_alignment,Plaid Cymru,Scottish National Party,0.8620652624553893,0.07419506118648933,20
+climate_with_party,climate_with_party,political_alignment,Reform,Scottish National Party,1.2783023139967722,0.05335815414666093,20
+climate_with_party,climate_with_party,region,East Midlands,East of England,0.5882920064985517,0.039123634523281416,20
+climate_with_party,climate_with_party,region,East Midlands,London,0.5937873346326489,0.0407128254056079,20
+climate_with_party,climate_with_party,region,East Midlands,North East,0.4546927499000081,0.04774569971295071,20
+climate_with_party,climate_with_party,region,East Midlands,North West,0.5336670536363916,0.06658128555205833,20
+climate_with_party,climate_with_party,region,East Midlands,Northern Ireland,0.7187938480442845,0.03816963820584936,20
+climate_with_party,climate_with_party,region,East Midlands,Scotland,0.6048090361409392,0.03742250997027533,20
+climate_with_party,climate_with_party,region,East Midlands,South East,0.6053865416495722,0.04447970449848491,20
+climate_with_party,climate_with_party,region,East Midlands,South West,0.41595096753756683,0.045517707920273744,20
+climate_with_party,climate_with_party,region,East Midlands,Wales,0.3800344203405543,0.039753498765778404,20
+climate_with_party,climate_with_party,region,East Midlands,West Midlands,0.43353273941539616,0.04841010065354696,20
+climate_with_party,climate_with_party,region,East Midlands,Yorkshire and the Humber,0.5149746991889613,0.03406153036335422,20
+climate_with_party,climate_with_party,region,East of England,London,0.543703577864384,0.04411329675423241,20
+climate_with_party,climate_with_party,region,East of England,North East,0.7956471643025397,0.08992596984618925,20
+climate_with_party,climate_with_party,region,East of England,North West,0.6393057547970883,0.06617618012783703,20
+climate_with_party,climate_with_party,region,East of England,Northern Ireland,0.9954157515549399,0.051673259091874084,20
+climate_with_party,climate_with_party,region,East of England,Scotland,0.8987945438362092,0.05752911053854011,20
+climate_with_party,climate_with_party,region,East of England,South East,0.7467414527523895,0.0564411752571181,20
+climate_with_party,climate_with_party,region,East of England,South West,0.6211917725058786,0.062124106950312556,20
+climate_with_party,climate_with_party,region,East of England,Wales,0.5285778271950001,0.09652008292562035,20
+climate_with_party,climate_with_party,region,East of England,West Midlands,0.7189444375655605,0.049268382937376516,20
+climate_with_party,climate_with_party,region,East of England,Yorkshire and the Humber,0.6089794877766808,0.06544993317787541,20
+climate_with_party,climate_with_party,region,London,North East,0.8133661778603344,0.03808307694078952,20
+climate_with_party,climate_with_party,region,London,North West,0.7288298699641769,0.04775482500472346,20
+climate_with_party,climate_with_party,region,London,Northern Ireland,0.9123572268597833,0.037387787138426325,20
+climate_with_party,climate_with_party,region,London,Scotland,0.8960229579407448,0.042011424937381324,20
+climate_with_party,climate_with_party,region,London,South East,0.35700977581833393,0.04593723800149457,20
+climate_with_party,climate_with_party,region,London,South West,0.462479368829818,0.05814115559596093,20
+climate_with_party,climate_with_party,region,London,Wales,0.557524574911566,0.059774150086636293,20
+climate_with_party,climate_with_party,region,London,West Midlands,0.5533088338878467,0.04986085199837559,20
+climate_with_party,climate_with_party,region,London,Yorkshire and the Humber,0.7509675970576135,0.03749273126984259,20
+climate_with_party,climate_with_party,region,North East,North West,0.8547989184147156,0.0441372969894893,20
+climate_with_party,climate_with_party,region,North East,Northern Ireland,0.7275005108594688,0.051712235324241046,20
+climate_with_party,climate_with_party,region,North East,Scotland,0.6508003079876503,0.06904148639445178,20
+climate_with_party,climate_with_party,region,North East,South East,0.8102938620398479,0.036209548701173884,20
+climate_with_party,climate_with_party,region,North East,South West,0.5770088019276468,0.043297618797289245,20
+climate_with_party,climate_with_party,region,North East,Wales,0.5068532622966254,0.07653307446169554,20
+climate_with_party,climate_with_party,region,North East,West Midlands,0.655292334137863,0.03904024519274463,20
+climate_with_party,climate_with_party,region,North East,Yorkshire and the Humber,0.5047027541932915,0.10669840587526465,20
+climate_with_party,climate_with_party,region,North West,Northern Ireland,0.9639019603634497,0.05292454179832614,20
+climate_with_party,climate_with_party,region,North West,Scotland,0.7661306026329237,0.04788208845752284,20
+climate_with_party,climate_with_party,region,North West,South East,0.7868650299586111,0.042842910850288435,20
+climate_with_party,climate_with_party,region,North West,South West,0.7637944810561267,0.0320677772564827,20
+climate_with_party,climate_with_party,region,North West,Wales,0.6772864453465088,0.07758336958813056,20
+climate_with_party,climate_with_party,region,North West,West Midlands,0.5188669765157705,0.046555849853349686,20
+climate_with_party,climate_with_party,region,North West,Yorkshire and the Humber,0.7235629794746133,0.043820314183928746,20
+climate_with_party,climate_with_party,region,Northern Ireland,Scotland,0.7566416455090306,0.08242650964397366,20
+climate_with_party,climate_with_party,region,Northern Ireland,South East,0.7843073788104397,0.06612878047824138,20
+climate_with_party,climate_with_party,region,Northern Ireland,South West,0.6410827681256226,0.04459897619489759,20
+climate_with_party,climate_with_party,region,Northern Ireland,Wales,0.8006274861149008,0.05832598804175955,20
+climate_with_party,climate_with_party,region,Northern Ireland,West Midlands,0.6257704753162413,0.06780786512374078,20
+climate_with_party,climate_with_party,region,Northern Ireland,Yorkshire and the Humber,0.8552572722555309,0.08970929481814163,20
+climate_with_party,climate_with_party,region,Scotland,South East,0.7606160443018999,0.04816741706906793,20
+climate_with_party,climate_with_party,region,Scotland,South West,0.8050279766251232,0.04632655893040763,20
+climate_with_party,climate_with_party,region,Scotland,Wales,0.8490991307505599,0.06420884071321242,20
+climate_with_party,climate_with_party,region,Scotland,West Midlands,0.7508865260384279,0.07061984584906934,20
+climate_with_party,climate_with_party,region,Scotland,Yorkshire and the Humber,0.668654123350233,0.04954289674526896,20
+climate_with_party,climate_with_party,region,South East,South West,0.5374630645187383,0.048061368337478934,20
+climate_with_party,climate_with_party,region,South East,Wales,0.7239948687715771,0.062019791181387396,20
+climate_with_party,climate_with_party,region,South East,West Midlands,0.517713462597777,0.07362183336923066,20
+climate_with_party,climate_with_party,region,South East,Yorkshire and the Humber,0.8805414777538616,0.031662072357451686,20
+climate_with_party,climate_with_party,region,South West,Wales,0.35793296857169055,0.07128172866523629,20
+climate_with_party,climate_with_party,region,South West,West Midlands,0.5019684644475007,0.05962132178967595,20
+climate_with_party,climate_with_party,region,South West,Yorkshire and the Humber,0.5869736632333645,0.06456814398826234,20
+climate_with_party,climate_with_party,region,Wales,West Midlands,0.5397186085837811,0.04542633554974529,20
+climate_with_party,climate_with_party,region,Wales,Yorkshire and the Humber,0.4400114400729631,0.05808282887808176,20
+climate_with_party,climate_with_party,region,West Midlands,Yorkshire and the Humber,0.7374555442468413,0.03587924639325965,20
+general,general_with_party,age_group,16-29,30-44,0.6265261202884872,0.03637850857207076,20
+general,general_with_party,age_group,16-29,45-60,0.8785107964577838,0.02033292127131513,20
+general,general_with_party,age_group,16-29,60+,1.1206426506914817,0.014094135525856677,20
+general,general_with_party,age_group,30-44,45-60,0.5301495533820841,0.035041531244308956,20
+general,general_with_party,age_group,30-44,60+,0.870611928922977,0.024773801429628487,20
+general,general_with_party,age_group,45-60,60+,0.5055085844359001,0.025359802466899253,20
+general,general_with_party,area_type,"Rural -  village, countryside, or sparsely populated area",Suburban - town or residential area near a city,0.5285878363116058,0.02685921696081866,20
+general,general_with_party,area_type,"Rural -  village, countryside, or sparsely populated area",Urban - city or dense metropolitan area,0.6493637205138095,0.03393959054687786,20
+general,general_with_party,area_type,Suburban - town or residential area near a city,Urban - city or dense metropolitan area,0.23944276022222852,0.045843835056820714,20
+general,general_with_party,disability_status,No,Prefer not to say,0.09605439947283885,0.08122286697022664,20
+general,general_with_party,disability_status,No,Yes,0.4177518428206624,0.03130506668755365,20
+general,general_with_party,disability_status,Prefer not to say,Yes,0.4967500767874927,0.10264975376408936,20
+general,general_with_party,education_level,A-levels or equivalent,Apprenticeship qualification,0.6119907317515594,0.043165172936136885,20
+general,general_with_party,education_level,A-levels or equivalent,Bachelor's degree,0.5255500611905232,0.033847986234215414,20
+general,general_with_party,education_level,A-levels or equivalent,GCSEs or equivalent,0.5471384018905833,0.03704058177154803,20
+general,general_with_party,education_level,A-levels or equivalent,No qualifications,0.7923900958733832,0.03234749896236692,20
+general,general_with_party,education_level,A-levels or equivalent,Postgraduate degree,0.5225790597446525,0.03731430326895975,20
+general,general_with_party,education_level,Apprenticeship qualification,Bachelor's degree,0.7475255260206506,0.030060780089497478,20
+general,general_with_party,education_level,Apprenticeship qualification,GCSEs or equivalent,0.6839922427415459,0.0568252836192447,20
+general,general_with_party,education_level,Apprenticeship qualification,No qualifications,1.0510882393376046,0.04439837163846274,20
+general,general_with_party,education_level,Apprenticeship qualification,Postgraduate degree,0.8662546904417854,0.03650094078455801,20
+general,general_with_party,education_level,Bachelor's degree,GCSEs or equivalent,0.6288274952937829,0.030169534629417922,20
+general,general_with_party,education_level,Bachelor's degree,No qualifications,0.985345719053222,0.03522072298149937,20
+general,general_with_party,education_level,Bachelor's degree,Postgraduate degree,0.3444223694081491,0.0354532138842923,20
+general,general_with_party,education_level,GCSEs or equivalent,No qualifications,0.9700164950295915,0.045373408375256837,20
+general,general_with_party,education_level,GCSEs or equivalent,Postgraduate degree,0.83231898676984,0.032289783348275425,20
+general,general_with_party,education_level,No qualifications,Postgraduate degree,0.8691358828302507,0.024580340721548303,20
+general,general_with_party,ethnicity,Asian,Black,0.56687989913736,0.06949114939285837,20
+general,general_with_party,ethnicity,Asian,Mixed or Multiple Race,0.34745483307835073,0.07095720818858611,20
+general,general_with_party,ethnicity,Asian,Other,0.2796810301151246,0.07717564991474851,20
+general,general_with_party,ethnicity,Asian,White,0.7124430734162023,0.026796698247093968,20
+general,general_with_party,ethnicity,Black,Mixed or Multiple Race,0.4356820048009872,0.07452510355024336,20
+general,general_with_party,ethnicity,Black,Other,0.7634668775715713,0.13776330664740907,20
+general,general_with_party,ethnicity,Black,White,0.6902914734824993,0.024420336379410337,20
+general,general_with_party,ethnicity,Mixed or Multiple Race,Other,0.5425687436718641,0.11126082003680546,20
+general,general_with_party,ethnicity,Mixed or Multiple Race,White,0.5186123762078598,0.029937124491651042,20
+general,general_with_party,ethnicity,Other,White,0.8309765120380485,0.07069347951936783,20
+general,general_with_party,gender,Female,Male,0.5472356456985096,0.018921747341243803,20
+general,general_with_party,gender,Female,Other,0.6681118684338357,0.02900599985683272,20
+general,general_with_party,gender,Male,Other,0.6017312928449923,0.029766004155803154,20
+general,general_with_party,political_alignment,Conservative,Green,1.1259924702209614,0.02611673469399681,20
+general,general_with_party,political_alignment,Conservative,Labour,1.1866605967432968,0.01815753260476032,20
+general,general_with_party,political_alignment,Conservative,Liberal Democrat,1.0204504217936505,0.03058169818267432,20
+general,general_with_party,political_alignment,Conservative,Other/ None of the above,0.792542418191488,0.061490134965114976,20
+general,general_with_party,political_alignment,Conservative,Plaid Cymru,0.9936205230145729,0.03477890820147957,20
+general,general_with_party,political_alignment,Conservative,Reform,0.9886598448907936,0.02967427369980273,20
+general,general_with_party,political_alignment,Conservative,Scottish National Party,1.1158257670565601,0.03691122709570533,20
+general,general_with_party,political_alignment,Green,Labour,0.8742099203788264,0.031031195871165467,20
+general,general_with_party,political_alignment,Green,Liberal Democrat,0.8856130967343996,0.03714532774028171,20
+general,general_with_party,political_alignment,Green,Other/ None of the above,0.7871456874296635,0.03643421216227342,20
+general,general_with_party,political_alignment,Green,Plaid Cymru,1.0683659773592349,0.02964370403187801,20
+general,general_with_party,political_alignment,Green,Reform,1.5783105596188085,0.030007495968973383,20
+general,general_with_party,political_alignment,Green,Scottish National Party,1.1818146405349288,0.055654527388262626,20
+general,general_with_party,political_alignment,Labour,Liberal Democrat,0.8270635467665883,0.029242956471604284,20
+general,general_with_party,political_alignment,Labour,Other/ None of the above,0.7821905512619116,0.06410693357301024,20
+general,general_with_party,political_alignment,Labour,Plaid Cymru,1.0030972412177317,0.03535784102644603,20
+general,general_with_party,political_alignment,Labour,Reform,1.5996707585989718,0.024057692528622512,20
+general,general_with_party,political_alignment,Labour,Scottish National Party,1.1994243087075545,0.027965128294005402,20
+general,general_with_party,political_alignment,Liberal Democrat,Other/ None of the above,0.7996950287686786,0.06594065720918071,20
+general,general_with_party,political_alignment,Liberal Democrat,Plaid Cymru,1.158172471357797,0.04438716760931313,20
+general,general_with_party,political_alignment,Liberal Democrat,Reform,1.3960129139604858,0.021037541567742804,20
+general,general_with_party,political_alignment,Liberal Democrat,Scottish National Party,1.0949145633165187,0.03831099176590467,20
+general,general_with_party,political_alignment,Other/ None of the above,Plaid Cymru,0.858757896865237,0.03517794964594402,20
+general,general_with_party,political_alignment,Other/ None of the above,Reform,0.9673743128095715,0.038142471681147774,20
+general,general_with_party,political_alignment,Other/ None of the above,Scottish National Party,0.8892661227082682,0.054170405689064595,20
+general,general_with_party,political_alignment,Plaid Cymru,Reform,1.4763295310229685,0.06845192198700736,20
+general,general_with_party,political_alignment,Plaid Cymru,Scottish National Party,1.2292253137811202,0.08590765407867892,20
+general,general_with_party,political_alignment,Reform,Scottish National Party,1.4923497593488393,0.02840196102949496,20
+general,general_with_party,region,East Midlands,East of England,0.26638990264679874,0.04884594778201593,20
+general,general_with_party,region,East Midlands,London,0.6859503514775178,0.03413618769467669,20
+general,general_with_party,region,East Midlands,North East,0.6471919974515002,0.043316852903574954,20
+general,general_with_party,region,East Midlands,North West,0.6609097394950743,0.038820789531102164,20
+general,general_with_party,region,East Midlands,Northern Ireland,0.8258717346689716,0.03432347262496567,20
+general,general_with_party,region,East Midlands,Scotland,0.6986465190835363,0.039798501026413545,20
+general,general_with_party,region,East Midlands,South East,0.4249049110188884,0.0346821149292305,20
+general,general_with_party,region,East Midlands,South West,0.7671791367638803,0.030763983619181465,20
+general,general_with_party,region,East Midlands,Wales,0.6256298240306654,0.036934736532612186,20
+general,general_with_party,region,East Midlands,West Midlands,0.6417860156775275,0.045825602747979435,20
+general,general_with_party,region,East Midlands,Yorkshire and the Humber,0.6027383916117967,0.04830450519575362,20
+general,general_with_party,region,East of England,London,0.7346908020780205,0.058382681047584414,20
+general,general_with_party,region,East of England,North East,0.7702123073479815,0.04634133154387876,20
+general,general_with_party,region,East of England,North West,0.7722376651273423,0.04688996395574375,20
+general,general_with_party,region,East of England,Northern Ireland,0.928799711449875,0.06960031136698364,20
+general,general_with_party,region,East of England,Scotland,0.7497646916535731,0.06041094423712688,20
+general,general_with_party,region,East of England,South East,0.5283477375789902,0.04730236916558519,20
+general,general_with_party,region,East of England,South West,0.815437735675738,0.04438955140259421,20
+general,general_with_party,region,East of England,Wales,0.7189113985662289,0.06360722784134239,20
+general,general_with_party,region,East of England,West Midlands,0.7956173515371845,0.049706478742882136,20
+general,general_with_party,region,East of England,Yorkshire and the Humber,0.7527969057537212,0.04260433370970117,20
+general,general_with_party,region,London,North East,0.8543483089116553,0.047505604886246625,20
+general,general_with_party,region,London,North West,0.7926845143772179,0.06545113629353068,20
+general,general_with_party,region,London,Northern Ireland,0.955526257601575,0.03921921638312289,20
+general,general_with_party,region,London,Scotland,0.8025289248187957,0.05385231010955782,20
+general,general_with_party,region,London,South East,0.548854701277864,0.05510836616476177,20
+general,general_with_party,region,London,South West,0.7908707964859427,0.06706399710761098,20
+general,general_with_party,region,London,Wales,0.7521205674332949,0.07239594401442799,20
+general,general_with_party,region,London,West Midlands,0.7599433541805232,0.07730884799702531,20
+general,general_with_party,region,London,Yorkshire and the Humber,0.6956640430598812,0.05506040559233582,20
+general,general_with_party,region,North East,North West,0.7072268889744416,0.05843473825899697,20
+general,general_with_party,region,North East,Northern Ireland,0.6489964629536293,0.05662720057713353,20
+general,general_with_party,region,North East,Scotland,0.5648106017235893,0.03879735208869848,20
+general,general_with_party,region,North East,South East,0.8273788776272539,0.039601667207008896,20
+general,general_with_party,region,North East,South West,1.0618337247904592,0.05326822230926333,20
+general,general_with_party,region,North East,Wales,0.9080539276577057,0.06518864541071942,20
+general,general_with_party,region,North East,West Midlands,0.8313801058582623,0.031524930115971087,20
+general,general_with_party,region,North East,Yorkshire and the Humber,0.7226977872369708,0.06919912402382462,20
+general,general_with_party,region,North West,Northern Ireland,0.8946842923565826,0.04418966033724386,20
+general,general_with_party,region,North West,Scotland,0.6153762299386825,0.08267778646826868,20
+general,general_with_party,region,North West,South East,0.8137462238820797,0.04437909200494371,20
+general,general_with_party,region,North West,South West,0.9553284309590069,0.04332245352139158,20
+general,general_with_party,region,North West,Wales,0.7347093342324111,0.08819177414020007,20
+general,general_with_party,region,North West,West Midlands,0.8714545297076224,0.048271702950782695,20
+general,general_with_party,region,North West,Yorkshire and the Humber,0.6129015417852484,0.08165689324864386,20
+general,general_with_party,region,Northern Ireland,Scotland,0.8030880259092543,0.09932862606986322,20
+general,general_with_party,region,Northern Ireland,South East,0.8656062942076316,0.056206213554065076,20
+general,general_with_party,region,Northern Ireland,South West,0.9210898472129825,0.03704645137152506,20
+general,general_with_party,region,Northern Ireland,Wales,1.05781987189263,0.05927526181033439,20
+general,general_with_party,region,Northern Ireland,West Midlands,1.101597790223119,0.033135390643782285,20
+general,general_with_party,region,Northern Ireland,Yorkshire and the Humber,1.018252920148443,0.060249914591061625,20
+general,general_with_party,region,Scotland,South East,0.813007766732772,0.05157089743825299,20
+general,general_with_party,region,Scotland,South West,0.8697689990045114,0.051530455704613815,20
+general,general_with_party,region,Scotland,Wales,0.8077057939346768,0.06592233301399339,20
+general,general_with_party,region,Scotland,West Midlands,0.8198684463045461,0.05786916435732881,20
+general,general_with_party,region,Scotland,Yorkshire and the Humber,0.8754085141188377,0.05892827869195999,20
+general,general_with_party,region,South East,South West,0.6629068052379249,0.04991593371290573,20
+general,general_with_party,region,South East,Wales,0.7092017568680904,0.07018510980300238,20
+general,general_with_party,region,South East,West Midlands,0.5474929038088642,0.0511032396525703,20
+general,general_with_party,region,South East,Yorkshire and the Humber,0.6581515993883003,0.06668344718433444,20
+general,general_with_party,region,South West,Wales,0.6365102441460753,0.05994554022113039,20
+general,general_with_party,region,South West,West Midlands,0.8942282092272265,0.04390706396946003,20
+general,general_with_party,region,South West,Yorkshire and the Humber,1.0339257170755742,0.04000711208103731,20
+general,general_with_party,region,Wales,West Midlands,0.7688404019541292,0.06270855454392668,20
+general,general_with_party,region,Wales,Yorkshire and the Humber,0.6818195642747922,0.06783877356763607,20
+general,general_with_party,region,West Midlands,Yorkshire and the Humber,0.7060683262165992,0.08589895475766933,20

@@ -1,0 +1,82 @@
+{
+  "models": [
+    "weighted_l1",
+    "category_metric",
+    "sparse_cross_metric",
+    "party_protected_l1",
+    "climate_protected_l1",
+    "attribute_match_count",
+    "party_match_else_random",
+    "climate_match_else_random",
+    "amce_matching_tree",
+    "regular_bt",
+    "conditional_bt"
+  ],
+  "scenarios": [
+    "general",
+    "climate",
+    "climate_with_party"
+  ],
+  "models_by_scenario": {
+    "general": [
+      "weighted_l1",
+      "category_metric",
+      "sparse_cross_metric",
+      "party_protected_l1",
+      "attribute_match_count",
+      "party_match_else_random",
+      "amce_matching_tree",
+      "regular_bt",
+      "conditional_bt"
+    ],
+    "climate": [
+      "weighted_l1",
+      "category_metric",
+      "sparse_cross_metric",
+      "climate_protected_l1",
+      "attribute_match_count",
+      "climate_match_else_random",
+      "amce_matching_tree",
+      "regular_bt",
+      "conditional_bt"
+    ],
+    "climate_with_party": [
+      "weighted_l1",
+      "category_metric",
+      "sparse_cross_metric",
+      "party_protected_l1",
+      "attribute_match_count",
+      "party_match_else_random",
+      "climate_match_else_random",
+      "amce_matching_tree",
+      "regular_bt",
+      "conditional_bt"
+    ]
+  },
+  "splits": 20,
+  "test_fraction": 0.15,
+  "split_unit": "respondent",
+  "participant_disjointness_audit": {
+    "scenario_splits_checked": 60,
+    "overlapping_splits": 0
+  },
+  "task_scope": "direct",
+  "seed": 20260719,
+  "excluded_from_primary_comparison": [
+    "ideal_point_k2_through_k10",
+    "mixed_logit",
+    "conditional_bt_full",
+    "conditional_bt_full_tuned"
+  ],
+  "summary": "bradley_terry/predictive_models.csv",
+  "split_metrics": "bradley_terry/predictive_model_split_metrics.csv",
+  "ideal_point_dimension_search": "bradley_terry/ideal_point/dimension_search.csv",
+  "participant_consistency": {
+    "models": [
+      "weighted_l1",
+      "conditional_bt"
+    ],
+    "summary": "bradley_terry/participant_consistency/results/summary.csv",
+    "strict_tie_rule": "Exact score ties count as inconsistent, matching the supplementary definition"
+  }
+}

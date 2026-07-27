@@ -1,0 +1,65 @@
+{
+  "models": {
+    "party_match_else_random": "political_alignment",
+    "climate_match_else_random": "climate_concern"
+  },
+  "decision_rule": "choose unique focal-attribute participant match; otherwise 50/50",
+  "random_evaluation": "expected random accuracy represented by symmetric ties and half credit, avoiding Monte Carlo noise",
+  "split_unit": "respondent",
+  "test_fraction": 0.15,
+  "splits": 20,
+  "seed": 20260719,
+  "task_scope": "direct",
+  "comparisons_path": "/Users/yhkalayci/Desktop/hkn/citizens_assemblies/analysis/data/comparisons.csv",
+  "scenarios": {
+    "general": {
+      "condition": "general_with_party",
+      "label": "General assembly",
+      "attributes": [
+        "gender",
+        "age_group",
+        "area_type",
+        "ethnicity",
+        "disability_status",
+        "education_level",
+        "region",
+        "political_alignment"
+      ],
+      "rows": 5755,
+      "respondents": 1151
+    },
+    "climate": {
+      "condition": "climate_without_party",
+      "label": "Climate assembly",
+      "attributes": [
+        "gender",
+        "age_group",
+        "area_type",
+        "ethnicity",
+        "disability_status",
+        "education_level",
+        "region",
+        "climate_concern"
+      ],
+      "rows": 5755,
+      "respondents": 1151
+    },
+    "climate_with_party": {
+      "condition": "climate_with_party",
+      "label": "Climate assembly with party",
+      "attributes": [
+        "gender",
+        "age_group",
+        "area_type",
+        "ethnicity",
+        "disability_status",
+        "education_level",
+        "region",
+        "political_alignment",
+        "climate_concern"
+      ],
+      "rows": 5760,
+      "respondents": 576
+    }
+  }
+}

@@ -1,0 +1,2 @@
+scenario,tuned_mean_accuracy,conditional_bt_mean_accuracy,competitor,splits,mean_difference,corrected_standard_error,ci_low,ci_high,two_sided_p_value,wins,ties,losses
+climate,0.7657514450867052,0.7765606936416185,conditional_bt,20,-0.010809248554913258,0.004133536431834377,-0.01946083973651551,-0.0021576573733110074,0.017030365884616972,2,1,17

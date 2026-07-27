@@ -1,0 +1,8 @@
+scenario,loss_function,regularization_strength,splits
+general,hinge,0.0001,2
+general,hinge,0.0003,2
+general,squared_hinge,0.0001,1
+general,squared_hinge,0.0003,4
+general,squared_hinge,0.001,3
+general,squared_hinge,0.003,6
+general,squared_hinge,0.01,2

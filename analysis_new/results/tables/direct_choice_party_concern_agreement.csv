@@ -1,0 +1,10 @@
+model,party_concern_relation,accuracy,respondents,rows
+equal_matching,agree,0.7314742589703588,445,2564
+equal_matching,conflict,0.5703095147115017,450,2617
+equal_matching,one_or_both_tied,0.628504867293452,554,12019
+value_specific_additive,agree,0.8042121684867395,445,2564
+value_specific_additive,conflict,0.6045089797478028,450,2617
+value_specific_additive,one_or_both_tied,0.698394209168816,554,12019
+weighted_distance,agree,0.8081123244929798,445,2564
+weighted_distance,conflict,0.592281238058846,450,2617
+weighted_distance,one_or_both_tied,0.6802146601214744,554,12019

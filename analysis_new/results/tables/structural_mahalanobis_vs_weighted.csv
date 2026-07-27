@@ -1,0 +1,4 @@
+condition,contrast,mean_difference,sd_difference,paired_t_statistic,two_sided_p_value,splits
+general_with_party,mahalanobis_minus_weighted,-0.00234682080924859,0.0018516494254161978,-5.668082508989403,1.8288307082797306e-05,20
+climate_without_party,mahalanobis_minus_weighted,-0.005294797687861247,0.0018342830895161453,-12.9091606686398,7.474866764186633e-11,20
+climate_with_party,mahalanobis_minus_weighted,0.003023255813953496,0.0032321222287385203,4.1831372918158145,0.0005043517091759716,20
