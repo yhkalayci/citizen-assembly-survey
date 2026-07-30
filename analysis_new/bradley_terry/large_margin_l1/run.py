@@ -1,4 +1,4 @@
-"""Evaluate the backup large-margin weighted-L1 metric on shared splits."""
+"""Evaluate a large-margin weighted-Lp metric on shared respondent splits."""
 
 from __future__ import annotations
 
@@ -36,12 +36,17 @@ DEFAULT_REGULARIZATION = 0.01
 DEFAULT_MARGIN = 1.0
 
 
-def _write_results(summary: pd.DataFrame, path: Path) -> None:
+def _write_results(
+    summary: pd.DataFrame,
+    path: Path,
+    distance_power: int = 1,
+) -> None:
+    metric_label = f"L{distance_power}"
     lines = [
-        "# Large-margin weighted-L1 metric",
+        f"# Large-margin weighted-{metric_label} metric",
         "",
         (
-            "This is the backup manuscript's order-aware nonnegative weighted-L1 "
+            f"This is the backup manuscript's order-aware nonnegative weighted-{metric_label} "
             "metric, fitted with margin-one hinge loss and alpha=0.01 L2 "
             "regularization."
         ),
@@ -80,10 +85,16 @@ def run_experiment(
     regularization_strength: float = DEFAULT_REGULARIZATION,
     margin: float = DEFAULT_MARGIN,
     max_iter: int = 3000,
+    distance_power: int = 1,
+    model_name: str = "large_margin_l1",
+    design_builder=build_l1_design,
+    model_fitter=fit_large_margin_l1,
 ) -> dict:
     """Fit and evaluate all requested participant-held-out scenarios."""
     if split_count <= 0:
         raise ValueError("split_count must be positive")
+    if distance_power not in (1, 2):
+        raise ValueError("distance_power must be 1 or 2")
     unknown = [scenario for scenario in scenarios if scenario not in SCENARIOS]
     if unknown:
         raise ValueError(f"Unknown scenarios: {unknown}")
@@ -94,7 +105,7 @@ def run_experiment(
     for scenario in scenarios:
         data = load_scenario(comparisons_path, scenario, task_scope="direct")
         participant, candidate_1, candidate_2, outcomes = data.profiles()
-        design = build_l1_design(
+        design = design_builder(
             participant,
             candidate_1,
             candidate_2,
@@ -114,7 +125,7 @@ def run_experiment(
                 test_fraction=test_fraction,
                 seed=split_seed,
             )
-            predictor = fit_large_margin_l1(
+            predictor = model_fitter(
                 design,
                 outcomes,
                 training_mask=train_mask,
@@ -158,7 +169,7 @@ def run_experiment(
 
             split_rows.append(
                 {
-                    "model": "large_margin_l1",
+                    "model": model_name,
                     "model_family": "large_margin_metric",
                     "scenario": scenario,
                     "condition": data.condition,
@@ -167,7 +178,9 @@ def run_experiment(
                     "seed": split_seed,
                     "task_scope": "direct",
                     "split_unit": "respondent",
-                    "interaction_mode": "order_aware_weighted_l1_hinge",
+                    "interaction_mode": (
+                        f"order_aware_weighted_l{distance_power}_hinge"
+                    ),
                     "attributes": "|".join(data.attributes),
                     "attribute_count": len(data.attributes),
                     "encoded_profile_features": len(data.attributes),
@@ -197,7 +210,7 @@ def run_experiment(
             for attribute, weight in zip(data.attributes, predictor.weights):
                 weight_rows.append(
                     {
-                        "model": "large_margin_l1",
+                        "model": model_name,
                         "scenario": scenario,
                         "condition": data.condition,
                         "split": split,
@@ -227,11 +240,21 @@ def run_experiment(
     weights.to_csv(destination / "weights.csv", index=False)
     summary.to_csv(destination / "summary.csv", index=False)
     metadata = {
-        "model": "large-margin nonnegative weighted-L1 metric",
+        "model": (
+            f"large-margin nonnegative weighted-L{distance_power} metric"
+        ),
         "source_specification": "aaai_backup/sections/structural-analysis.tex",
+        "distance_power": distance_power,
         "distance": (
-            "normalized ordinal gap for age, education, and climate concern; "
-            "zero-one mismatch otherwise"
+            (
+                "normalized ordinal gap for age, education, and climate concern; "
+                "zero-one mismatch otherwise"
+            )
+            if distance_power == 1
+            else (
+                "squared normalized ordinal gap for age, education, and climate "
+                "concern; squared zero-one mismatch otherwise (unchanged)"
+            )
         ),
         "score": "D(p,c2)-D(p,c1)",
         "objective": (
@@ -261,7 +284,11 @@ def run_experiment(
     (destination / "metadata.json").write_text(
         json.dumps(metadata, indent=2) + "\n"
     )
-    _write_results(summary, destination / "RESULTS.md")
+    _write_results(
+        summary,
+        destination / "RESULTS.md",
+        distance_power=distance_power,
+    )
     return {
         "output_dir": str(destination.resolve()),
         "split_rows": len(split_metrics),

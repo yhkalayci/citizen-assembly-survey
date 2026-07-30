@@ -16,7 +16,9 @@ from matplotlib.patches import Patch
 
 HERE = Path(__file__).resolve().parent
 SUMMARY_PATH = HERE / "predictive_models.csv"
+L2_SUMMARY_PATH = HERE / "large_margin_l2" / "results" / "summary.csv"
 FIGURE_DIR = HERE.parents[1] / "aaai" / "figures"
+ANALYSIS_FIGURE_DIR = HERE / "plots"
 
 MODEL_ORDER = (
     "attribute_match_count",
@@ -31,6 +33,7 @@ MODEL_LABELS = {
     "party_match_else_random": "Party\ncue",
     "amce_matching_tree": "AMCE\ntree",
     "weighted_l1": "Weighted\nL1",
+    "weighted_l2": "Weighted\nL2",
     "conditional_bt": "Conditional\nBT",
 }
 MODEL_COLORS = {
@@ -39,6 +42,7 @@ MODEL_COLORS = {
     "party_match_else_random": "#6B7280",
     "amce_matching_tree": "#4E79A7",
     "weighted_l1": "#0F766E",
+    "weighted_l2": "#14B8A6",
     "conditional_bt": "#C2413B",
 }
 
@@ -67,6 +71,7 @@ def _scenario_results(
         cue_model,
         "amce_matching_tree",
         "weighted_l1",
+        "weighted_l2",
         "conditional_bt",
     )
     task = summary[
@@ -77,6 +82,24 @@ def _scenario_results(
     if missing:
         raise ValueError(f"Missing {scenario} results: {sorted(missing)}")
     return task.loc[list(model_order)], model_order
+
+
+def _load_figure_summary(
+    summary_path: str | Path = SUMMARY_PATH,
+    l2_summary_path: str | Path = L2_SUMMARY_PATH,
+) -> pd.DataFrame:
+    """Combine the primary registry with standalone weighted-L2 results."""
+    summary = pd.read_csv(summary_path)
+    weighted_l2 = pd.read_csv(l2_summary_path).copy()
+    weighted_l2["model"] = "weighted_l2"
+    combined = pd.concat([summary, weighted_l2], ignore_index=True, sort=False)
+    duplicates = combined.duplicated(["scenario", "model"], keep=False)
+    if duplicates.any():
+        repeated = combined.loc[duplicates, ["scenario", "model"]]
+        raise ValueError(
+            f"Duplicate figure results: {repeated.to_dict('records')}"
+        )
+    return combined
 
 
 def _style_paired_axis(
@@ -162,7 +185,7 @@ def _style_paired_axis(
 
 
 def main() -> None:
-    summary = pd.read_csv(SUMMARY_PATH)
+    summary = _load_figure_summary()
     plt.rcParams.update(
         {
             "font.size": 8,
@@ -171,12 +194,13 @@ def main() -> None:
             "ytick.labelsize": 7.5,
         }
     )
-    FIGURE_DIR.mkdir(parents=True, exist_ok=True)
+    for destination in (FIGURE_DIR, ANALYSIS_FIGURE_DIR):
+        destination.mkdir(parents=True, exist_ok=True)
 
     appendix_figure, axes = plt.subplots(
         1,
         len(APPENDIX_SCENARIOS),
-        figsize=(10.3, 3.0),
+        figsize=(11.4, 3.1),
         sharey=True,
     )
     for axis, (scenario, title, cue_model) in zip(
@@ -202,12 +226,13 @@ def main() -> None:
         ncol=2,
     )
     appendix_figure.tight_layout(rect=(0, 0, 1, 0.91))
-    for extension in ("png", "pdf"):
-        appendix_figure.savefig(
-            FIGURE_DIR / f"appendix_predictive_train_test.{extension}",
-            dpi=300,
-            bbox_inches="tight",
-        )
+    for destination in (FIGURE_DIR, ANALYSIS_FIGURE_DIR):
+        for extension in ("png", "pdf"):
+            appendix_figure.savefig(
+                destination / f"appendix_predictive_train_test.{extension}",
+                dpi=300,
+                bbox_inches="tight",
+            )
     plt.close(appendix_figure)
 
 
