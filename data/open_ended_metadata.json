@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "survey": "Survey 2",
+  "retained_respondents": 576,
+  "wave_sizes": [
+    288,
+    288
+  ],
+  "nonempty_responses": 261,
+  "blank_responses": 315,
+  "question_wording": [
+    "Are there any other attributes that would help measure how well someone represents you in a citizens' assembly, either on climate change or in general? Please share any suggestions.",
+    "Are there any other attributes not covered above that would help measure how well someone represents you in a citizens' assembly, either on climate change or in general? Please share any suggestions."
+  ],
+  "coding": "Reviewed multi-label coding; pipe-separated labels; counts are respondent-level mentions.",
+  "deidentification": "Browser and Prolific identifiers, timestamps, source row indices, and linkage keys are omitted.",
+  "sha256": "53ae1f7d0a32d2ee90e316d32a24db8b27866d610d68b5ec5ca965bd5dba7cf3"
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "release": "deidentified analysis inputs",
+  "deidentification": {
+    "respondent_key": "Stable respondent_NNNN pseudonyms preserve only within-study task linkage.",
+    "removed": [
+      "Prolific identifiers",
+      "browser identifiers",
+      "timestamps",
+      "contact information",
+      "raw platform metadata"
+    ]
+  },
+  "files": {
+    "participants.csv": {
+      "rows": 2878,
+      "sha256": "745244a07d34cfdcda240d32f85b96812c73606e2d44c5ccd6f1edadde0455f8"
+    },
+    "comparisons.csv": {
+      "rows": 63310,
+      "sha256": "5efe18fdb8aca7fbd5d8e1125a759bfa700304c38649f34464005d0b7ee303f0"
+    },
+    "open_ended_responses.csv": {
+      "rows": 261,
+      "sha256": "53ae1f7d0a32d2ee90e316d32a24db8b27866d610d68b5ec5ca965bd5dba7cf3"
+    }
+  },
+  "metadata_files": {
+    "open_ended_metadata.json": {
+      "sha256": "7b8127691d1bb1e51881dbdd2d8add7b909468c49117808c691e7287f6913036"
+    }
+  },
+  "screening_audit": {
+    "survey_1_raw": 1228,
+    "survey_1_eligible_before_duration_screen": 1199,
+    "survey_1_removed_by_duration_screen": 48,
+    "survey_1_included": 1151,
+    "survey_2_raw": 609,
+    "survey_2_eligible_before_duration_screen": 602,
+    "survey_2_removed_by_duration_screen": 26,
+    "survey_2_included": 576,
+    "duration_rule": "Linear 2nd--98th percentile screen within each survey."
+  },
+  "conditions": {
+    "general_with_party": {
+      "respondents": 1151,
+      "direct_choices": 5755,
+      "ranking_pairs": 23020
+    },
+    "climate_without_party": {
+      "respondents": 1151,
+      "direct_choices": 5755,
+      "ranking_pairs": 23020
+    },
+    "climate_with_party": {
+      "respondents": 576,
+      "direct_choices": 5760,
+      "ranking_pairs": 0
+    }
+  }
+}

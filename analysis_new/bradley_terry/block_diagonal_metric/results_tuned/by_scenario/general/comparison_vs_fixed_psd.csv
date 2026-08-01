@@ -1,2 +1,0 @@
-scenario,tuned_mean_accuracy,fixed_psd_mean_accuracy,competitor,splits,mean_difference,corrected_standard_error,ci_low,ci_high,two_sided_p_value,wins,ties,losses
-general,0.7499421965317918,0.7460693641618497,fixed_psd,20,0.003872832369942225,0.0027203778392033994,-0.0018209838845896636,0.009566648624474114,0.17076662334714973,15,0,5

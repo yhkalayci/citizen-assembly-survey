@@ -1,2 +1,0 @@
-scenario,tuned_mean_accuracy,pure_tuned_psd_mean_accuracy,competitor,splits,mean_difference,corrected_standard_error,ci_low,ci_high,two_sided_p_value,wins,ties,losses
-climate,0.7781791907514451,0.7657514450867052,pure_tuned_psd,20,0.012427745664739831,0.003692210474563214,0.0046998603275408765,0.020155631001938786,0.00324494200306318,18,1,1

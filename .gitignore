@@ -1,9 +1,15 @@
+# Operating-system and local build metadata
+.DS_Store
+.vite/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
 *$py.class
 .claude/
 *.md
+!README.md
+!**/README.md
 
 # C extensions
 *.so
@@ -142,11 +148,15 @@ celerybeat.pid
 .env
 .envrc
 .venv
+scripts/.venv/
 env/
 venv/
 ENV/
 env.bak/
 venv.bak/
+
+# Analysis outputs are deterministic and intentionally source-only in git.
+generated/
 
 # Spyder project settings
 .spyderproject
