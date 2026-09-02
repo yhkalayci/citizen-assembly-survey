@@ -12,6 +12,7 @@ scripts/
 ├── requirements-lock.txt
 ├── ca_analysis/
 │   ├── validation.py             input and pseudonym audit
+│   ├── duration_filtering.py      audited inclusive 2nd--98th percentile rule
 │   ├── descriptives.py           sample composition
 │   ├── open_ended.py             released coding aggregation
 │   ├── amce.py                    primary mismatch AMCEs

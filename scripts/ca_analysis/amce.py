@@ -198,11 +198,6 @@ def _correlation_diagnostics(candidate_df: pd.DataFrame, condition: str) -> pd.D
 
 def plot_amce(results: pd.DataFrame) -> None:
     conditions = list(CONDITIONS)
-    displayed_respondents = {
-        "general_with_party": 1160,
-        "climate_without_party": 1160,
-        "climate_with_party": 602,
-    }
     fig, axes = plt.subplots(1, len(conditions), figsize=(16, 4.4), sharex=True)
     for ax, condition in zip(axes, conditions):
         part = results[results["condition"] == condition].sort_values("estimate")
@@ -216,7 +211,13 @@ def plot_amce(results: pd.DataFrame) -> None:
         ax.axvline(0, color="#555555", linewidth=1.4)
         labels = [attribute.replace("_", " ") for attribute in part["attribute"]]
         ax.set_yticks(y, labels, fontsize=12)
-        respondents = displayed_respondents[condition]
+        respondent_counts = part["condition_respondents"].unique()
+        if len(respondent_counts) != 1:
+            raise RuntimeError(
+                f"Inconsistent respondent counts in AMCE results for {condition}: "
+                f"{respondent_counts.tolist()}"
+            )
+        respondents = int(respondent_counts[0])
         ax.set_title(
             f"{CONDITIONS[condition]['label']}\n"
             f"N={respondents:,}",

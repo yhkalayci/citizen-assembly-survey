@@ -54,7 +54,7 @@ def plot_results(
     )
     for position, mean in enumerate(means, start=1):
         ax.annotate(
-            f"{mean:.3f}",
+            f"{mean:.4f}",
             (position, mean),
             xytext=(0, 7),
             textcoords="offset points",

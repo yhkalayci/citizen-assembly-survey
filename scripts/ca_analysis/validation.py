@@ -19,6 +19,21 @@ FORBIDDEN_COLUMN_PATTERN = re.compile(
 )
 RESPONDENT_PATTERN = re.compile(r"respondent_\d{4}")
 
+EXPECTED_SCREENING_AUDIT = {
+    "survey_1_raw": 1228,
+    "survey_1_eligible_before_duration_screen": 1199,
+    "survey_1_removed_below_2nd_percentile": 24,
+    "survey_1_removed_above_98th_percentile": 24,
+    "survey_1_removed_by_duration_screen": 48,
+    "survey_1_included": 1151,
+    "survey_2_raw": 609,
+    "survey_2_eligible_before_duration_screen": 602,
+    "survey_2_removed_below_2nd_percentile": 13,
+    "survey_2_removed_above_98th_percentile": 13,
+    "survey_2_removed_by_duration_screen": 26,
+    "survey_2_included": 576,
+}
+
 
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -41,6 +56,17 @@ def _validate_no_platform_identifiers(frame: pd.DataFrame, name: str) -> None:
 def validate() -> dict:
     """Validate hashes, de-identification, row counts, and study linkage."""
     manifest = json.loads((DATA_DIR / "manifest.json").read_text())
+    screening = manifest.get("screening_audit", {})
+    for field, expected in EXPECTED_SCREENING_AUDIT.items():
+        if screening.get(field) != expected:
+            raise RuntimeError(
+                f"Screening audit field {field} must be {expected}; "
+                f"found {screening.get(field)}"
+            )
+    if "inclusive linear-interpolated 2nd--98th percentile" not in screening.get(
+        "duration_rule", ""
+    ).lower():
+        raise RuntimeError("Manifest does not record the audited duration rule")
     for filename, specification in manifest["files"].items():
         path = DATA_DIR / filename
         if not path.is_file():

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "release": "deidentified analysis inputs",
   "deidentification": {
     "respondent_key": "Stable respondent_NNNN pseudonyms preserve only within-study task linkage.",
@@ -33,13 +33,25 @@
   "screening_audit": {
     "survey_1_raw": 1228,
     "survey_1_eligible_before_duration_screen": 1199,
+    "survey_1_duration_cutoffs_minutes": [
+      3.0802405273333333,
+      17.751284530666656
+    ],
+    "survey_1_removed_below_2nd_percentile": 24,
+    "survey_1_removed_above_98th_percentile": 24,
     "survey_1_removed_by_duration_screen": 48,
     "survey_1_included": 1151,
     "survey_2_raw": 609,
     "survey_2_eligible_before_duration_screen": 602,
+    "survey_2_duration_cutoffs_minutes": [
+      1.9421584946666668,
+      9.99978193133334
+    ],
+    "survey_2_removed_below_2nd_percentile": 13,
+    "survey_2_removed_above_98th_percentile": 13,
     "survey_2_removed_by_duration_screen": 26,
     "survey_2_included": 576,
-    "duration_rule": "Linear 2nd--98th percentile screen within each survey."
+    "duration_rule": "Inclusive linear-interpolated 2nd--98th percentile screen within each survey after survey-specific completeness checks; observations equal to either cutoff are retained."
   },
   "conditions": {
     "general_with_party": {

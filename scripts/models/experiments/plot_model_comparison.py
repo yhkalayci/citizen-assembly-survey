@@ -150,6 +150,17 @@ def _style_distribution_axis(
     *,
     title: str | None = None,
 ) -> None:
+    split_counts = {
+        model: len(split_results[split_results["model"] == model])
+        for model in model_order
+    }
+    unique_counts = set(split_counts.values())
+    if len(unique_counts) != 1 or 0 in unique_counts:
+        raise ValueError(
+            "Predictive models must provide the same nonzero number of split "
+            f"results; found {split_counts}"
+        )
+    expected_splits = unique_counts.pop()
     positions = np.arange(len(model_order), dtype=float)
     train_positions = positions - 0.18
     test_positions = positions + 0.18
@@ -159,9 +170,10 @@ def _style_distribution_axis(
         model_rows = split_results[split_results["model"] == model].sort_values(
             "split"
         )
-        if len(model_rows) != 20:
+        if len(model_rows) != expected_splits:
             raise ValueError(
-                f"Expected 20 split results for {model}; found {len(model_rows)}"
+                f"Expected {expected_splits} split results for {model}; "
+                f"found {len(model_rows)}"
             )
         train_values.append(model_rows["train_accuracy"].to_numpy())
         test_values.append(model_rows["test_accuracy"].to_numpy())

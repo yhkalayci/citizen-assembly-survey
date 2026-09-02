@@ -41,10 +41,30 @@ PREDICTIVE_TARGETS = {
 }
 
 SAMPLING_TARGETS = {
-    "uniform_random": 0.0939,
-    "demographic_quotas": 0.0945,
-    "demographic_plus_party_quotas": 0.0910,
-    "all_observed_quotas": 0.0353,
+    "uniform_random": (
+        0.0939295395308427,
+        0.0867940920938314,
+        0.0309817549956559,
+        0.1723783666377063,
+    ),
+    "demographic_quotas": (
+        0.0944796698523023,
+        0.0897263249348392,
+        0.0279322328410078,
+        0.1852736750651607,
+    ),
+    "demographic_plus_party_quotas": (
+        0.0909836663770633,
+        0.0867940920938314,
+        0.0371752823631624,
+        0.1647263249348392,
+    ),
+    "all_observed_quotas": (
+        0.0352741963509991,
+        0.0367940920938314,
+        0.0152910512597741,
+        0.0597089487402259,
+    ),
 }
 
 L1_WEIGHT_TARGETS = {
@@ -128,13 +148,14 @@ def _validate_amce() -> int:
 def _validate_sampling() -> int:
     summary = pd.read_csv(TABLES_DIR / "sampling_tv_summary_first_survey.csv")
     summary = summary.set_index("method")
-    for method, target in SAMPLING_TARGETS.items():
-        _assert_close(
-            float(summary.loc[method, "mean"]),
-            target,
-            f"sampling/{method}",
-            0.000051,
-        )
+    for method, targets in SAMPLING_TARGETS.items():
+        for statistic, target in zip(("mean", "median", "p05", "p95"), targets):
+            _assert_close(
+                float(summary.loc[method, statistic]),
+                target,
+                f"sampling/{method}/{statistic}",
+                1e-12,
+            )
     robustness = pd.read_csv(
         TABLES_DIR / "sampling_robustness_summary_first_survey.csv"
     )
@@ -177,7 +198,7 @@ def _validate_sampling() -> int:
     if not (np.diff(ordered, axis=1) >= -1e-12).all():
         raise RuntimeError("Robustness distribution quantiles are not ordered")
     return (
-        len(SAMPLING_TARGETS) + len(direct) + len(plotted) + len(distributions)
+        4 * len(SAMPLING_TARGETS) + len(direct) + len(plotted) + len(distributions)
     )
 
 

@@ -21,6 +21,12 @@ No raw survey export is included. `data/participants.csv` and
 Prolific IDs, browser IDs, timestamps, contact fields, and platform metadata
 are absent. `data/manifest.json` records hashes, row counts, screening counts,
 and the de-identification contract; the workflow validates it before analysis.
+The screening audit records the exact inclusive, linearly interpolated 2nd and
+98th percentile duration cutoffs used after each survey's completeness checks:
+1,151 Survey 1 respondents and 576 Survey 2 respondents remain. The shared
+implementation of that percentile rule is retained in
+`scripts/ca_analysis/duration_filtering.py`; raw timestamps are intentionally
+excluded from the public release.
 
 ## Reproduce the paper
 
